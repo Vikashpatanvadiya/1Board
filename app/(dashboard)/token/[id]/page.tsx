@@ -47,7 +47,7 @@ export default function TokenPage() {
     { key: "narrative", label: "Narrative" },
   ];
 
-  if (error) {
+  if (error && !verdict) {
     return (
       <div className="space-y-6">
         <TokenSkeleton mint={mint} />

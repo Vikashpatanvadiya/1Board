@@ -40,7 +40,9 @@ export class ApiError extends Error {
 }
 
 async function fetcher<T>(url: string): Promise<T> {
-  const res = await fetch(url);
+  let res: Response;
+  try { res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(60_000) }); }
+  catch (error) { reportSource(url, null, true); throw error; }
   if (!res.ok) {
     reportSource(url, null, true);
     let code = "http_error";
@@ -69,7 +71,7 @@ const SLOW: SWRConfiguration = {
   dedupingInterval: 10_000,
 };
 
-/** The pool feed is the one thing worth polling. */
+/** Pool-facing modules check more often while the tab is active. */
 const LIVE: SWRConfiguration = {
   revalidateOnFocus: true,
   refreshInterval: 30_000,
@@ -79,8 +81,8 @@ const LIVE: SWRConfiguration = {
   dedupingInterval: 10_000,
 };
 
-export function useSurvival() {
-  return useSWR<SurvivalPayload, ApiError>("/api/survival", fetcher, LIVE);
+export function useSurvival(initialData?: SurvivalPayload) {
+  return useSWR<SurvivalPayload, ApiError>("/api/survival", fetcher, { ...LIVE, fallbackData: initialData });
 }
 
 export function useNarratives() {
@@ -180,7 +182,7 @@ export function useCoinDetail(coinId: string | null) {
 export function useTrending() {
   return useSWR<TrendingPayload, ApiError>("/api/trending", fetcher, {
     ...SLOW,
-    refreshInterval: 600_000, // re-fetch every 10 min — matches CoinGecko's update cadence
+    refreshInterval: 60_000,
   });
 }
 
@@ -208,6 +210,6 @@ export interface TrendingPoolsData {
 export function useTrendingPools() {
   return useSWR<TrendingPoolsData, ApiError>("/api/trending-pools", fetcher, {
     ...SLOW,
-    refreshInterval: 30_000, // pools move fast — poll every 2 min like survival
+    refreshInterval: 30_000,
   });
 }

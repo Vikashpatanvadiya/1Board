@@ -7,6 +7,7 @@ import { VerdictChip } from "@/components/modules/VerdictChip";
 import { Badge } from "@/components/ui/Badge";
 import { LoadingPanel, ErrorPanel, EmptyPanel } from "@/components/ui/DataState";
 import { fmtCompact, fmtAgo } from "@/lib/format";
+import { reportSource } from "@/lib/source-status";
 import { ApiError } from "@/lib/api";
 import type { RadarPayload, RadarRow } from "@/lib/types/terminal";
 import { SECTORS } from "@/lib/sector-mapping";
@@ -27,10 +28,14 @@ function fmt(r: number | null): string {
   return `${Math.round(r * 100)}%`;
 }
 
-async function fetcher(url: string) {
-  const res = await fetch(url);
-  if (!res.ok) throw new ApiError(res.status, "fetch_failed", `${res.status}`);
-  return res.json() as Promise<RadarPayload>;
+async function fetcher(url: string): Promise<RadarPayload> {
+  try {
+    const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(60_000) });
+    if (!res.ok) throw new ApiError(res.status, "fetch_failed", `${res.status}`);
+    const data = await res.json();
+    reportSource(url, data);
+    return data;
+  } catch (error) { reportSource(url, null, true); throw error; }
 }
 
 export function RadarTable() {

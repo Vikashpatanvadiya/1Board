@@ -1,3 +1,4 @@
+import { liveRefresh } from "@/lib/server/live-refresh";
 import { computeProofHash } from "@/lib/onchain/memo-proof";
 /**
  * Narrative rotation tracker.
@@ -219,7 +220,7 @@ export async function readNarrativesHistory(): Promise<NarrativesHistoryPayload>
   return { weeks: h.weeks.slice().reverse() }; // newest first
 }
 
-export async function computeNarratives(): Promise<NarrativesPayload> {
+async function computeNarrativesInternal(): Promise<NarrativesPayload> {
   const markets = await getMarketsByIds(ALL_TRACKED_COINS);
 
   const returned = new Set(markets.map((m) => m.id));
@@ -409,3 +410,5 @@ export async function runNarrativesCollector(): Promise<{
 export async function readNarratives(): Promise<NarrativesPayload | null> {
   return readSnapshot<NarrativesPayload>("narratives");
 }
+
+export async function computeNarratives() { return liveRefresh("compute:narratives", computeNarrativesInternal); }

@@ -1,4 +1,5 @@
-import { provenanceResponse } from "@/lib/server/provenance-response";
+import { loadModuleSnapshot } from "@/lib/server/module-snapshot";
+import { MODULE_INTERVALS } from "@/lib/freshness";
 /**
  * GET /api/top-movers?duration=24h
  *
@@ -7,14 +8,11 @@ import { provenanceResponse } from "@/lib/server/provenance-response";
  */
 import { NextRequest, NextResponse } from "next/server";
 import { computeTopMovers, type MoverDuration } from "@/lib/analytics/top-movers";
-import { readSnapshot, writeSnapshot } from "@/lib/store";
-import type { TopMoversPayload } from "@/lib/types";
 import { isPlanGated } from "@/lib/coingecko/client";
 
 export const dynamic = "force-dynamic";
 
 const VALID_DURATIONS: MoverDuration[] = ["1h", "24h", "7d", "14d", "30d"];
-const MAX_AGE_SECONDS = 60;
 
 function snapshotKey(duration: string) {
   return `top-movers-${duration}`;
@@ -26,32 +24,11 @@ async function handleGET(req: NextRequest) {
     ? (raw as MoverDuration)
     : "24h";
 
-  const cached = await readSnapshot<TopMoversPayload>(snapshotKey(duration));
-  if (cached) {
-    const ageMs = Date.now() - Date.parse(cached.capturedAt);
-    if (ageMs < MAX_AGE_SECONDS * 1000) {
-      return NextResponse.json(cached);
-    }
-  }
-
   try {
-    const payload = await computeTopMovers(duration);
-    await writeSnapshot(snapshotKey(duration), payload);
-    return NextResponse.json(payload);
-  } catch (err) {
-    if (cached) return NextResponse.json({ ...cached, stale: true });
-    if (isPlanGated(err)) {
-      return NextResponse.json(
-        { error: "plan_gated", message: "This feature requires a Pro CoinGecko key." },
-        { status: 403 }
-      );
-    }
-    console.error("[/api/top-movers]", err);
-    return NextResponse.json(
-      { error: "fetch_failed", message: String(err) },
-      { status: 500 }
-    );
+    const payload = await loadModuleSnapshot(snapshotKey(duration), MODULE_INTERVALS["top-movers"], () => computeTopMovers(duration));
+    return NextResponse.json(payload, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    return NextResponse.json({ error: isPlanGated(error) ? "plan_gated" : "upstream_unavailable", message: "No movers reading available." }, { status: isPlanGated(error) ? 403 : 503 });
   }
 }
-
-export async function GET(...args: Parameters<typeof handleGET>) { return provenanceResponse(() => handleGET(...args)); }
+export async function GET(req: NextRequest) { return handleGET(req); }

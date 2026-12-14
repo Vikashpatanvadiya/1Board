@@ -51,7 +51,7 @@ export default function EntityDetailPage({
     }));
   }, [chart, primary]);
 
-  if (error) {
+  if (error && !data) {
     return (
       <div className="space-y-6">
         <BackLink />

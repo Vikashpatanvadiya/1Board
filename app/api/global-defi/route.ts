@@ -1,30 +1,17 @@
-import { provenanceResponse } from "@/lib/server/provenance-response";
 import { NextResponse } from "next/server";
 import { computeGlobalDefi } from "@/lib/analytics/global-defi";
-import { readSnapshot, writeSnapshot } from "@/lib/store";
-import { isPlanGated } from "@/lib/coingecko/client";
-import type { GlobalDefiPayload } from "@/lib/types";
-
+import { loadModuleSnapshot } from "@/lib/server/module-snapshot";
+import { MODULE_INTERVALS } from "@/lib/freshness";
+import { isPlanGated, hasApiKey } from "@/lib/coingecko/client";
 export const dynamic = "force-dynamic";
-const KEY = "global-defi";
-const MAX_AGE = 900; // 15 min
-
-async function handleGET() {
-  const cached = await readSnapshot<GlobalDefiPayload>(KEY);
-  if (cached && Date.now() - Date.parse(cached.capturedAt) < MAX_AGE * 1000) {
-    return NextResponse.json(cached);
-  }
+export async function GET() {
   try {
-    const payload = await computeGlobalDefi();
-    await writeSnapshot(KEY, payload);
-    return NextResponse.json(payload);
-  } catch (err) {
-    if (cached) return NextResponse.json({ ...cached, stale: true });
-    if (isPlanGated(err))
-      return NextResponse.json({ error: "plan_gated", message: err.message }, { status: 403 });
-    console.error("[/api/global-defi]", err);
-    return NextResponse.json({ error: "fetch_failed", message: String(err) }, { status: 500 });
+    const payload = await loadModuleSnapshot("global-defi", MODULE_INTERVALS["global-defi"], async () => {
+      if (!hasApiKey()) throw new Error("CoinGecko key missing");
+      return computeGlobalDefi();
+    });
+    return NextResponse.json(payload, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    return NextResponse.json({ error: isPlanGated(error) ? "plan_gated" : "upstream_unavailable", message: "No successful module reading is available. Check CoinGecko access and retry." }, { status: isPlanGated(error) ? 403 : 503 });
   }
 }
-
-export async function GET(...args: Parameters<typeof handleGET>) { return provenanceResponse(() => handleGET(...args)); }

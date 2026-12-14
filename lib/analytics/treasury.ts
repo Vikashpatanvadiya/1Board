@@ -44,14 +44,14 @@ function slug(name: string): string {
     .replace(/^-|-$/g, "");
 }
 
-function holdingFrom(
+export function holdingFrom(
   company: CgTreasuryCompany,
   coinId: string,
   ticker: string,
   price: number
 ): Holding {
   const amount = company.total_holdings;
-  const value = company.total_current_value_usd;
+  const value = amount * price;
   // 0 is CoinGecko's "not on file", not a genuine zero-cost position.
   const costBasis =
     company.total_entry_value_usd > 0 ? company.total_entry_value_usd : null;
@@ -73,21 +73,22 @@ function holdingFrom(
 
 export async function computeTreasury(): Promise<TreasuryPayload> {
   const prices = await getMarketsByIds(COINS.map((c) => c.coinId));
-  const priceOf = new Map(prices.map((p) => [p.id, p.current_price ?? 0]));
+  const priceOf = new Map(prices.map((p) => [p.id, p.current_price]));
 
   const coinTotals: TreasuryCoinTotals[] = [];
   const byEntity = new Map<string, Entity>();
 
   for (const { coinId, ticker } of COINS) {
     const treasury = await getPublicTreasury(coinId);
-    const price = priceOf.get(coinId) ?? 0;
+    const price = priceOf.get(coinId);
+    if (price == null || !Number.isFinite(price) || price <= 0) throw new Error(`Missing current CoinGecko price for ${coinId}`);
 
     coinTotals.push({
       coinId,
       coin: ticker,
       price,
       totalHoldings: treasury.total_holdings,
-      totalValueUsd: treasury.total_value_usd,
+      totalValueUsd: treasury.total_holdings * price,
       marketCapDominance: treasury.market_cap_dominance,
       companyCount: treasury.companies.length,
     });
@@ -175,7 +176,7 @@ export async function computeTreasury(): Promise<TreasuryPayload> {
         "Holdings, cost basis and supply share come from CoinGecko's public " +
         "treasury endpoints for SOL, BTC and ETH. Risk is expressed as a " +
         "break-even price (cost basis / units) and the drawdown buffer to it, " +
-        "using only CoinGecko data — no equity market caps are mixed in. " +
+        "valued as reported units × current CoinGecko spot price. Holdings are filings, not live balances. " +
         "Companies reporting no entry value are marked unknown and left out of " +
         "P&L totals.",
     },

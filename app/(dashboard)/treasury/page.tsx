@@ -36,7 +36,7 @@ export default function TreasuryPage() {
   const { data, error, isLoading, mutate } = useTreasury();
   const [filter, setFilter] = useState<CoinFilter>("solana");
 
-  if (error) {
+  if (error && !data) {
     return (
       <div className="space-y-6">
         <Header />

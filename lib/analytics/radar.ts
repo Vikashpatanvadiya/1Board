@@ -1,3 +1,5 @@
+import { getPoolsMulti, MULTI_POOL_LIMIT } from "@/lib/coingecko/endpoints";
+import type { CgPool } from "@/lib/coingecko/types";
 /**
  * Radar snapshot builder.
  *
@@ -41,11 +43,17 @@ export async function buildRadarSnapshot(): Promise<RadarPayload> {
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
     .slice(0, 200);
 
+  const current = new Map<string, CgPool>();
+  for (let index = 0; index < sampled.length; index += MULTI_POOL_LIMIT) {
+    const response = await getPoolsMulti(sampled.slice(index, index + MULTI_POOL_LIMIT).map(pool => pool.address), { staleOnError: false });
+    for (const pool of response.data) current.set(pool.attributes.address, pool);
+  }
   const rows: RadarRow[] = sampled.map((pool) => {
-    const last = pool.observations.filter(o => o.quality !== "legacy_zero_unverified").slice(-1)[0];
-    const ageMin = last?.ageMinutes ?? 0;
-    const liquidityRetention = pool.initialReserveUsd > 0 && last
-      ? last.reserveUsd / pool.initialReserveUsd : null;
+    const fresh = current.get(pool.address)?.attributes;
+    const rawReserve = fresh?.reserve_in_usd;
+    const reserve = rawReserve != null && Number.isFinite(Number(rawReserve)) ? Number(rawReserve) : null;
+    const ageMin = Math.max(0, (Date.now() - Date.parse(pool.createdAt)) / 60_000);
+    const liquidityRetention = pool.initialReserveUsd > 0 && reserve !== null ? reserve / pool.initialReserveUsd : null;
     const ageFactor = Math.min(1, ageMin / (30 * 24 * 60));
 
     const survival: SurvivalScore = computeSurvivalScore({
@@ -76,7 +84,7 @@ export async function buildRadarSnapshot(): Promise<RadarPayload> {
       logoUrl: null,
       priceUsd: null,
       change24h: null,
-      liquidityUsd: last ? Math.round(last.reserveUsd) : null,
+      liquidityUsd: reserve === null ? null : Math.round(reserve),
       liquidityRetention,
       top10Pct: null,
       sector: COIN_SECTOR[pool.baseTokenAddress] ?? null,

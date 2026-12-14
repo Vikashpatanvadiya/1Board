@@ -1,3 +1,4 @@
+import { upstreamMaxAge } from "@/lib/freshness";
 /**
  * CoinGecko API client.
  *
@@ -33,6 +34,7 @@ const client = new Coingecko({
     : process.env.COINGECKO_API_KEY,
   environment: isProEnvironment ? "pro" : "demo",
   maxRetries: 2,
+  timeout: 20_000,
 });
 
 export function getPlan(): Plan {
@@ -216,8 +218,8 @@ export async function cgFetch<T>(
   const key = getApiKey();
   if (!key) throw new MissingKeyError();
 
-  const liveMarket = /^\/coins\/markets$|^\/onchain\/networks\/solana\/.*(?:pools|trending_pools)$/.test(endpoint);
-  const ttl = liveMarket ? Math.min(opts.ttl ?? DEFAULT_TTL, getPlan() === "pro" ? 30 : 120) : opts.ttl ?? DEFAULT_TTL;
+  const maxAge = upstreamMaxAge(endpoint, getPlan() === "pro");
+  const ttl = maxAge === null ? opts.ttl ?? DEFAULT_TTL : Math.min(opts.ttl ?? DEFAULT_TTL, maxAge);
 
   const qs = new URLSearchParams();
   for (const [k, v] of Object.entries(query)) {
@@ -225,7 +227,7 @@ export async function cgFetch<T>(
   }
   const suffix = qs.toString() ? `?${qs}` : "";
   const url = `${client.baseURL}${endpoint}${suffix}`;
-  const ck = keyFor(`validated-v2:${url}`);
+  const ck = keyFor(`freshness-v3:${url}`);
   const now = Date.now();
 
   if (!opts.noCache) {

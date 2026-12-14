@@ -5,7 +5,11 @@ export async function liveRefresh<T>(key: string, refresh: () => Promise<T>): Pr
   const existing = pending.get(key);
   if (existing) return existing as Promise<T>;
   if (Date.now() - (failedAt.get(key) ?? 0) < 30_000) throw new Error("Refresh cooling down after an upstream failure.");
-  const task = refresh().catch(error => { failedAt.set(key, Date.now()); throw error; }).finally(() => pending.delete(key));
+  const task = refresh().then(value => { failedAt.delete(key); return value; }).catch(error => {
+    failedAt.set(key, Date.now());
+    if (failedAt.size > 500) failedAt.delete(failedAt.keys().next().value!);
+    throw error;
+  }).finally(() => pending.delete(key));
   pending.set(key, task);
   return task;
 }

@@ -21,7 +21,7 @@ export default function NarrativesPage() {
   const { data, error, isLoading, mutate } = useNarratives();
   const [sector, setSector] = useState<string | null>(null);
 
-  if (error) {
+  if (error && !data) {
     return (
       <div className="space-y-6">
         <Header />

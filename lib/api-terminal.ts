@@ -12,7 +12,9 @@ import type { HolderData } from "@/lib/solana/holders";
 import type { DeployerResult } from "@/lib/solana/deployer";
 
 async function fetcher<T>(url: string): Promise<T> {
-  const res = await fetch(url);
+  let res: Response;
+  try { res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(60_000) }); }
+  catch (error) { reportSource(url, null, true); throw error; }
   if (!res.ok) {
     reportSource(url, null, true);
     let code = "http_error";
@@ -29,14 +31,14 @@ async function fetcher<T>(url: string): Promise<T> {
   return data as T;
 }
 
-const SLOW: SWRConfiguration = { revalidateOnFocus: true, refreshInterval: 0, keepPreviousData: true };
+const SLOW: SWRConfiguration = { revalidateOnFocus: true, refreshInterval: 60_000, keepPreviousData: true };
 const FAST: SWRConfiguration = { revalidateOnFocus: true, refreshInterval: 30_000, keepPreviousData: true };
 
 export function useTokenVerdict(mint: string | null) {
   return useSWR<TokenVerdict, ApiError>(
     mint ? `/api/token/${mint}` : null,
     fetcher,
-    { ...FAST, dedupingInterval: 60_000 }
+    { ...FAST, dedupingInterval: 10_000 }
   );
 }
 

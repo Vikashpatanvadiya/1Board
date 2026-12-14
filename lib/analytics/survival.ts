@@ -1,3 +1,4 @@
+import { liveRefresh } from "@/lib/server/live-refresh";
 /**
  * Launchpad survival study.
  *
@@ -492,7 +493,7 @@ export async function getDexNames(): Promise<Map<string, string>> {
  *
  * Budget: `capturePages` + up to `maxCheckpointCalls` API calls.
  */
-export async function runSurvivalCollector(
+async function collectSurvival(
   { capturePages = 2, maxCheckpointCalls = 6 } = {}
 ): Promise<{
   added: number;
@@ -502,6 +503,7 @@ export async function runSurvivalCollector(
   retired: number;
   poolsTracked: number;
 }> {
+  if (!Number.isInteger(capturePages) || capturePages < 1 || capturePages > 10 || !Number.isInteger(maxCheckpointCalls) || maxCheckpointCalls < 0 || maxCheckpointCalls > 20) throw new Error("Invalid collector budget");
   const registry = await loadRegistry();
   const capture = await captureNewPools(registry, capturePages);
   const checkpoints = await checkpointDuePools(registry, maxCheckpointCalls);
@@ -509,7 +511,7 @@ export async function runSurvivalCollector(
   const dexNames = await getDexNames();
   const payload = await computeSurvival(registry, dexNames);
 
-  await saveRegistry(registry);
+  if (!await saveRegistry(registry)) throw new Error("Cohort persistence failed; collection has not been committed.");
   await writeSnapshot("survival", payload);
 
   return {
@@ -526,4 +528,8 @@ export async function readSurvival(): Promise<SurvivalPayload | null> {
   const registry = await loadRegistry();
   if (Object.keys(registry.pools).length > 0) return computeSurvival(registry);
   return readSnapshot<SurvivalPayload>("survival");
+}
+
+export async function runSurvivalCollector(options: { capturePages?: number; maxCheckpointCalls?: number } = {}) {
+  return liveRefresh("collector:survival", () => collectSurvival(options));
 }

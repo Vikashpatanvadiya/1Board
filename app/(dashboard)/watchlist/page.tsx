@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { appendWatchReading, compareWatch, readingFromToken, WATCH_LIMIT, type WatchEntry } from "@/lib/analytics/watchlist";
@@ -64,15 +64,22 @@ export default function WatchlistPage() {
     finally { lock.current = false; setBusy(false); }
   }
 
+  const checkRef = useRef(checkAll);
+  checkRef.current = checkAll;
+  useEffect(() => {
+    if (!ready || !entries.length || error) return;
+    const timer = setInterval(() => { if (document.visibilityState === "visible" && navigator.onLine) void checkRef.current(); }, 60_000);
+    return () => clearInterval(timer);
+  }, [ready, entries.length, error]);
   const prioritized = [...entries].sort((a, b) => Number(compareWatch(b).crossedBelow) - Number(compareWatch(a).crossedBelow));
   return <div className="mx-auto max-w-5xl space-y-5">
-    <div><p className="text-xs uppercase tracking-widest text-gold">Daily watchlist</p><h1 className="mt-2 text-3xl font-bold">What changed for your positions?</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-fg-soft">Save a mint and position size. Return to compare pool capacity with your previous check and review the changes that need attention. Watches stay in this browser; checks run when you press the button.</p></div>
+    <div><p className="text-xs uppercase tracking-widest text-gold">Daily watchlist</p><h1 className="mt-2 text-3xl font-bold">What changed for your positions?</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-fg-soft">Save a mint and position size. Return to compare pool capacity with your previous check and review the changes that need attention. Watches stay in this browser; checks run every minute while this page is visible, or when you press the button.</p></div>
     <Card><form onSubmit={add} className="flex flex-wrap items-end gap-3"><label className="min-w-0 flex-1 text-xs text-fg-soft">Solana mint<input aria-label="Watch mint" value={mint} onChange={event => setMint(event.target.value)} className="mt-2 block w-full min-w-[200px] rounded-lg border border-line bg-raised p-3 font-mono text-sm text-fg" placeholder="Paste mint address" /></label><label className="text-xs text-fg-soft">Position in USD<input aria-label="Watch position size" type="number" min="1" step="any" value={amount} onChange={event => setAmount(event.target.value)} className="mt-2 block w-36 rounded-lg border border-line bg-raised p-3 text-sm text-fg" /></label><button disabled={!ready || busy || !!error} className="rounded-lg bg-gold px-4 py-3 text-sm font-semibold text-black disabled:opacity-40">Add watch</button></form></Card>
     <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-sm text-fg-soft">{entries.length} / {WATCH_LIMIT} watches · latest 30 readings per token</span><button onClick={checkAll} disabled={busy || !entries.length || !!error} className="rounded-lg border border-gold/50 px-4 py-2 text-sm font-semibold text-gold disabled:opacity-40">{busy ? "Checking…" : "Check all watches"}</button></div>
     <p role="status" className="text-sm text-gold">{error ?? message}</p>
     {!ready ? <p className="text-sm text-fg-soft">Loading your watches…</p> : !entries.length && <Card><h2 className="font-semibold">Start with a position you actually follow</h2><p className="mt-2 text-sm text-fg-soft">Add its mint above, or open a token in Exit Lab and choose “Watch this position.” Your first reading becomes the baseline. A second distinct reading enables change alerts.</p><Link href="/token" className="mt-4 inline-block text-sm text-gold">Explore a token →</Link></Card>}
     {prioritized.map(entry => <WatchCard key={`${entry.mint}:${entry.amountUsd}:${entry.dropAlertPct}`} entry={entry} disabled={busy || !!error} checkMessage={checks[entry.mint]} onMessage={setMessage} />)}
-    <p className="text-xs leading-5 text-fg-faint">Data by CoinGecko. Capacity uses the smaller of 2% of pool reserves and 25% of trailing 24h volume. Change alerts compare the same pool addresses across the last two distinct captures. Alerts are in this page; no background monitoring or push notifications run after it is closed. Clearing browser storage removes these watches.</p>
+    <p className="text-xs leading-5 text-fg-faint">Data by CoinGecko. Capacity uses the smaller of 2% of pool reserves and 25% of trailing 24h volume. Change alerts compare the same pool addresses across the last two distinct captures. Checks run every minute while visible. No monitoring or push notifications run after this page is closed. Clearing browser storage removes these watches.</p>
   </div>;
 }
 

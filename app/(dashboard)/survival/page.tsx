@@ -32,7 +32,7 @@ function rateSub(rate: SurvivalRate | undefined, floor: number): string {
 export default function SurvivalPage() {
   const { data, error, isLoading, mutate } = useSurvival();
 
-  if (error) {
+  if (error && !data) {
     return (
       <div className="space-y-6">
         <Header />

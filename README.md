@@ -8,7 +8,7 @@ See the [review remediation checklist](docs/FIX_CHECKLIST.md) and [analytical sc
 
 **Solana Discovery:** `/discover` uses the new CoinGecko Coins Megafilter to screen listed Solana assets by market cap and turnover, then resolves their Solana mint for Exit Lab. Analyst access is required.
 
-**Daily Watchlist:** save a mint and position size from Exit Lab or `/watchlist`. “Check all watches” compares each new reading with the previous distinct capture, highlighting capacity declines, threshold crossings, and changes in the strongest pool. Change calculations use only pools present in both captures. Up to ten watches and thirty readings per token are stored in the current browser. Stale responses never replace the baseline; the feature runs on demand and does not send background notifications.
+**Daily Watchlist:** save a mint and position size from Exit Lab or `/watchlist`. “Check all watches” compares each new reading with the previous distinct capture, highlighting capacity declines, threshold crossings, and changes in the strongest pool. Change calculations use only pools present in both captures. Up to ten watches and thirty readings per token are stored in the current browser. Stale responses never replace the baseline; visible watchlists check automatically every minute and do not send notifications after the tab closes.
 
 **Liquidity Stress Lab:** open any token's Exit Lab, enter a position size, and simulate liquidity withdrawals, falling turnover, or the loss of a DEX. A clickable resilience map shows which scenarios still meet the screen, which venue remains strongest, and the position's reserve/turnover breakpoints. Download a JSON evidence bundle to reproduce the scenario. See the [winner comparison and feature rationale](docs/WINNER_COMPARISON.md).
 
@@ -49,7 +49,7 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-A free **Demo** key from the [CoinGecko developer dashboard](https://www.coingecko.com/en/developers/dashboard) is enough to refresh the data. The repository includes captured snapshots, so a clone can show the dated findings immediately; `npm run collect` updates them.
+A free **Demo** key from the [CoinGecko developer dashboard](https://www.coingecko.com/en/developers/dashboard) is enough to refresh the data. The repository includes captured snapshots, so a clone can show the dated findings immediately; active modules refresh automatically through their API routes; `npm run collect` also updates longitudinal snapshots.
 
 ### Without a key
 

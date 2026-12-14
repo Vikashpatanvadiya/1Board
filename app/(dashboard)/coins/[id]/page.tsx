@@ -18,7 +18,7 @@ export default function CoinPage() {
   const { data, error, isLoading, mutate } = useCoinDetail(id);
   const [tab, setTab] = useState("overview"); const [expanded, setExpanded] = useState(false); const [copyMessage, setCopyMessage] = useState("");
   if (isLoading && !data) return <div aria-label="Loading coin detail" className="grid gap-5 lg:grid-cols-[300px_1fr]"><div className="h-96 animate-pulse rounded-xl bg-panel" /><div className="h-96 animate-pulse rounded-xl bg-panel" /></div>;
-  if (!data || error) return <Card><h1 className="text-xl font-bold">Coin detail unavailable</h1><p className="mt-3 text-sm text-fg-soft">{error?.message ?? "No data was returned for this CoinGecko ID."}</p><button onClick={() => mutate()} className="mt-4 rounded-lg border border-line px-4 py-2 text-gold">Try again</button><Link href="/trending" className="ml-4 text-sm text-gold">Back to trending</Link></Card>;
+  if (!data) return <Card><h1 className="text-xl font-bold">Coin detail unavailable</h1><p className="mt-3 text-sm text-fg-soft">{error?.message ?? "No data was returned for this CoinGecko ID."}</p><button onClick={() => mutate()} className="mt-4 rounded-lg border border-line px-4 py-2 text-gold">Try again</button><Link href="/trending" className="ml-4 text-sm text-gold">Back to trending</Link></Card>;
   const coin = data.detail; const market = coin.market_data; const price = market?.current_price?.usd; const change = market?.price_change_percentage_24h;
   const low = market?.low_24h?.usd; const high = market?.high_24h?.usd;
   const position = price != null && low != null && high != null && high > low ? Math.max(0, Math.min(100, (price - low) / (high - low) * 100)) : null;

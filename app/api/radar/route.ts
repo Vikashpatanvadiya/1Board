@@ -1,25 +1,31 @@
+import { MODULE_INTERVALS } from "@/lib/freshness";
+import { loadModuleSnapshot } from "@/lib/server/module-snapshot";
+import { hasApiKey } from "@/lib/coingecko/client";
+import { readSurvival, runSurvivalCollector } from "@/lib/analytics/survival";
 import { NextRequest, NextResponse } from "next/server";
-import { readSnapshot, writeSnapshot } from "@/lib/store";
+import { readSnapshot } from "@/lib/store";
 import { buildRadarSnapshot } from "@/lib/analytics/radar";
 import type { RadarPayload } from "@/lib/types/terminal";
 
 export const dynamic = "force-dynamic";
 const KEY = "radar";
-const MAX_AGE = 60 * 1000; // 30 min
 
 export async function GET(req: NextRequest) {
-  const cached = await readSnapshot<RadarPayload>(KEY);
-  if (cached && cached.scoreVersion === 2 && Date.now() - Date.parse(cached.capturedAt) < MAX_AGE) {
-    return withFilters(cached, req);
-  }
   try {
-    const payload = await buildRadarSnapshot();
-    await writeSnapshot(KEY, payload);
+    // Update underlying cohort before deriving a current Radar reading.
+    await loadModuleSnapshot("survival", MODULE_INTERVALS.survival, async () => {
+      if (!hasApiKey()) throw new Error("CoinGecko key unavailable");
+      await runSurvivalCollector({ capturePages: 1, maxCheckpointCalls: 2 });
+      const study = await readSurvival();
+      if (!study) throw new Error("No cohort");
+      return study;
+    });
+    const payload = await loadModuleSnapshot("radar", MODULE_INTERVALS.radar, buildRadarSnapshot);
     return withFilters(payload, req);
-  } catch (err) {
-    if (cached) return withFilters(cached, req);
-    console.error("[/api/radar]", err);
-    return NextResponse.json({ error: "fetch_failed", message: String(err) }, { status: 500 });
+  } catch {
+    const cached = await readSnapshot<RadarPayload>(KEY);
+    if (cached) return withFilters({ ...cached, stale: true } as RadarPayload, req);
+    return NextResponse.json({ error: "upstream_unavailable" }, { status: 503 });
   }
 }
 
@@ -37,8 +43,8 @@ function withFilters(payload: RadarPayload, req: NextRequest): NextResponse {
   if (sectorFilter) rows = rows.filter((r) => r.sector === sectorFilter);
   if (maxAge !== null) rows = rows.filter((r) => r.ageHours <= maxAge);
   if (survivorsOnly) rows = rows.filter((r) => r.verdict === "survivor");
-  if (lowConcentration) rows = rows.filter((r) => r.top10Pct === null || r.top10Pct < 0.35);
+  if (lowConcentration) rows = rows.filter((r) => r.top10Pct !== null && r.top10Pct < 0.35);
   if (risingLiquidity) rows = rows.filter((r) => r.liquidityRetention !== null && r.liquidityRetention > 1);
 
-  return NextResponse.json({ ...payload, rows });
+  return NextResponse.json({ ...payload, rows }, { headers: { "Cache-Control": "no-store" } });
 }

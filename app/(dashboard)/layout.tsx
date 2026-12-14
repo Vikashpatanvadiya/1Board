@@ -5,6 +5,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { LiveMarketStrip } from "@/components/layout/LiveMarketStrip";
 import { SourceWarnings } from "@/components/layout/SourceWarnings";
+import { ModuleFreshness } from "@/components/layout/ModuleFreshness";
 import { SolanaWalletProvider } from "@/components/solana/WalletProvider";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -19,6 +20,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <LiveMarketStrip />
         <SourceWarnings />
         <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 md:px-6">
+          <ModuleFreshness />
           {children}
         </main>
         <footer className="border-t border-line px-4 py-5 text-center text-xs leading-5 text-fg-faint md:px-6">

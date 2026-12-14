@@ -43,6 +43,7 @@ async function kvGet<T>(name: string): Promise<T | null> {
   const res = await fetch(`${KV_URL()}/get/${encodeURIComponent(name)}`, {
     headers: { Authorization: `Bearer ${KV_TOKEN()}` },
     cache: "no-store",
+    signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) return null;
   const body = (await res.json()) as { result?: string | null };
@@ -63,6 +64,7 @@ async function kvSet(name: string, value: unknown): Promise<void> {
     },
     body: JSON.stringify(value),
     cache: "no-store",
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) throw new Error("Snapshot KV write failed");
 }
@@ -70,8 +72,10 @@ async function kvSet(name: string, value: unknown): Promise<void> {
 /** Reads a snapshot, or null when it has never been written. */
 export async function readSnapshot<T>(name: SnapshotName | string): Promise<T | null> {
   if (kvConfigured()) {
-    const fromKv = await kvGet<T>(name);
-    if (fromKv) return fromKv;
+    try {
+      const fromKv = await kvGet<T>(name);
+      if (fromKv) return fromKv;
+    } catch { /* Retain filesystem fallback during a KV outage. */ }
   }
   try {
     return JSON.parse(await fs.readFile(filePath(name), "utf8")) as T;

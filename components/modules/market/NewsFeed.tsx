@@ -22,7 +22,7 @@ function isSolana(title: string, desc: string | null): boolean {
 export function NewsFeed({ limit = 12 }: { limit?: number }) {
   const { data, error, isLoading } = useNews();
 
-  if (error) return <ErrorPanel error={error} />;
+  if (error && !data) return <ErrorPanel error={error} />;
   if (isLoading && !data) return <LoadingPanel rows={5} label="Loading news" />;
   if (!data) return null;
 
@@ -30,6 +30,7 @@ export function NewsFeed({ limit = 12 }: { limit?: number }) {
 
   return (
     <Card>
+      {error && <p role="status" className="mb-3 text-xs text-gold">News refresh delayed; showing the last successful reading.</p>}
       <CardTitle
         right={
           <span className="text-xs text-fg-faint">{fmtAgo(data.capturedAt)}</span>
