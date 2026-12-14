@@ -4,55 +4,1257 @@
   "name": "Jupiter",
   "symbol": "JUP",
   "logoUrl": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
-  "priceUsd": 0.199127,
-  "change24h": -1.24347,
-  "marketCap": 661107249,
-  "fdv": 1366578246,
-  "volume24h": 29666729,
-  "liquidityUsd": 3418117.8325999985,
+  "priceUsd": 0.1986,
+  "change24h": -1.42508,
+  "marketCap": 659225166,
+  "fdv": 1362687782,
+  "volume24h": 30409781,
+  "liquidityUsd": 3422386.0343999965,
   "primaryPoolAddress": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
   "primaryPoolDex": "meteora",
-  "primaryPoolReserveUsd": 1359365.2324,
-  "primaryPoolVolume24hUsd": 329178.396385582,
+  "primaryPoolReserveUsd": 1362302.849,
+  "primaryPoolVolume24hUsd": 329178.396358159,
   "poolCapacity": [
     {
       "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
       "dex": "meteora",
-      "reserveUsd": 1359365.2324,
-      "volume24hUsd": 329178.396385582
+      "reserveUsd": 1362302.849,
+      "volume24hUsd": 329178.396358159
     },
     {
       "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
       "dex": "orca",
-      "reserveUsd": 412421.2388,
-      "volume24hUsd": 515917.618675591
+      "reserveUsd": 412171.7776,
+      "volume24hUsd": 518206.257251883
     },
     {
       "address": "2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL",
       "dex": "meteora",
-      "reserveUsd": 293108.4954,
+      "reserveUsd": 293785.7138,
       "volume24hUsd": 0.00004030721985
     },
     {
       "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
       "dex": "meteora",
-      "reserveUsd": 172224.6931,
-      "volume24hUsd": 72200.5514820299
+      "reserveUsd": 172410.4852,
+      "volume24hUsd": 72203.0196045307
     },
     {
       "address": "HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU",
       "dex": "meteora",
-      "reserveUsd": 158570.8457,
-      "volume24hUsd": 39936.4774263334
+      "reserveUsd": 158678.5274,
+      "volume24hUsd": 40222.0932794161
     }
   ],
   "indexedPoolCount": 200,
+  "exitPools": [
+    {
+      "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+      "dex": "meteora",
+      "reserveUsd": 1362302.849,
+      "volume24hUsd": 329178.396358159
+    },
+    {
+      "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+      "dex": "orca",
+      "reserveUsd": 412171.7776,
+      "volume24hUsd": 518206.257251883
+    },
+    {
+      "address": "Et6HnPjetV8AzmxNAfzKJ6ax5VM82ZB7phY465Ns5iZW",
+      "dex": "zerofi",
+      "reserveUsd": 57029.0664,
+      "volume24hUsd": 297245.100216638
+    },
+    {
+      "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+      "dex": "meteora",
+      "reserveUsd": 172410.4852,
+      "volume24hUsd": 72203.0196045307
+    },
+    {
+      "address": "HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU",
+      "dex": "meteora",
+      "reserveUsd": 158678.5274,
+      "volume24hUsd": 40222.0932794161
+    },
+    {
+      "address": "4Ui9QdDNuUaAGqCPcDSp191QrixLzQiLxJ1Gnqvz3szP",
+      "dex": "orca",
+      "reserveUsd": 38249.2458,
+      "volume24hUsd": 132007.77519633
+    },
+    {
+      "address": "6cDtJkcJKFEsGDhptmgvy3XtbwyRqnW3GoGcmnwVzJ7U",
+      "dex": "meteora",
+      "reserveUsd": 155309.1838,
+      "volume24hUsd": 16406.8572322348
+    },
+    {
+      "address": "3xNGdc58axYtrJ64STQz5TrdQWVtWHLR888iRBbWZnEe",
+      "dex": "meteora",
+      "reserveUsd": 110462.9648,
+      "volume24hUsd": 10277.258587656
+    },
+    {
+      "address": "Eio6hAieGTAmKgfvbEfbnXke6o5kfEd74tqHm2Z9SFjf",
+      "dex": "meteora",
+      "reserveUsd": 18426.4786,
+      "volume24hUsd": 45187.7249914743
+    },
+    {
+      "address": "EZVkeboWeXygtq8LMyENHyXdF5wpYrtExRNH9UwB1qYw",
+      "dex": "raydium-clmm",
+      "reserveUsd": 38152.2985,
+      "volume24hUsd": 19743.0178464701
+    },
+    {
+      "address": "9ZpFyuMaHjSbM8feuarrWf4VZN2gmLxtwEc3e471n1KN",
+      "dex": "raydium-clmm",
+      "reserveUsd": 15519.7437,
+      "volume24hUsd": 4896.1366868705
+    },
+    {
+      "address": "EoFtFBgdBXzKeqZc5dtYGvnKicWEvfEZGTZQM9eFTJ6b",
+      "dex": "meteora",
+      "reserveUsd": 14791.6537,
+      "volume24hUsd": 4768.9007049889
+    },
+    {
+      "address": "AUgbdzNob9S8MiVHm4Qruqz3VsZGoqtMZnSzv45juDbL",
+      "dex": "meteora",
+      "reserveUsd": 77564.9406,
+      "volume24hUsd": 554.1152322043
+    },
+    {
+      "address": "BdFK8v9bVSe9pSXSdGZfL4pzjRpeSyfrkePGiM1cZEdt",
+      "dex": "raydium",
+      "reserveUsd": 25732.6396,
+      "volume24hUsd": 1157.1941801297
+    },
+    {
+      "address": "6sT1fW2omQZxvUVnfrqSULdrauZ7tGDgdBcZcZF3Fu73",
+      "dex": "meteora",
+      "reserveUsd": 7944.8543,
+      "volume24hUsd": 3483.9102203585
+    },
+    {
+      "address": "7qt1qBnQ5CNNpMH1no6jYAzuyazP5QWXsUZB7dot5kga",
+      "dex": "meteora",
+      "reserveUsd": 9320.2295,
+      "volume24hUsd": 1415.8869103472
+    },
+    {
+      "address": "3v2am7LrJD3Vc3XN6b6gH8whQqXbR3u2La3N4BdCzxu3",
+      "dex": "raydium-clmm",
+      "reserveUsd": 30792.9,
+      "volume24hUsd": 379.2809954238
+    },
+    {
+      "address": "4hptCQyCk84r9S56WiB8SdPY3kvne7oU4CsQf4pAF6AE",
+      "dex": "raydium",
+      "reserveUsd": 28971.9198,
+      "volume24hUsd": 314.6816094844
+    },
+    {
+      "address": "4yNwAxpdfFTQDQGFQcyskgPFSFnr9tZLJcKAozTidJZL",
+      "dex": "meteora",
+      "reserveUsd": 6932.6746,
+      "volume24hUsd": 1077.8741668001
+    },
+    {
+      "address": "BhQEFZCRnWKQ21LEt4DUby7fKynfmLVJcNjfHNqjEF61",
+      "dex": "meteora",
+      "reserveUsd": 12391.942,
+      "volume24hUsd": 539.956962577
+    },
+    {
+      "address": "Hk25q7zys179Awoyaa15DVT8DmLECwyha1F8Drp3r9Bj",
+      "dex": "meteora",
+      "reserveUsd": 15439.8025,
+      "volume24hUsd": 329.6335712157
+    },
+    {
+      "address": "HHMcXebyUakhxnZavV9LBspv8SgsphoEbfhCjz8xPGe1",
+      "dex": "meteora",
+      "reserveUsd": 20657.7845,
+      "volume24hUsd": 229.4089446379
+    },
+    {
+      "address": "HyhMt7jPKJ1LLXQTm5wjf5f4kWqAeTeKQZvMq8TtZnPV",
+      "dex": "meteora",
+      "reserveUsd": 10144.0553,
+      "volume24hUsd": 383.3062763047
+    },
+    {
+      "address": "HrLmpzp8Nu5wkn9SGZYSS9Ms6deTvMgGc6BETp4161ZX",
+      "dex": "orca",
+      "reserveUsd": 10823.2175,
+      "volume24hUsd": 269.0067218207
+    },
+    {
+      "address": "HytGMpgATNyqF2pH1rvZ3JsK3EFneSSb66cTPRLs1va5",
+      "dex": "meteora",
+      "reserveUsd": 1576.1865,
+      "volume24hUsd": 1812.346841597
+    },
+    {
+      "address": "hPkPt9Mvu3f6Bpky38ekfqRb37DSFnHtdjnFpfF86wY",
+      "dex": "meteora",
+      "reserveUsd": 25780.5734,
+      "volume24hUsd": 86.1311045416
+    },
+    {
+      "address": "Ap2PQRQS88iZWwCbg1z1PSdoF26WKGR4Ep49W8GiLnqy",
+      "dex": "meteora",
+      "reserveUsd": 1857.1544,
+      "volume24hUsd": 1172.594897752
+    },
+    {
+      "address": "FYmLrqgfrZ6u1Qvfo48wnhGp4HxXeQP7SQB5USQyQCPQ",
+      "dex": "orca",
+      "reserveUsd": 22269.6138,
+      "volume24hUsd": 85.4427120312
+    },
+    {
+      "address": "55sEMuXnwNmHQaEmqyP7DHeyTXHcaMJcKZUMFS46W7uL",
+      "dex": "meteora",
+      "reserveUsd": 4035.1375,
+      "volume24hUsd": 414.4571753483
+    },
+    {
+      "address": "14jJQkCnJAXrZQwgdoRYf8N88kvS1hkDYLEHYsY1Km3a",
+      "dex": "stonkfun",
+      "reserveUsd": 2328.6575,
+      "volume24hUsd": 672.4050680638
+    },
+    {
+      "address": "B9f2fqiRYWX15QhKtfjmLym8Mu98dFDexP2qPwYPtw8b",
+      "dex": "meteora-dbc",
+      "reserveUsd": 1033.6336,
+      "volume24hUsd": 1505.527451457
+    },
+    {
+      "address": "6N1nUDCC9gkbRaA2X2G2feuoZJk3KWFpGzHgqvSMAusq",
+      "dex": "meteora",
+      "reserveUsd": 16796.309,
+      "volume24hUsd": 83.9707197911
+    },
+    {
+      "address": "FNZsxG8QrUb5er8NR2fHuLo9nkQqKzxLf6p96R6fggZH",
+      "dex": "meteora",
+      "reserveUsd": 2714.5244,
+      "volume24hUsd": 412.2835804992
+    },
+    {
+      "address": "EYErUp5muPYEEkeaUCY22JibeZX7E9UuMcJFZkmNAN7c",
+      "dex": "raydium",
+      "reserveUsd": 6180.2825,
+      "volume24hUsd": 151.8183144711
+    },
+    {
+      "address": "BEsACCmWexHxALNXE66XWWm2U1BmK41p541uAPz8dKcA",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 42030.8996,
+      "volume24hUsd": 21.7376750211
+    },
+    {
+      "address": "An6krLrWy7wrWNCQiDLexyEfSX2Dib5TX848dwMbs48s",
+      "dex": "raydium-launchlab",
+      "reserveUsd": 15688.0433,
+      "volume24hUsd": 53.1152252412
+    },
+    {
+      "address": "GGx8S7uzCcBF6UqxEhc3mevtoGbFCYAZbLXjKLpjqKWL",
+      "dex": "meteora",
+      "reserveUsd": 2589.4405,
+      "volume24hUsd": 243.5945057292
+    },
+    {
+      "address": "EgcgMpmGnGvU3Wa8T6gvmEN6pfSXXSxPTbYNEHVh8cZk",
+      "dex": "orca",
+      "reserveUsd": 7870.7865,
+      "volume24hUsd": 56.1208985057
+    },
+    {
+      "address": "9DFwVTwFYYvQFmr9iSV6tQ5TW2CgXU82pgAU7B4Cd6LF",
+      "dex": "meteora",
+      "reserveUsd": 3037.4095,
+      "volume24hUsd": 107.97449808
+    },
+    {
+      "address": "FgTCR1ufcaTZMwZZYhNRhJm2K3HgMA8V8kXtdqyttm19",
+      "dex": "orca",
+      "reserveUsd": 25298.1954,
+      "volume24hUsd": 12.829556639
+    },
+    {
+      "address": "F4gFwZu4wMVAfvgBMWV3FcxHEqd2JwoAnmSuksy3ZiYA",
+      "dex": "meteora",
+      "reserveUsd": 3649.0596,
+      "volume24hUsd": 83.2615088139
+    },
+    {
+      "address": "AYodcswHgVL8BVFo78y3jymdhUEYmPop51ksqgSRR6Q6",
+      "dex": "meteora",
+      "reserveUsd": 1020.1874,
+      "volume24hUsd": 278.2359552358
+    },
+    {
+      "address": "3i5SWDnhPVq3pid3FnVoADAe4sQSmHw6dQe7L5t8URnf",
+      "dex": "orca",
+      "reserveUsd": 4162.5926,
+      "volume24hUsd": 59.3348413226
+    },
+    {
+      "address": "7WMCUyZXrDxNjAWjuh2r7g8CdT2guqvrmdUPAnGdLsfG",
+      "dex": "raydium-clmm",
+      "reserveUsd": 6064.3199,
+      "volume24hUsd": 36.5155001419
+    },
+    {
+      "address": "95hmSVEu8cAbLXFem1xaivVZNuf7iH35F78SLXakfhvV",
+      "dex": "raydium-clmm",
+      "reserveUsd": 3049.0469,
+      "volume24hUsd": 70.4404249927
+    },
+    {
+      "address": "BakaWqcYAhwR2oGWBw3iHzmSiJqQ3j1uvvBm4DPxg1dU",
+      "dex": "raydium",
+      "reserveUsd": 3069.0566,
+      "volume24hUsd": 68.297425732
+    },
+    {
+      "address": "F2HNEPsQ4WpQ2M4QRmeZTG8GZLkcj537zCisNCpuZcR4",
+      "dex": "meteora",
+      "reserveUsd": 2659.1846,
+      "volume24hUsd": 61.7803909691
+    },
+    {
+      "address": "7ZW4JsTZeuogmiJHMPtwxZXYYkKYVzYUGUdjbqutRcQK",
+      "dex": "meteora",
+      "reserveUsd": 2785.6512,
+      "volume24hUsd": 53.3411029559
+    },
+    {
+      "address": "4wmkbL49rV3T98TpRMigoyg8bmqYw16NVZcxBdQ3jkWS",
+      "dex": "meteora",
+      "reserveUsd": 844.7531,
+      "volume24hUsd": 167.8777929099
+    },
+    {
+      "address": "FKutGoz7o58ytuZCq6Rz5ZwjiPv97UbsRozYYhvFjG2J",
+      "dex": "raydium",
+      "reserveUsd": 2303.7922,
+      "volume24hUsd": 59.5213694646
+    },
+    {
+      "address": "6hKYd5Ncg81CypxPjXCDUYgYVmbFtNj3zMAHshg9e4EA",
+      "dex": "orca",
+      "reserveUsd": 1761.4449,
+      "volume24hUsd": 75.1929759705
+    },
+    {
+      "address": "DSRiEzbcNjU7s1B5amXfTRL5uZsouyLSZHZv2U9MGtCx",
+      "dex": "meteora",
+      "reserveUsd": 1709.0295,
+      "volume24hUsd": 74.2455126812
+    },
+    {
+      "address": "4h9SaY7YMVtKfTewpGFq8StWJgGdRN3gVD7XmAGCSbki",
+      "dex": "orca",
+      "reserveUsd": 441.5636,
+      "volume24hUsd": 277.2256566598
+    },
+    {
+      "address": "3B4jpoQRk7vpAznuxwkP7SjReU4gdaD1r8Pmo8paJ5b2",
+      "dex": "orca",
+      "reserveUsd": 3661.0688,
+      "volume24hUsd": 32.0496311957
+    },
+    {
+      "address": "5Qtn7FFKmVH4Brx3V1cR8E4mot2V3eSmvFRBpmKjNy35",
+      "dex": "raydium",
+      "reserveUsd": 2214.3916,
+      "volume24hUsd": 45.9644566482
+    },
+    {
+      "address": "BrMYU1XWCqMAtBURD8yp3d9gni3uHxomoj5JG9LWr7Mj",
+      "dex": "meteora",
+      "reserveUsd": 4941.2058,
+      "volume24hUsd": 17.9435002376
+    },
+    {
+      "address": "GaRZqVJCpRMsM12ZTaP13zpaY6npHw2SeruZRWY2GGfn",
+      "dex": "orca",
+      "reserveUsd": 1759.297,
+      "volume24hUsd": 45.1741432544
+    },
+    {
+      "address": "8JahBcy47hdvLdmFLaobtnb5TgUa55KkdTon5FTTwN3Q",
+      "dex": "raydium-clmm",
+      "reserveUsd": 11127.6101,
+      "volume24hUsd": 5.122266974
+    },
+    {
+      "address": "ELo2YWwvMbq9NwHdmFxRAJenBco2hSRSpF8HNTYKoc65",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 2292.0247,
+      "volume24hUsd": 24.5645303718
+    },
+    {
+      "address": "EzCFMMo43qLLkYQqhLG8Kjj4UL3Dwvk2paf7yqB575KP",
+      "dex": "orca",
+      "reserveUsd": 1724.9457,
+      "volume24hUsd": 31.3956194189
+    },
+    {
+      "address": "4TgTxW1xTavMrSdJmKg6dApF6KiU3UbpgH7qZ2zgS8Sn",
+      "dex": "meteora",
+      "reserveUsd": 1016.5206,
+      "volume24hUsd": 42.7343840317
+    },
+    {
+      "address": "6WGdZKXLpcxqBPCjwmDpYKVcJPiWqUaecyFnWEg2EDGo",
+      "dex": "orca",
+      "reserveUsd": 5541.0213,
+      "volume24hUsd": 7.5002756516
+    },
+    {
+      "address": "FDXvtVFZAXzbW9ABYbg9p1mH7MZV2BxbTuVWGSh85Qkh",
+      "dex": "pumpswap",
+      "reserveUsd": 1441.768,
+      "volume24hUsd": 25.4606494118
+    },
+    {
+      "address": "9gwxwKnjnNhC25oc31nv3ZHiXaLYTNkd9R7PfP9Ckwhk",
+      "dex": "meteora-dlmm-pro",
+      "reserveUsd": 578.2951,
+      "volume24hUsd": 53.3659026471
+    },
+    {
+      "address": "BXKsUcqEW9BXY417zj7ovmtTcxJvTDQA3HE9hvv9K1AK",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 803.263,
+      "volume24hUsd": 34.408973776
+    },
+    {
+      "address": "2per8tB99umAPvfSZbHTmZwkfCUS8N9hMVsnoYBqzj8j",
+      "dex": "meteora",
+      "reserveUsd": 598.9586,
+      "volume24hUsd": 44.4965127372
+    },
+    {
+      "address": "7DUkohRtjfjcvq5waM1Wb1sRP61ae3TPsymEJRZd4h6Q",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 4158.4163,
+      "volume24hUsd": 6.1456886319
+    },
+    {
+      "address": "KdcztfHmVNRd5qY7oR7AdoNhcpHhjXKesK9JTBnNxwL",
+      "dex": "orca",
+      "reserveUsd": 7087.0793,
+      "volume24hUsd": 3.5717919093
+    },
+    {
+      "address": "FB5p8kyKjRY4miWNk1v4ggcMs74NqrxHwucMASFae1Z6",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 3715.8169,
+      "volume24hUsd": 5.9229882286
+    },
+    {
+      "address": "FexMHaziBWy7Dm9aE6o3Jmf5557MEr5swAs92YRiCENY",
+      "dex": "meteora",
+      "reserveUsd": 1023.3293,
+      "volume24hUsd": 19.8225558989
+    },
+    {
+      "address": "Fu5uXjR17rGbUur294Ke3UxCH8JF5nWYYCe9wqNjDuFr",
+      "dex": "raydium-clmm",
+      "reserveUsd": 2429.1023,
+      "volume24hUsd": 7.1686957646
+    },
+    {
+      "address": "5vVxnXb1XDVUwE82bx5PSZFbEssYqmM5wS9uMzd2kfM2",
+      "dex": "orca",
+      "reserveUsd": 2206.2279,
+      "volume24hUsd": 7.8181105069
+    },
+    {
+      "address": "HGwgJxF7qLCUHwwtoGY69XxmpknaxWdNCabevQHYyKLG",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 919.0233,
+      "volume24hUsd": 18.4556907286
+    },
+    {
+      "address": "Q63pRd5cCFkYLkze6nSJhoRSd3ZFtHWra7a2HfGijQo",
+      "dex": "orca",
+      "reserveUsd": 716.8963,
+      "volume24hUsd": 16.8121533096
+    },
+    {
+      "address": "46uRcsntuEFD8H6Em2x8iXSJakEsgPz3jLJhCDLndr48",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 650.1654,
+      "volume24hUsd": 18.4163079816
+    },
+    {
+      "address": "FdqY5YRqzCwKjY2HYWvtLrcXwqpfgufLpGRJNFh3Qjg7",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 406.8649,
+      "volume24hUsd": 24.1853493741
+    },
+    {
+      "address": "2WrxyuxUToVG79gZe4hRYi8VU7zWdBRrK6LvoJYKQf9h",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 968.6872,
+      "volume24hUsd": 9.7325700796
+    },
+    {
+      "address": "AxsATeRkuWjW9eP8HB6uGu6teumn1hoah8rJHZbz4KUP",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 4443.436,
+      "volume24hUsd": 1.9357522685
+    },
+    {
+      "address": "4y9wdkdXdiK8mu3gqFCaeRD1np1L9cL6YCvaNsL9GxRR",
+      "dex": "orca",
+      "reserveUsd": 1147.3899,
+      "volume24hUsd": 7.4704064986
+    },
+    {
+      "address": "AyFajbj7QEi8CizFnfEjJn3vSUxgDjVKob4A8i618YJD",
+      "dex": "orca",
+      "reserveUsd": 1473.3714,
+      "volume24hUsd": 4.9021584237
+    },
+    {
+      "address": "BJaSQNjHug4jYdTnNeD12UVzUvxh5CEKuP74YQ2B7RXv",
+      "dex": "orca",
+      "reserveUsd": 1403.7167,
+      "volume24hUsd": 4.9234959794
+    },
+    {
+      "address": "8tHKYpHGzNF6mYppc6S8kdzz3xP23V6SLooa1xzEEU9y",
+      "dex": "raydium-clmm",
+      "reserveUsd": 6391.639,
+      "volume24hUsd": 1.0298390927
+    },
+    {
+      "address": "3wNWzjMdstFzN2wagDMXMKXQqLEXfT8pTsKifqiwJuQ5",
+      "dex": "raydium-clmm",
+      "reserveUsd": 371.8364,
+      "volume24hUsd": 15.9971644047
+    },
+    {
+      "address": "GB4Eiwqky2Cn94j45FqZeyKcX7JxWt2NsRnjByypLBVv",
+      "dex": "raydium-clmm",
+      "reserveUsd": 437.7513,
+      "volume24hUsd": 12.3174423401
+    },
+    {
+      "address": "9u5qb75dgAHCup7xjRWN7Qxtfw7dfzutS4SbN4LRhBrQ",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 310.7512,
+      "volume24hUsd": 15.8028307934
+    },
+    {
+      "address": "DrHDSTVwcwo2EQWEBirHRkoTHzHJaKvTKPWYbEHbmscZ",
+      "dex": "raydium-clmm",
+      "reserveUsd": 648.6566,
+      "volume24hUsd": 7.4667466536
+    },
+    {
+      "address": "YyQqyprEP7Ubs1euTGnM6mnLP4pLgkzurqAXG23EAza",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 695.5502,
+      "volume24hUsd": 6.9471327084
+    },
+    {
+      "address": "9svygsyhEqWDMbK1HcaB7LWGDayropRPz7m9ZLVaijeY",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 845.5577,
+      "volume24hUsd": 5.4302552669
+    },
+    {
+      "address": "BDMF137odk6S4DZpfW3ejgwB4hrvwXYmZuAGE8LTsdBY",
+      "dex": "orca",
+      "reserveUsd": 1543.0639,
+      "volume24hUsd": 2.7203080216
+    },
+    {
+      "address": "7RJ5qmsgmvUKK5QtCLT9qHpQMegkiULppHRBNuWso12E",
+      "dex": "raydium",
+      "reserveUsd": 311.5026,
+      "volume24hUsd": 12.049832144
+    },
+    {
+      "address": "AfCggtR1Getcf8eb7KVWWU2FqKs3WLhTrsF67VT2yCsF",
+      "dex": "meteora",
+      "reserveUsd": 500.9044,
+      "volume24hUsd": 7.4900124694
+    },
+    {
+      "address": "6TeFAvk8dqEBM96fgwmk6Tp59moW6ipju3sDTymWFctp",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 277.7458,
+      "volume24hUsd": 12.8733786979
+    },
+    {
+      "address": "GN7tBCoLXXLNjc1MVAxvb4vo67tBYPJSvjRynwrkh9VM",
+      "dex": "raydium-clmm",
+      "reserveUsd": 61.8046,
+      "volume24hUsd": 56.144884449
+    },
+    {
+      "address": "DBX8xmFAgKxMLUvEkP2eUiYgF8DZmDa96dMfXpEXDdQM",
+      "dex": "raydium",
+      "reserveUsd": 440.107,
+      "volume24hUsd": 7.1071553306
+    },
+    {
+      "address": "7J5BnVMUrMAsX4nz188hYuP5iaRMiXBPdfxHLdMAVMx4",
+      "dex": "meteora",
+      "reserveUsd": 168.1386,
+      "volume24hUsd": 14.4950232689
+    },
+    {
+      "address": "bYmwVrKn8SLoVxZpfVN3McDAAuXBV57UUeX7zwMLj6G",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 349.8097,
+      "volume24hUsd": 6.9509004233
+    },
+    {
+      "address": "7vWRTPPBq3aNaJZsrfterTz1BSjht4YSHBXJwnbuV6SC",
+      "dex": "orca",
+      "reserveUsd": 240.1651,
+      "volume24hUsd": 9.5085581421
+    },
+    {
+      "address": "Au85e9qQ9EwpUWUsDLdcH1ZRkre2QYEpX5nNUiMdMvMe",
+      "dex": "orca",
+      "reserveUsd": 683.5084,
+      "volume24hUsd": 2.9713381546
+    },
+    {
+      "address": "Hv9srWyDc3Q8w4godiyYoVgN2K3wzrFkeNB4NYdtXRGu",
+      "dex": "orca",
+      "reserveUsd": 204.3932,
+      "volume24hUsd": 9.4616647651
+    },
+    {
+      "address": "DkVN7RKTNjSSER5oyurf3vddQU2ZneSCYwXvpErvTCFA",
+      "dex": "orca",
+      "reserveUsd": 489.9294,
+      "volume24hUsd": 3.7638784373
+    },
+    {
+      "address": "CWMSMk7knmPqGUbiawRJvYxDdxrYGou8C4xa1wNDrUTM",
+      "dex": "raydium",
+      "reserveUsd": 315.3833,
+      "volume24hUsd": 5.763104649
+    },
+    {
+      "address": "4bZhWcJkNfRxZKj34rRpkXZLCnaZAZQBgf9CQZT4z291",
+      "dex": "pumpswap",
+      "reserveUsd": 436.5434,
+      "volume24hUsd": 4.0081773489
+    },
+    {
+      "address": "2WURsSrRLWDzDNvGQrwPtE2cXLKWn4SvXhyD11FK358S",
+      "dex": "meteora",
+      "reserveUsd": 484.0318,
+      "volume24hUsd": 3.3506481802
+    },
+    {
+      "address": "77fXcm9FJUfPfdazuh3zCdpNzH1kU44PyZZaUpSpzibz",
+      "dex": "meteora",
+      "reserveUsd": 158.6064,
+      "volume24hUsd": 9.3728724135
+    },
+    {
+      "address": "8dsvuob7QzsHzaUvJojSp9cLD1iGioUeqnKMrMTzpZXx",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 285.0188,
+      "volume24hUsd": 5.2036427373
+    },
+    {
+      "address": "C4ZTAnN6Fa6gekjmYaoivD6E4N2ahnqsXmJqUxD5KssH",
+      "dex": "raydium",
+      "reserveUsd": 277.213,
+      "volume24hUsd": 5.218259311
+    },
+    {
+      "address": "6RQTy77f9mFaqWFFWN3QQ674GBnoaVSmzusPipuvLG6v",
+      "dex": "raydium",
+      "reserveUsd": 187.3852,
+      "volume24hUsd": 7.2843965753
+    },
+    {
+      "address": "5XV14a3hgBZGXKcH6BbVXUXff3DJqUohTSCA1XFgpB8F",
+      "dex": "meteora",
+      "reserveUsd": 387.0613,
+      "volume24hUsd": 2.8716713196
+    },
+    {
+      "address": "EKLzUAYxDckeoi8Z2VgcBJ6SdzgCbYESTWw8kfJbQi9D",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 224.3256,
+      "volume24hUsd": 4.6032015502
+    },
+    {
+      "address": "GWcyR1RvXRabEQogiPFQwWZcA5FzEevVeArEDQM4sYWL",
+      "dex": "meteora",
+      "reserveUsd": 220.2145,
+      "volume24hUsd": 4.2289647803
+    },
+    {
+      "address": "9YppX6SgmLedNwxFdztpvtKkaPa1dzioVAgzMxJr3o2P",
+      "dex": "raydium",
+      "reserveUsd": 325.4115,
+      "volume24hUsd": 2.7920893721
+    },
+    {
+      "address": "iZXTZMMS51US5erGnviWfc8CNGx5QDDzp6DERH25EtW",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 690.2841,
+      "volume24hUsd": 1.2531880644
+    },
+    {
+      "address": "D8uCPfoo7pgL4HrPC3VzotmYRQt6A4ciCUPLLs3kr1dk",
+      "dex": "raydium-clmm",
+      "reserveUsd": 198.4038,
+      "volume24hUsd": 4.2054717826
+    },
+    {
+      "address": "C2FcReGfznAmZ5mzWBKVS2kb3y7E7ydgfhrqibYsKqqh",
+      "dex": "raydium-clmm",
+      "reserveUsd": 162.3178,
+      "volume24hUsd": 4.9798639834
+    },
+    {
+      "address": "4hxj5VnYjrD9oBHkgt1yNfToDD57kpXuXvfWKqU5CRbD",
+      "dex": "raydium",
+      "reserveUsd": 210.221,
+      "volume24hUsd": 3.2202631155
+    },
+    {
+      "address": "7YZk1K9TkoK6LMRMjPT6bbnhUcZe5fHBKaX9yDyc3E9N",
+      "dex": "raydium-clmm",
+      "reserveUsd": 567.6985,
+      "volume24hUsd": 1.187544189
+    },
+    {
+      "address": "Gp3GBNq6xW7HKhrrKL5KfCk4bSdhKHeKxWjdgfJCfTQC",
+      "dex": "pumpswap",
+      "reserveUsd": 148.1185,
+      "volume24hUsd": 4.2627676441
+    },
+    {
+      "address": "EdRVgG3c9JHCVhoxYrAthj3DtatfnymowjsVzRxUC3zD",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 230.9567,
+      "volume24hUsd": 2.7061256014
+    },
+    {
+      "address": "PnafoCjyWuVJhkbvcVT5Z2TpzWHEsAiGQE5CQNL3qah",
+      "dex": "stonkfun",
+      "reserveUsd": 2913.6109,
+      "volume24hUsd": 0.2089934984
+    },
+    {
+      "address": "5KwQdLs3mvhBjQUWAgL4mxMS7u7ec76KcFccVUT9pE4u",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 30.5067,
+      "volume24hUsd": 18.9630969248
+    },
+    {
+      "address": "BSgawEJPGqEmhAWF4CMp3EnbSQVtYCwtHPqmziZpSgX9",
+      "dex": "orca",
+      "reserveUsd": 242.5379,
+      "volume24hUsd": 2.3710207871
+    },
+    {
+      "address": "CPPeEZmQgAdyWvDrbYZ9GnGRqcUhKHf4ZHEAGbFPEgx3",
+      "dex": "meteora-dlmm-pro",
+      "reserveUsd": 204.5684,
+      "volume24hUsd": 2.7887188869
+    },
+    {
+      "address": "Aaf7FPoTPBxadUQJDXgMLaLeL2RrygALsJFYyBkRn8gP",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 132.6241,
+      "volume24hUsd": 4.2150146247
+    },
+    {
+      "address": "7QDtMtYZtuvBXpr5dK73ciCEhVM5Q2eWroUYzJRoaSzs",
+      "dex": "raydium-clmm",
+      "reserveUsd": 211.1003,
+      "volume24hUsd": 2.4136911294
+    },
+    {
+      "address": "D7gja1vpHA9fNHfG8X4WfaLpJwWyawmrne5fJVBQJ3ZJ",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 1401.7879,
+      "volume24hUsd": 0.3589298145
+    },
+    {
+      "address": "2q65R44G3EXD3LjDSehMKJrcKRxCLPV5CseWkfLWVhrw",
+      "dex": "orca",
+      "reserveUsd": 413.9105,
+      "volume24hUsd": 1.0221955515
+    },
+    {
+      "address": "9v6w34aMPHPpwNJ25wxGtVxrK6VsxDiZCcoTx5BoPtoX",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 369.1322,
+      "volume24hUsd": 1.1424707286
+    },
+    {
+      "address": "CxNdS2D1uKX58g8hTMzoyyVKrRJGC1VBiLTW3Anv5n5A",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 96.4768,
+      "volume24hUsd": 3.6484248747
+    },
+    {
+      "address": "GV4g9s9H3fhvNNo48NEyqNnnwAADc83ZdFpKaxYiyufr",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 193.2252,
+      "volume24hUsd": 1.8022404201
+    },
+    {
+      "address": "7L4bhrJ4EtydRnvqd7qrLb64Y6vnBSomzF4GKrQj85BH",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 134.8909,
+      "volume24hUsd": 1.8912569314
+    },
+    {
+      "address": "6Fp6f8nHPWdVfSyvnLMg22WzsUREtSHhoWXbKxUEBc7U",
+      "dex": "orca",
+      "reserveUsd": 60.9412,
+      "volume24hUsd": 4.0362723304
+    },
+    {
+      "address": "GijVAxc5WcpkwBySQhmfxrQDqgfs3dog5zHHogrnGJ3s",
+      "dex": "raydium-clmm",
+      "reserveUsd": 107.2912,
+      "volume24hUsd": 2.2382444816
+    },
+    {
+      "address": "vTaijFboyJtf7kmVmwQVEhqU97fmykUaEJpj1EyK2vA",
+      "dex": "orca",
+      "reserveUsd": 1074.9864,
+      "volume24hUsd": 0.2057364322
+    },
+    {
+      "address": "DRMCidd3GwLJeb6LXTr4vM8F4XSrtWdChCX1uesLEmY9",
+      "dex": "meteora",
+      "reserveUsd": 231.0292,
+      "volume24hUsd": 0.9352539903
+    },
+    {
+      "address": "6fjuNZwX2zrjfvu5TFVJs4vymsJDqqzED6iTqQUSce2U",
+      "dex": "meteora",
+      "reserveUsd": 106.1441,
+      "volume24hUsd": 1.7288334225
+    },
+    {
+      "address": "Btd1HSKSdo2YU84MKhubZnZr4Yzecp8B5W3XLzTS4H4h",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 247.693,
+      "volume24hUsd": 0.6875150396
+    },
+    {
+      "address": "6nbZhneYmXD4vhtuW8BnSwms9pj67ym5EiW63vd9AvyH",
+      "dex": "raydium-clmm",
+      "reserveUsd": 310.8501,
+      "volume24hUsd": 0.5356668797
+    },
+    {
+      "address": "D1jfoNeBuh5Mqg8fJkmN8PcDK5TPLR6fnHPKeFHCzXqD",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 33.9776,
+      "volume24hUsd": 4.817795693
+    },
+    {
+      "address": "Ft1cHxNviZQPwR3MkVRrXE8boRyR55Nbe5nuTfQ1QXEn",
+      "dex": "meteora",
+      "reserveUsd": 66.5045,
+      "volume24hUsd": 2.2670232813
+    },
+    {
+      "address": "5VfbjWd8aGE5Y8MtvuCPCnU2HqHwygdHF8Goxexgy2fw",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 117.731,
+      "volume24hUsd": 1.1652850897
+    },
+    {
+      "address": "DS5vJX5YznRkiMchtXmZfgMdhucwhqFhXksWbhV3bXSu",
+      "dex": "orca",
+      "reserveUsd": 148.0096,
+      "volume24hUsd": 0.8728253947
+    },
+    {
+      "address": "8wsh5PY6edM8VKAr3MkEcBk52Z9ZkhPKCYtUGhG1FyQU",
+      "dex": "orca",
+      "reserveUsd": 305.142,
+      "volume24hUsd": 0.4093283477
+    },
+    {
+      "address": "48ZRFBUm6cu4Cq1wYsKPdGjJm8tuPtNumiFNKGfSMPoE",
+      "dex": "orca",
+      "reserveUsd": 59.5556,
+      "volume24hUsd": 2.0948324688
+    },
+    {
+      "address": "APLx2v5Kg19U48ofcoNBDhyFxc9dGicVko2BLktuquxs",
+      "dex": "saros-amm",
+      "reserveUsd": 28.3413,
+      "volume24hUsd": 4.3430510925
+    },
+    {
+      "address": "E5Hy7143eu2XBEtxSFN4Cfo6zLEwD2wXmFnbFZfCTpqy",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 383.2136,
+      "volume24hUsd": 0.2718904429
+    },
+    {
+      "address": "Gr4cK9Dne4WbfnVUDzZsCUQd6VFb7YQCBwCRGYbFzPTc",
+      "dex": "orca",
+      "reserveUsd": 155.1208,
+      "volume24hUsd": 0.5502829343
+    },
+    {
+      "address": "D6RM1gfyfQ6RWAix6wtFAr53jWX14TrhiUSgsbk6XpVH",
+      "dex": "orca",
+      "reserveUsd": 369.4652,
+      "volume24hUsd": 0.2105298798
+    },
+    {
+      "address": "GB7fr2MbeDBiP7fGL87XAhruT9gbSCt1fRYqffJ6eder",
+      "dex": "orca",
+      "reserveUsd": 128.1473,
+      "volume24hUsd": 0.6007837198
+    },
+    {
+      "address": "4kw2KHdouGDCQQUWkpL99xNpJiA8ceDufdiWt8dAP1gD",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 72.1049,
+      "volume24hUsd": 1.0499143093
+    },
+    {
+      "address": "8ipBaTiZgsHDeotaBC8uFeKpmWhDiE7AEAPyYrSJNNSs",
+      "dex": "raydium",
+      "reserveUsd": 175.3275,
+      "volume24hUsd": 0.4259049055
+    },
+    {
+      "address": "9HkBHZenb39hK7gNkZiaEXnhnqz14tL3ZSgASfcLmPbv",
+      "dex": "raydium-clmm",
+      "reserveUsd": 393.9179,
+      "volume24hUsd": 0.1514374378
+    },
+    {
+      "address": "5VKuXiFkjGDcWoXTySJ6EcDqprUfz5Lq5fFzE6wVXnBQ",
+      "dex": "meteora",
+      "reserveUsd": 134.8699,
+      "volume24hUsd": 0.4385395505
+    },
+    {
+      "address": "4TuDBxJUofDqo6EbcByESnFzMfsuCQKMkoogYXRX4G4c",
+      "dex": "meteora",
+      "reserveUsd": 113.9586,
+      "volume24hUsd": 0.4908489976
+    },
+    {
+      "address": "8Fj8Cjt49AXwRRTEp7BdicniecC1jnS7DpdTNTCgYrFA",
+      "dex": "meteora",
+      "reserveUsd": 147.0466,
+      "volume24hUsd": 0.3493211517
+    },
+    {
+      "address": "A9GSdnNW8BDiSKdbjZhCYm2Rge2yD5qVWR92YPbB8q6o",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 111.0891,
+      "volume24hUsd": 0.4488416196
+    },
+    {
+      "address": "ArszScke5tDvYcs3MdzVx7D3jn5nuRWtLA8HPBdQ6fz",
+      "dex": "orca",
+      "reserveUsd": 40.7334,
+      "volume24hUsd": 1.2214671289
+    },
+    {
+      "address": "8GHi8VU648MkZ5Svn2zUHkj1FTbzFy3YouWS2eAXYLWG",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 66.4002,
+      "volume24hUsd": 0.6692678588
+    },
+    {
+      "address": "Jis1sFS4YhAjPSDu5NUTUKayd58zJDP9huNx33LmWiJ",
+      "dex": "meteora",
+      "reserveUsd": 59.8678,
+      "volume24hUsd": 0.6121681244
+    },
+    {
+      "address": "AFhRY5ApsgbR4MF5Rf45hebpTfq5aKp8HXpnpMXiwY7",
+      "dex": "meteora",
+      "reserveUsd": 42.296,
+      "volume24hUsd": 0.716168218
+    },
+    {
+      "address": "FZLov7Ax4e38MbseATYsutKV5FL4Gxc4cajdAfymo4Gv",
+      "dex": "orca",
+      "reserveUsd": 56.65,
+      "volume24hUsd": 0.4938083018
+    },
+    {
+      "address": "GGjp3fZD6MHZ4paN9Arsv1hjZSqAqSCz2GrSYHczAKD4",
+      "dex": "meteora",
+      "reserveUsd": 11.4576,
+      "volume24hUsd": 2.0773278495
+    },
+    {
+      "address": "5D5kZsrTBD1MWmSGpd5nq1RLwzETiEShQzJHoMG9Tnor",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 103.0028,
+      "volume24hUsd": 0.1958619844
+    },
+    {
+      "address": "DDSKpHnh6EVrkf9D4JVs2jMT8gYCryanAg3onVRQxzR9",
+      "dex": "orca",
+      "reserveUsd": 79.0714,
+      "volume24hUsd": 0.2472400479
+    },
+    {
+      "address": "D58yVqQUNk6LWqXoiWfYyskACuUNdF8xi6EYVJGjryFq",
+      "dex": "meteora",
+      "reserveUsd": 83.3203,
+      "volume24hUsd": 0.2275684975
+    },
+    {
+      "address": "FzzuhatP1MJ2G1NHKCetGu4BgtwDVaZNLcCNPf5WobHr",
+      "dex": "meteora",
+      "reserveUsd": 35.2009,
+      "volume24hUsd": 0.5345829784
+    },
+    {
+      "address": "3oVMY7ZWkEQoryvLz7ExfV97AygVoGaAWDtHsfPAdHGa",
+      "dex": "raydium-clmm",
+      "reserveUsd": 20.5736,
+      "volume24hUsd": 0.8741323555
+    },
+    {
+      "address": "BTbGj348CN9Kfuk7okHGXtha1zrn6mWTWHwmpJ1WV6bv",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 66.3395,
+      "volume24hUsd": 0.2320715244
+    },
+    {
+      "address": "2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL",
+      "dex": "meteora",
+      "reserveUsd": 293785.7138,
+      "volume24hUsd": 0.00004030721985
+    },
+    {
+      "address": "A2cToPBamUQ7Y1BjMH1Mo1ewr2T2XQ2rTXjPtZLmHEqs",
+      "dex": "orca",
+      "reserveUsd": 29.7263,
+      "volume24hUsd": 0.2540711244
+    },
+    {
+      "address": "9vcNSuareP6uQvgq63Y9ADTzfETuaV4TLBD78DuygksW",
+      "dex": "orca",
+      "reserveUsd": 35.7804,
+      "volume24hUsd": 0.2093380787
+    },
+    {
+      "address": "ENzVpM8hETNQGv9GeEc18dAwzDVS2NJbpAvjzNAJWVi9",
+      "dex": "orca",
+      "reserveUsd": 58.1158,
+      "volume24hUsd": 0.1267896444
+    },
+    {
+      "address": "Ea7Q7R9CzCpdBQZVEDKrKRMdZ61r91PWDxcnBZgPkDC6",
+      "dex": "raydium",
+      "reserveUsd": 41.4517,
+      "volume24hUsd": 0.1743423192
+    },
+    {
+      "address": "CgiUxpGFP9NaLC7JV396X2Y6QcmpxZf5eq2ph4YgsEyX",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 9.0012,
+      "volume24hUsd": 0.6798836712
+    },
+    {
+      "address": "DD3kB3fjUGpQQGhPcAuXuBViyuWuoiyeZvBg31gmiELM",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 9.9437,
+      "volume24hUsd": 0.5594358948
+    },
+    {
+      "address": "4MUUppFYUTJeWV9hcLodrfmazSvspAcKrz6aW9uzwoBU",
+      "dex": "orca",
+      "reserveUsd": 38.3894,
+      "volume24hUsd": 0.09980357895
+    },
+    {
+      "address": "Cidms1NTWB1k2HfVew8QUtxNQ23HzQ8bBSMUvUjQyhKk",
+      "dex": "meteora",
+      "reserveUsd": 15.6924,
+      "volume24hUsd": 0.2381468011
+    },
+    {
+      "address": "2DZDGgL4qrgw8rzyhztkQBdKiGrH1cY5ghuBWiRe6qF4",
+      "dex": "raydium",
+      "reserveUsd": 25.8683,
+      "volume24hUsd": 0.09764877657
+    },
+    {
+      "address": "DRPh9QmuvQfoQsYCg2hPdbELnkZkho93PBqP4sDGmnDv",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 17.4894,
+      "volume24hUsd": 0.1355137041
+    },
+    {
+      "address": "CoHWvRYob4vbLo2xYZPHoxFCc8tzXRssvr9qEVXR2YnG",
+      "dex": "orca",
+      "reserveUsd": 13.5077,
+      "volume24hUsd": 0.164241667
+    },
+    {
+      "address": "EcYGLND94Cp15QUMXS3SUceHVK7NBmcZVHvVQbrEUoWu",
+      "dex": "raydium",
+      "reserveUsd": 19.2473,
+      "volume24hUsd": 0.09992842308
+    },
+    {
+      "address": "AN74v7PavWWRSigJKHytFEkAJgphjZJjeofL1zVCP8xJ",
+      "dex": "meteora",
+      "reserveUsd": 5.5646,
+      "volume24hUsd": 0.3296483833
+    },
+    {
+      "address": "JDF4ttPGDXmTvffapaReoUSmumNvaGnD76xGFSPwsp96",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 19.6567,
+      "volume24hUsd": 0.09060052128
+    },
+    {
+      "address": "8ruDME2JQX19m8wX6DHxhYA5qg5davvNpYmBJDCDo6i5",
+      "dex": "meteora",
+      "reserveUsd": 11.1299,
+      "volume24hUsd": 0.1567924096
+    },
+    {
+      "address": "F8okA15EgBe2XjYCNFkDkZWQrD8eXkPnZfaXPTVjKx5b",
+      "dex": "raydium",
+      "reserveUsd": 13.5178,
+      "volume24hUsd": 0.1088595126
+    },
+    {
+      "address": "4DY2Dep5uqQCUtyMAgQK5PZLs834TgSFzQxtQBpu5Hgr",
+      "dex": "meteora",
+      "reserveUsd": 15.8555,
+      "volume24hUsd": 0.0898710574
+    },
+    {
+      "address": "BssMa7Hx38qaiEitiscr5r3BZJbx6CToQ5ivPXQ7Q5Lo",
+      "dex": "defituna",
+      "reserveUsd": 23.1229,
+      "volume24hUsd": 0.0428044255
+    },
+    {
+      "address": "EqNzMLPJaYA1vN65foWEfvzufu9c3SW3zN3kx46ponBR",
+      "dex": "pancakeswap-v3-solana",
+      "reserveUsd": 266.4425,
+      "volume24hUsd": 0.002543852645
+    },
+    {
+      "address": "AiH3q5APydBLQSrkhagVJ6Wjqdaw3EW1gmikLRTd8Fty",
+      "dex": "meteora",
+      "reserveUsd": 12.4849,
+      "volume24hUsd": 0.04513850772
+    },
+    {
+      "address": "2aa8A35EhYWqu5xtDu9MBgXJa8KZvpTYsS3rqnZZECAJ",
+      "dex": "meteora",
+      "reserveUsd": 9.3017,
+      "volume24hUsd": 0.05266979299
+    },
+    {
+      "address": "5c1muthW8MBWhGmavLtqyyN7va59veQtvmdxQB4T41pJ",
+      "dex": "meteora",
+      "reserveUsd": 11.4911,
+      "volume24hUsd": 0.03929128041
+    },
+    {
+      "address": "CXwAXM7zPkM4zs1uiphsRMYNAghQLu4eLD5hf8wsczcx",
+      "dex": "orca",
+      "reserveUsd": 4.6255,
+      "volume24hUsd": 0.0856748566
+    },
+    {
+      "address": "2Fkb7bDy3tRNBcJSGGUT1cE9VwZUMm7ZqQwwyrJocyhJ",
+      "dex": "raydium-clmm",
+      "reserveUsd": 7.493,
+      "volume24hUsd": 0.04601864037
+    },
+    {
+      "address": "ARSqYHDYqjHHPhhy2fgs6w66WXwaqFj4Lgd2srMSSo4i",
+      "dex": "pumpswap",
+      "reserveUsd": 7.8146,
+      "volume24hUsd": 0.03111867983
+    },
+    {
+      "address": "FzgAY4P1Ewc9DusU7gNkuWwfZmDbcSgDVhM999meRaXd",
+      "dex": "byreal",
+      "reserveUsd": 2.0113,
+      "volume24hUsd": 0.1191550384
+    },
+    {
+      "address": "6Evk5AhTThs6QdswvdjzrophcHfFVYbKM6G91aSjkTY7",
+      "dex": "raydium-clmm",
+      "reserveUsd": 2.0721,
+      "volume24hUsd": 0.08719624552
+    },
+    {
+      "address": "AY61kQkSMf4r3UKXSFWcmqY7qfrKgcR3RMn4L5jC4m8D",
+      "dex": "raydium",
+      "reserveUsd": 2.5526,
+      "volume24hUsd": 0.06223557985
+    },
+    {
+      "address": "8NpkXbsfZdg3g5xa9qsfjpFAM1d3pxSReAeVt8eTFNiU",
+      "dex": "raydium-clmm",
+      "reserveUsd": 8.3213,
+      "volume24hUsd": 0.01763395616
+    },
+    {
+      "address": "HAp6UkgVpL5Vvm6JT28A5P2ifpNaBAoZqdBFTb6KoXyC",
+      "dex": "meteora",
+      "reserveUsd": 3.8189,
+      "volume24hUsd": 0.0264277745
+    },
+    {
+      "address": "XdeHCv45mAC22dC4QLKYMJigsFLopp5acchhRkm4uCV",
+      "dex": "meteora-damm-v2",
+      "reserveUsd": 3.8096,
+      "volume24hUsd": 0.02438486211
+    },
+    {
+      "address": "95H4VjXWEn6nS4XC51BF1xmAUQUbbDrTKfh7sh5LzSof",
+      "dex": "orca",
+      "reserveUsd": 3.6091,
+      "volume24hUsd": 0.01504900963
+    }
+  ],
   "bestScreenedPool": {
     "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
     "dex": "meteora",
-    "reserveUsd": 1359365.2324,
-    "volume24hUsd": 329178.396385582,
-    "screenedCapacityUsd": 27187.304648
+    "reserveUsd": 1362302.849,
+    "volume24hUsd": 329178.396358159,
+    "screenedCapacityUsd": 27246.056979999998
   },
   "primaryPoolCreatedAt": "2024-03-19T03:11:43Z",
   "tokenFirstSeen": null,
@@ -103,6 +1305,6 @@
     "holder-data",
     "deployer-history"
   ],
-  "generatedAt": "2026-12-14T12:49:39.822Z",
+  "generatedAt": "2026-12-14T12:57:58.727Z",
   "stale": false
 }

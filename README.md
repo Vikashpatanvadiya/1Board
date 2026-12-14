@@ -1,5 +1,7 @@
 # 1Board — Solana Long-Tail Analytics
 
+**Liquidity Stress Lab:** open any token's Exit Lab, enter a position size, and simulate liquidity withdrawals, falling turnover, or the loss of a DEX. A clickable resilience map shows which scenarios still meet the screen, which venue remains strongest, and the position's reserve/turnover breakpoints. Download a JSON evidence bundle to reproduce the scenario. See the [winner comparison and feature rationale](docs/WINNER_COMPARISON.md).
+
 The [hackathon first-place plan](HACKATHON_PLAN.md) tracks the judging criteria, submission deliverables, and remaining work. The new [Field Note](/field-note) turns the sampled pool-survival data into a shareable finding with its denominator, thresholds, capture time, and limitations beside the claim. This field-note feature was built during the December 2026 hackathon window.
 
 The field note links to `/api/survival/evidence?checkpoint=7d`, which returns the individual observed pools behind the seven-day rates, both thresholds, exact counts, and a SHA-256 digest of the sorted observations. It does not claim an onchain anchor until one is actually verified.

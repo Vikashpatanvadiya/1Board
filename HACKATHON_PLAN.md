@@ -14,6 +14,8 @@ Current as of 14 December 2026. Track: Analytics, Data & Media. Submission windo
 
 ## Differentiating product workflow
 
+**Next feature implemented: Liquidity Stress Lab.** The Exit Lab now simulates reserve withdrawals, turnover declines, and DEX unavailability across the observed pool sample. It reranks venues, exposes independent breakpoints, provides a clickable resilience map, and exports reproducible scenario evidence. Historical winner comparison and limits are recorded in [docs/WINNER_COMPARISON.md](docs/WINNER_COMPARISON.md). Verification: 124 tests passed, isolated production build passed, browser interaction changed the selected venue as expected, and the exported JSON reproduced its result exactly from 200 pool inputs.
+
 The original field note proves that retained pool reserves can coexist with no meaningful trading. The new **Exit Reality Lab** turns that insight into a reusable research workflow for a trader: paste any Solana mint, enter a position size, inspect the indexed venue with the highest screened capacity under explicit reserve and volume thresholds, see liquidity fragmented across the five deepest pools, and copy a dated evidence brief. It uses CoinGecko's pool data as the product's input. It does not treat pooled reserves as a single executable quote or present a sample's seven-day rate as a token-specific forecast.
 
 This adapts [YieldCompass's](https://colosseum.com/projects/explore/yieldcompass) demonstrated pattern of moving from a broad risk map to a granular comparison and explicit methodology. The distinction here is a size-specific liquidity and activity question for Solana long-tail tokens. Winner status is evidence of a compelling product pattern, not evidence that this feature will win.

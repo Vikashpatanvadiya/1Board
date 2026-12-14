@@ -142,6 +142,7 @@ export async function GET(
     let topPoolVolume24hUsd: number | null = null;
     let poolCapacity: NonNullable<TokenVerdict["poolCapacity"]> = [];
     let indexedPoolCount = 0;
+    let exitPools: NonNullable<TokenVerdict["exitPools"]> = [];
     let bestScreenedPool: NonNullable<TokenVerdict["bestScreenedPool"]> | null = null;
 
     try {
@@ -181,6 +182,7 @@ export async function GET(
 
       if (totalLiq > 0) liquidityUsd = totalLiq;
       bestScreenedPool = selectBestScreenedPool(poolCapacity);
+      exitPools = [...poolCapacity];
       poolCapacity = poolCapacity.sort((a, b) => b.reserveUsd - a.reserveUsd).slice(0, 5);
     } catch (poolErr) {
       console.warn("[/api/token] pool fetch failed:", poolErr);
@@ -436,6 +438,7 @@ export async function GET(
       primaryPoolVolume24hUsd: topPoolVolume24hUsd,
       poolCapacity,
       indexedPoolCount,
+      exitPools,
       bestScreenedPool,
       primaryPoolCreatedAt: topPoolCreatedAt,
       tokenFirstSeen,

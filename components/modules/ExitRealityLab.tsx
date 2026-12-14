@@ -5,6 +5,7 @@ import { useSurvival } from "@/lib/api";
 import { assessExitReality, type ExitCondition } from "@/lib/analytics/exit-reality";
 import type { TokenVerdict } from "@/lib/types/terminal";
 import { Card } from "@/components/ui/Card";
+import { LiquidityStressLab } from "@/components/modules/LiquidityStressLab";
 
 const COPY: Record<ExitCondition, { title: string; tone: string; detail: string }> = {
   unavailable: { title: "Capacity unknown", tone: "text-fg-soft", detail: "The largest pool does not have both reserve and trading observations. Refresh the token data to run this screen." },
@@ -69,6 +70,8 @@ export function ExitRealityLab({ token }: { token: TokenVerdict }) {
       {result.reserveNeededForLowPressure !== null && <p className="mt-4 text-sm leading-6 text-fg-soft">For this position to fall below both screening thresholds, this pool would need at least <strong className="text-fg">{money(result.reserveNeededForLowPressure)}</strong> in reserves and <strong className="text-fg">{money(result.volumeNeededForLowPressure)}</strong> of trailing 24-hour volume.</p>}
       <button type="button" onClick={copyBrief} disabled={!Number.isFinite(amountUsd) || amountUsd <= 0} className="mt-5 rounded-lg border border-gold/50 bg-gold-muted px-4 py-2 text-sm font-semibold text-gold hover:border-gold disabled:cursor-not-allowed disabled:opacity-40">{copied ? "Copied evidence brief" : "Copy evidence brief"}</button>
     </Card>
+
+    <LiquidityStressLab key={token.mint} token={token} amountUsd={amountUsd} />
 
     <Card>
       <h3 className="text-lg font-semibold">Where the liquidity actually sits</h3>
