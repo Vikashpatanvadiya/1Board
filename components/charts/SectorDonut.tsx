@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Cell,
-  PieChart,
-  Pie,
-  Tooltip,
-  ResponsiveContainer,
-  Legend,
-} from "recharts";
+import { Cell, PieChart, Pie, Tooltip, ResponsiveContainer } from "recharts";
 import type { SectorWow } from "@/lib/types";
 import { SECTOR_COLORS } from "@/lib/sector-mapping";
 import { fmtCompact } from "@/lib/format";
@@ -64,37 +57,68 @@ export function SectorDonut({ data }: SectorDonutProps) {
     .map((d) => ({ ...d, displayShare: d.dominancePct }));
 
   return (
-    <ResponsiveContainer width="100%" height={300}>
-      <PieChart>
-        <Pie
-          data={chartData}
-          dataKey="displayShare"
-          nameKey="sector"
-          cx="50%"
-          cy="50%"
-          innerRadius="52%"
-          outerRadius="78%"
-          paddingAngle={2}
-          strokeWidth={0}
-        >
-          {chartData.map((entry) => (
-            <Cell
-              key={entry.sector}
-              fill={SECTOR_COLORS[entry.sector] ?? "#6B7280"}
-              opacity={0.85}
-            />
+    <div className="grid items-center gap-5 sm:grid-cols-[minmax(150px,.85fr)_minmax(0,1fr)]">
+      <div className="relative min-w-0">
+        <ResponsiveContainer width="100%" height={280}>
+          <PieChart>
+            <Pie
+              data={chartData}
+              dataKey="displayShare"
+              nameKey="sector"
+              cx="50%"
+              cy="50%"
+              innerRadius="66%"
+              outerRadius="88%"
+              paddingAngle={2}
+              strokeWidth={0}
+            >
+              {chartData.map((entry) => (
+                <Cell
+                  key={entry.sector}
+                  fill={SECTOR_COLORS[entry.sector] ?? "var(--text-muted)"}
+                />
+              ))}
+            </Pie>
+            <Tooltip content={<CustomTooltip />} />
+          </PieChart>
+        </ResponsiveContainer>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span className="font-mono text-3xl text-fg">{chartData.length}</span>
+          <span className="mt-1 text-xs text-fg-faint">sectors tracked</span>
+        </div>
+      </div>
+      <ul
+        className="flex min-w-0 flex-col gap-3"
+        aria-label="Sector allocations"
+      >
+        {[...chartData]
+          .sort((a, b) => b.dominancePct - a.dominancePct)
+          .map((entry) => (
+            <li key={entry.sector} className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="flex min-w-0 items-center gap-2 text-fg-soft">
+                  <span
+                    className="size-2 shrink-0 rounded-full"
+                    style={{ background: SECTOR_COLORS[entry.sector] }}
+                  />
+                  {entry.sector}
+                </span>
+                <span className="font-mono text-fg">
+                  {entry.dominancePct.toFixed(1)}%
+                </span>
+              </div>
+              <div className="h-1 overflow-hidden rounded-full bg-raised">
+                <div
+                  className="h-full rounded-full"
+                  style={{
+                    width: `${entry.dominancePct}%`,
+                    background: SECTOR_COLORS[entry.sector],
+                  }}
+                />
+              </div>
+            </li>
           ))}
-        </Pie>
-        <Tooltip content={<CustomTooltip />} />
-        <Legend
-          iconType="circle"
-          iconSize={8}
-          wrapperStyle={{ fontSize: 11 }}
-          formatter={(value) => (
-            <span style={{ color: "var(--fg-soft)" }}>{value}</span>
-          )}
-        />
-      </PieChart>
-    </ResponsiveContainer>
+      </ul>
+    </div>
   );
 }

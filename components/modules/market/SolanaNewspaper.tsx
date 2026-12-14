@@ -5,7 +5,6 @@ import { useNews } from "@/lib/api";
 import { LoadingPanel, ErrorPanel } from "@/components/ui/DataState";
 import { fmtAgo } from "@/lib/format";
 import type { NewsArticle } from "@/lib/types";
-import { Button } from "@/components/primitives/button";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 export const storyHref = (article: NewsArticle) =>
   `/news?story=${encodeURIComponent(article.url)}`;
@@ -17,39 +16,48 @@ function Section({
   lead?: boolean;
 }) {
   return (
-    <article className="flex flex-col gap-4 border-b border-current/20 pb-6">
+    <article
+      className={
+        lead
+          ? `${article.thumb ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]" : ""} grid items-start gap-5 border-b border-current/30 pb-5`
+          : "mb-5 flex break-inside-avoid flex-col gap-3 border-b border-current/20 pb-5"
+      }
+    >
       {article.thumb && (
         <img
           src={article.thumb}
           alt=""
-          className={`w-full object-cover grayscale ${lead ? "max-h-80" : "max-h-48"}`}
+          className={`aspect-video w-full object-cover grayscale ${lead ? "max-h-72" : "max-h-44"}`}
           loading="lazy"
           referrerPolicy="no-referrer"
         />
       )}
-      <p className="newspaper-kicker">
-        {article.source} · {fmtAgo(article.publishedAt)}
-      </p>
-      <h3
-        className={
-          lead
-            ? "text-3xl font-bold leading-tight md:text-4xl"
-            : "text-xl font-bold leading-snug"
-        }
-      >
-        <Link href={storyHref(article)} className="hover:underline">
-          {article.title}
+      <div className="flex min-w-0 flex-col gap-3">
+        <p className="newspaper-kicker">
+          {article.source} · {fmtAgo(article.publishedAt)}
+        </p>
+        <h3
+          className={
+            lead
+              ? "text-3xl font-bold leading-tight md:text-4xl"
+              : "text-xl font-bold leading-snug"
+          }
+        >
+          <Link href={storyHref(article)} className="hover:underline">
+            {article.title}
+          </Link>
+        </h3>
+        {article.description && (
+          <p className="leading-7">{article.description}</p>
+        )}
+        <Link
+          className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold underline underline-offset-4"
+          href={storyHref(article)}
+        >
+          Read the briefing{" "}
+          <ArrowUpRight aria-hidden="true" className="size-4" />
         </Link>
-      </h3>
-      {article.description && (
-        <p className="leading-7">{article.description}</p>
-      )}
-      <Link
-        className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold underline underline-offset-4"
-        href={storyHref(article)}
-      >
-        Read the briefing <ArrowUpRight aria-hidden="true" className="size-4" />
-      </Link>
+      </div>
     </article>
   );
 }
@@ -62,11 +70,11 @@ export function SolanaNewspaper() {
   if (error && !data)
     return <ErrorPanel error={error} onRetry={() => mutate()} />;
   if (!data || (isLoading && !data))
-    return <LoadingPanel rows={8} label="Opening Solana News" />;
+    return <LoadingPanel rows={8} label="Opening Crypto News" />;
   return (
     <section
       className="solana-newspaper"
-      aria-label="Solana News digital newspaper"
+      aria-label="Crypto News digital newspaper"
     >
       <div className="newspaper-kicker flex flex-wrap justify-between gap-3 border-b border-current pb-3">
         <span>Published by Control</span>
@@ -81,12 +89,12 @@ export function SolanaNewspaper() {
         </span>
         <span>Digital edition</span>
       </div>
-      <header className="border-b-4 border-double border-current py-5 text-center">
+      <header className="border-b-4 border-double border-current py-4 text-center">
         <Link href="/news" className="newspaper-masthead">
-          Solana News
+          Crypto News
         </Link>
         <p className="newspaper-kicker mt-3">
-          Markets · Technology · The Solana ecosystem
+          Markets · Technology · Crypto culture
         </p>
       </header>
       {(error || (data as { stale?: boolean }).stale) && (
@@ -132,7 +140,7 @@ export function SolanaNewspaper() {
               <img
                 src={selected.thumb}
                 alt=""
-                className="max-h-[420px] w-full object-cover grayscale"
+                className="max-h-80 w-full object-cover grayscale"
                 referrerPolicy="no-referrer"
               />
               <figcaption className="newspaper-kicker mt-2">
@@ -190,23 +198,18 @@ export function SolanaNewspaper() {
         </article>
       ) : (
         <>
-          <div className="my-6 border-b border-current/30 pb-4">
-            <h1 className="text-3xl font-bold">The market, in focus.</h1>
+          <div className="my-4 border-b border-current/30 pb-3">
+            <h1 className="text-2xl font-bold">Today’s briefing</h1>
             <p className="mt-2 text-sm leading-6">
               Solana-related headlines first, followed by wider crypto coverage.
               Open any story to read its in-app briefing.
             </p>
           </div>
           {data.articles.length ? (
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <div className="flex flex-col gap-5">
               <Section article={data.articles[0]} lead />
-              <div className="flex flex-col gap-6 lg:border-l lg:border-current/20 lg:pl-6">
-                {data.articles.slice(1, 4).map((article) => (
-                  <Section key={article.url} article={article} />
-                ))}
-              </div>
-              <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-3">
-                {data.articles.slice(4, 16).map((article) => (
+              <div className="columns-1 gap-6 md:columns-2 xl:columns-3">
+                {data.articles.slice(1, 16).map((article) => (
                   <Section key={article.url} article={article} />
                 ))}
               </div>
@@ -218,8 +221,8 @@ export function SolanaNewspaper() {
           )}
         </>
       )}
-      <footer className="newspaper-kicker mt-8 flex flex-wrap justify-between gap-3 border-t-4 border-double border-current pt-4">
-        <span>Solana News / Control</span>
+      <footer className="newspaper-kicker mt-4 flex flex-wrap justify-between gap-3 border-t-4 border-double border-current pt-4">
+        <span>Crypto News / Control</span>
         <span>
           Headlines and metadata via CoinGecko · Sources credited per story
         </span>

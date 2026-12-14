@@ -1,4 +1,4 @@
-# Recap media and Solana News
+# Recap media and Crypto News
 
 ## Local recap exports
 
@@ -21,7 +21,7 @@ The optional panel submits only after a user confirms provider usage and clicks 
 
 The connector is designed for a local/single-owner instance. A public multi-user deployment needs authentication, per-user budgets, persistent job ownership, and distributed idempotency before exposing an account's generation credits. This task does not deploy the app or incur provider charges. Live inference requires real credentials and has not been claimed as verified by mocked protocol tests.
 
-## Solana News
+## Crypto News
 
 `/news` is an editorial digital newspaper, an intentional serif/paper exception to the dashboard theme. News rows open `/news?story=…` within Control. The selected story is resolved only against the CoinGecko feed; arbitrary URLs are never fetched by the server.
 

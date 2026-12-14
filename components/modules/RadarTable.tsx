@@ -330,7 +330,16 @@ function RowItem({ row }: { row: RadarRow }) {
         )}
       </td>
       <td className="py-2.5 pr-4">
-        <VerdictChip verdict={row.verdict} size="sm" />
+        <VerdictChip
+          verdict={row.verdict}
+          size="sm"
+          href={
+            row.verdict === "watch"
+              ? `/watchlist?mint=${encodeURIComponent(row.mint)}`
+              : undefined
+          }
+          actionLabel={`Set up a watch for ${row.name ?? row.symbol ?? "this token"}`}
+        />
       </td>
     </tr>
   );

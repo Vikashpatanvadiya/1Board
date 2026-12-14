@@ -120,7 +120,7 @@ export default function NarrativesPage() {
               </span>
             }
           >
-            Sector Market Share
+            Where market value sits
           </CardTitle>
           <SectorDonut data={wow} />
         </Card>
@@ -133,7 +133,7 @@ export default function NarrativesPage() {
               </span>
             }
           >
-            Share Rotation (Waterfall)
+            Where share is moving
           </CardTitle>
           <ShareWaterfall data={wow} />
         </Card>
@@ -149,7 +149,7 @@ export default function NarrativesPage() {
               </span>
             }
           >
-            Sector Share Trend
+            The allocation over time
           </CardTitle>
           <StackedAreaChart data={weeks} />
           <p className="mt-3 text-xs leading-5 text-fg-faint">
@@ -335,11 +335,11 @@ function Tile({
   sub: string;
 }) {
   return (
-    <div className="rounded-xl border border-line bg-panel p-4">
+    <div className="control-card flex flex-col gap-2 p-5">
       <div className="text-[11px] font-medium uppercase tracking-wide text-fg-faint">
         {label}
       </div>
-      <div className="tnum mt-1 text-xl font-bold text-fg">{value}</div>
+      <div className="tnum font-mono text-2xl font-normal tracking-tight text-fg">{value}</div>
       <div className="mt-0.5 text-xs text-fg-soft">{sub}</div>
     </div>
   );

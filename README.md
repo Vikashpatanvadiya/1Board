@@ -1,6 +1,6 @@
 # Control — Solana Market Intelligence
 
-**Recap media and news:** stored recaps include local video/PNG/caption exports and X drafts. An optional OpenHiggsfield-compatible provider connector adds illustrative image/video generation using server credentials. `/news` opens credited CoinGecko briefings in an in-app Solana News edition. See [media studio setup and limits](docs/MEDIA_STUDIO.md).
+**Recap media and news:** stored recaps include local video/PNG/caption exports and X drafts. An optional OpenHiggsfield-compatible provider connector adds illustrative image/video generation using server credentials. `/news` opens credited CoinGecko briefings in an in-app Crypto News edition. See [media studio setup and limits](docs/MEDIA_STUDIO.md).
 
 **Interface:** Control uses an original caret identity, self-hosted Geist fonts, shadcn/ui primitives, grouped navigation, a four-step research tour, and a searchable glossary with hover and tap explanations. Start at `/`, explore markets in `/discover`, inspect them in `/token`, and track changes in `/watchlist`. Design tokens and reference attribution are in [brand.md](brand.md).
 

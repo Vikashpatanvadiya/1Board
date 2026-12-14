@@ -54,7 +54,7 @@ const GROUPS = [
     items: [
       { href: "/survival", label: "Pool survival", icon: Activity },
       { href: "/field-note", label: "Field notes", icon: NotebookPen },
-      { href: "/news", label: "Solana News", icon: NotebookPen },
+      { href: "/news", label: "Crypto News", icon: NotebookPen },
       { href: "/recap", label: "Recap & media", icon: CalendarDays },
       { href: "/embeds", label: "Chart studio", icon: Code2 },
     ],

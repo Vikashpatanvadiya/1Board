@@ -1,100 +1,145 @@
 "use client";
-
+import { ArrowUpRight, ChartNoAxesCombined } from "lucide-react";
 import { SECTOR_COLORS } from "@/lib/sector-mapping";
-import { Gauge } from "@/components/ui/Gauge";
 import type { SectorWow } from "@/lib/types";
 import { fmtCompact, fmtPp } from "@/lib/format";
-
-interface DominantNarrativeCardProps {
-  dominantSector: string | null;
-  rotationScore: number;
-  wow: SectorWow[];
-}
-
 export function DominantNarrativeCard({
   dominantSector,
   rotationScore,
   wow,
-}: DominantNarrativeCardProps) {
-  const dominant = wow.find((w) => w.sector === dominantSector);
-
-  // Rotation score 0–1 → 0–100 for the gauge; > 0.03 is "moderate".
-  const gaugeValue = Math.min(100, Math.round(rotationScore * 1000));
-  const rotationLabel =
-    gaugeValue > 30 ? "High rotation" : gaugeValue > 10 ? "Moderate" : "Low rotation";
-
+}: {
+  dominantSector: string | null;
+  rotationScore: number;
+  wow: SectorWow[];
+}) {
+  const ranked = [...wow].sort((a, b) => b.dominancePct - a.dominancePct);
+  const leader =
+    wow.find((item) => item.sector === dominantSector) ?? ranked[0];
+  const hasHistory = wow.some((item) => item.shareChange7dPp !== null);
+  const score = Math.max(0, Math.min(100, rotationScore * 100));
+  const label =
+    score > 30
+      ? "High rotation"
+      : score > 10
+        ? "Moderate rotation"
+        : "Low rotation";
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      {/* Dominant narrative */}
-      <div
-        className="rounded-xl border p-4"
-        style={{
-          borderColor: dominant
-            ? (SECTOR_COLORS[dominant.sector] ?? "var(--border)") + "60"
-            : "var(--border)",
-          background: dominant
-            ? (SECTOR_COLORS[dominant.sector] ?? "transparent") + "12"
-            : "var(--bg-panel)",
-        }}
+    <div className="grid gap-4 lg:grid-cols-2">
+      <section
+        className="control-card flex flex-col gap-5 p-6"
+        aria-label="Sector leadership"
       >
-        <div className="text-[11px] font-medium uppercase tracking-wide text-fg-faint">
-          Dominant Narrative
+        <div className="flex items-center justify-between">
+          <p className="control-eyebrow">
+            {dominantSector
+              ? "Gaining market share"
+              : "Largest current allocation"}
+          </p>
+          <ArrowUpRight aria-hidden="true" className="size-5 text-fg-faint" />
         </div>
-        {dominant ? (
+        {leader ? (
           <>
-            <div
-              className="mt-1.5 flex items-center gap-2 text-xl font-bold"
-              style={{ color: SECTOR_COLORS[dominant.sector] ?? "var(--fg)" }}
-            >
-              <span
-                className="h-3 w-3 rounded-full"
-                style={{ background: SECTOR_COLORS[dominant.sector] }}
-              />
-              {dominant.sector}
-            </div>
-            <div className="mt-2 space-y-0.5 text-xs text-fg-soft">
+            <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                Share: <span className="font-semibold text-fg">{dominant.dominancePct.toFixed(1)}%</span>
-              </div>
-              {dominant.shareChange7dPp !== null && (
-                <div>
-                  7d Δ share:{" "}
+                <h2 className="flex items-center gap-3 text-3xl font-medium">
                   <span
-                    className={
-                      dominant.shareChange7dPp >= 0 ? "font-semibold text-positive" : "font-semibold text-negative"
-                    }
-                  >
-                    {dominant.shareChange7dPp >= 0 ? "+" : ""}
-                    {fmtPp(dominant.shareChange7dPp)}
-                  </span>
-                </div>
-              )}
-              <div>Market cap: {fmtCompact(dominant.marketCap)}</div>
+                    className="size-3 rounded-full"
+                    style={{ background: SECTOR_COLORS[leader.sector] }}
+                  />
+                  {leader.sector}
+                </h2>
+                <p className="mt-2 text-sm text-fg-soft">
+                  {fmtCompact(leader.marketCap)} tracked market value
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="font-mono text-3xl">
+                  {leader.dominancePct.toFixed(1)}
+                  <span className="ml-1 text-lg text-fg-faint">%</span>
+                </p>
+                <p className="mt-1 text-xs text-fg-faint">
+                  of the tracked universe
+                </p>
+              </div>
+            </div>
+            <div
+              className="flex h-2 overflow-hidden rounded-full bg-raised"
+              aria-label="Current sector allocation"
+            >
+              {ranked.map((item) => (
+                <span
+                  key={item.sector}
+                  style={{
+                    width: `${Math.max(0, item.dominancePct)}%`,
+                    background: SECTOR_COLORS[item.sector],
+                  }}
+                  title={`${item.sector}: ${item.dominancePct.toFixed(1)}%`}
+                />
+              ))}
+            </div>
+            <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-4 text-xs">
+              <span className="text-fg-faint">7-day share movement</span>
+              <span
+                className={
+                  leader.shareChange7dPp == null
+                    ? "text-fg-soft"
+                    : leader.shareChange7dPp < 0
+                      ? "text-negative"
+                      : "text-positive"
+                }
+              >
+                {leader.shareChange7dPp != null
+                  ? fmtPp(leader.shareChange7dPp)
+                  : "Awaiting a comparable capture"}
+              </span>
             </div>
           </>
         ) : (
-          <div className="mt-2 text-sm text-fg-faint">
-            A leading sector is not available in this capture. Current sector allocations are shown below.
-          </div>
+          <p className="text-sm leading-6 text-fg-soft">
+            Sector allocation is not available in this capture.
+          </p>
         )}
-      </div>
-
-      {/* Rotation score */}
-      <div className="flex items-center gap-5 rounded-xl border border-line bg-panel p-4">
-        <Gauge value={gaugeValue} label={`${gaugeValue}`} />
-        <div>
-          <div className="text-[11px] font-medium uppercase tracking-wide text-fg-faint">
-            Rotation Score
-          </div>
-          <div className="mt-1 text-xl font-bold text-fg">
-            {(rotationScore * 100).toFixed(2)}
-          </div>
-          <div className="mt-0.5 text-xs text-fg-soft">{rotationLabel}</div>
-          <div className="mt-1.5 text-[10px] text-fg-faint">
-            Σ|Δshare| / 2 · Scale 0–100 · &gt;30 = high
-          </div>
+      </section>
+      <section
+        className="control-card flex flex-col justify-between gap-5 p-6"
+        aria-label="Rotation intensity"
+      >
+        <div className="flex items-center justify-between">
+          <p className="control-eyebrow">Rotation intensity</p>
+          <ChartNoAxesCombined
+            aria-hidden="true"
+            className="size-5 text-fg-faint"
+          />
         </div>
-      </div>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex items-baseline gap-2">
+            <span className="font-mono text-5xl tracking-tight">
+              {hasHistory ? score.toFixed(1) : "—"}
+            </span>
+            <span className="font-mono text-sm text-fg-faint">/ 100</span>
+          </div>
+          <p className="text-sm text-fg-soft">
+            {hasHistory ? label : "Building the comparison"}
+          </p>
+        </div>
+        <div
+          className="grid gap-1"
+          aria-hidden="true"
+          style={{ gridTemplateColumns: "repeat(20,minmax(0,1fr))" }}
+        >
+          {Array.from({ length: 20 }, (_, index) => (
+            <span
+              key={index}
+              className={`h-5 rounded-sm ${hasHistory && index < Math.round(score / 5) ? "bg-gold" : "bg-raised"}`}
+            />
+          ))}
+        </div>
+        <p className="border-t border-line pt-4 text-xs leading-5 text-fg-faint">
+          {hasHistory
+            ? "How much sector share shifted in seven days. Larger values mean more rotation, not a stronger market."
+            : "A seven-day comparison needs real observations from both dates. Current allocations remain available."}
+        </p>
+      </section>
     </div>
   );
 }

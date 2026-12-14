@@ -66,7 +66,10 @@ export function ShareWaterfall({ data }: ShareWaterfallProps) {
   }
 
   return (
-    <ResponsiveContainer width="100%" height={Math.max(180, withData.length * 40)}>
+    <ResponsiveContainer
+      width="100%"
+      height={Math.max(180, withData.length * 40)}
+    >
       <BarChart
         data={withData}
         layout="vertical"
@@ -78,7 +81,7 @@ export function ShareWaterfall({ data }: ShareWaterfallProps) {
           tickLine={false}
           axisLine={false}
           tickFormatter={(v) => `${v > 0 ? "+" : ""}${v.toFixed(1)}pp`}
-          tick={{ fontSize: 10, fill: "var(--fg-faint)" }}
+          tick={{ fontSize: 12, fill: "var(--text-muted)" }}
         />
         <YAxis
           type="category"
@@ -86,9 +89,12 @@ export function ShareWaterfall({ data }: ShareWaterfallProps) {
           tickLine={false}
           axisLine={false}
           width={96}
-          tick={{ fontSize: 11, fill: "var(--fg-soft)" }}
+          tick={{ fontSize: 12, fill: "var(--text-secondary)" }}
         />
-        <Tooltip content={<CustomTooltip />} cursor={{ fill: "var(--bg-raised)", opacity: 0.4 }} />
+        <Tooltip
+          content={<CustomTooltip />}
+          cursor={{ fill: "var(--bg-elevated)", opacity: 0.4 }}
+        />
         <ReferenceLine x={0} stroke="var(--border)" strokeWidth={1} />
         <Bar dataKey="shareChange7dPp" radius={[0, 4, 4, 0]}>
           {withData.map((entry) => (

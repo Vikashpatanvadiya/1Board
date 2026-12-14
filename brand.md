@@ -24,4 +24,4 @@ A replayable optional tour explains the product; terms have short definitions ac
 
 ## Editorial exception
 
-Solana News uses paper-colored surfaces and Georgia serif typography for its masthead and editorial content, as requested in the newspaper reference. Navigation and data tools retain Geist.
+Crypto News uses paper-colored surfaces and Georgia serif typography for its masthead and editorial content, as requested in the newspaper reference. Navigation and data tools retain Geist.

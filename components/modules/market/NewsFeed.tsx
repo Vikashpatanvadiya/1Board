@@ -38,7 +38,7 @@ export function NewsFeed({ limit = 12 }: { limit?: number }) {
           <span className="text-xs text-fg-faint">{fmtAgo(data.capturedAt)}</span>
         }
       >
-        Solana News
+        Crypto News
       </CardTitle>
 
       <Link href="/news" className="mb-4 inline-flex min-h-10 items-center text-sm text-gold">Read the digital newspaper →</Link>

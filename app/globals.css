@@ -239,7 +239,7 @@ h3 {
 }
 
 /* The newspaper is an intentional editorial exception to Control's sans UI. */
-.solana-newspaper { background: #eee9dd; color: #25221d; border: 1px solid #c8c0af; padding: clamp(20px,4vw,48px); font-family: Georgia, "Times New Roman", serif; }
-.newspaper-masthead { font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px,7vw,86px); font-weight: 900; line-height: 1.1; letter-spacing: -.06em; }
+.solana-newspaper { background: #eee9dd; color: #25221d; border: 1px solid #c8c0af; padding: clamp(16px,2.2vw,28px); font-family: Georgia, "Times New Roman", serif; }
+.newspaper-masthead { font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px,5.5vw,64px); font-weight: 900; line-height: 1.1; letter-spacing: -.06em; }
 .newspaper-kicker { font-family: "Geist Mono", monospace; font-size: 11px; line-height: 1.8; text-transform: uppercase; letter-spacing: .04em; }
 .solana-newspaper :where(a,button):focus-visible { outline-color: #934013; }
