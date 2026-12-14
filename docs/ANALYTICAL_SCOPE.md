@@ -1,0 +1,13 @@
+# Analytical scope and scoring version 2
+
+1Board's default listed-asset discovery universe is Solana-platform coins with reported market cap at most $100 million and trailing 24-hour volume at least $100,000. Users can change these bounds; every result shows the applied bounds. Native SOL is excluded by CoinGecko's platform filter. Cross-chain trading volume must not be read as Solana DEX liquidity.
+
+The launch study is a separate population: pools captured from CoinGecko's Solana new-pools feed and followed forward. It is not a census or restricted by market cap. Narrative sectors are an editorial universe, not a universal long-tail index. Recap mover inclusion uses a $1 million minimum cap to exclude illiquid outliers; it is not a market-wide ranking.
+
+Per-pool screened capacity is min(2% of reported reserves, 25% of trailing 24h trading). These are explicitly chosen research assumptions, not empirically calibrated slippage limits, executable quotes, or buy/sell recommendations. The selected reading is the maximum among individually observed pools; capacities are never added across venues. Concentrated liquidity, tick liquidity, routing, fees, correlations, and changing prices are not simulated. Partial and page-capped coverage is shown in the UI.
+
+Survival scores now normalize only observed components: 100 × sum(weight × observed normalized value) / sum(observed weights), using weights 40 reserve retention, 25 holder growth, 20 age, 15 volume retention. Missing signals add no points. Evidence coverage is disclosed and different-coverage scores are not directly comparable. Ranking uses available signals only and returns null when none exist. The positive label is 'Retention screen passed', not a safety or provenance certification. Unknown deployer provenance cannot establish deployer trust.
+
+Mint input validation decodes a 32-byte Solana public key and preserves case. This checks address encoding only; 1Board's CoinGecko-only analytical path does not independently verify account ownership or mint layout by RPC. The separate wallet/Memo functions use Solana RPC. A recorded Memo proves transaction content and time only; it does not prove the underlying market data.
+
+Old unresolved pools were stored as zero reserve/volume/transaction observations. Legacy all-zero records without provenance are now excluded conservatively because actual zero observations cannot be distinguished retrospectively. They remain in the registry for audit. New unresolved responses produce missing-check timestamps rather than invented market readings. Current rates and evidence downloads use the same exclusions.

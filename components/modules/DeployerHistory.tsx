@@ -139,7 +139,7 @@ export function DeployerHistoryPanel({ deployer, launches = [], incomplete = fal
       )}
 
       <p className="text-[10px] text-fg-faint">
-        Source: Helius RPC / DAS API · Cached 24h ·{" "}
+        Source: Deployer provenance unavailable in CoinGecko-only mode ·{" "}
         <span className="text-fg-faint">Never labels a launch dead without evidence from the survival registry.</span>
       </p>
     </div>

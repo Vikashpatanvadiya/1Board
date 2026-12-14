@@ -101,7 +101,7 @@ export function HolderChart({ concentration, holderData }: Props) {
           </ResponsiveContainer>
           <p className="mt-2 text-[10px] text-fg-faint">
             Gray bars are known LP/protocol wallets excluded from the concentration risk calculation.
-            Source: {holderData.source === "coingecko" ? "CoinGecko /top_holders" : "Helius RPC"}.
+            Source: {holderData.source === "coingecko" ? "CoinGecko /top_holders" : "Unavailable"}.
           </p>
         </div>
       )}

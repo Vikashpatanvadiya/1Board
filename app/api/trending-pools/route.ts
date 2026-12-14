@@ -1,3 +1,4 @@
+import { provenanceResponse } from "@/lib/server/provenance-response";
 import { NextResponse } from "next/server";
 import { getTrendingPools } from "@/lib/coingecko/endpoints";
 import { isPlanGated } from "@/lib/coingecko/client";
@@ -9,7 +10,7 @@ function num(s: string | null | undefined): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-export async function GET() {
+async function handleGET() {
   try {
     const raw = await getTrendingPools(1);
 
@@ -37,3 +38,5 @@ export async function GET() {
     return NextResponse.json({ error: "fetch_failed", message: String(err) }, { status: 500 });
   }
 }
+
+export async function GET(...args: Parameters<typeof handleGET>) { return provenanceResponse(() => handleGET(...args)); }

@@ -1,3 +1,5 @@
+import { isSolanaAddress } from "@/lib/validation";
+import { captureSources } from "@/lib/coingecko/provenance";
 /**
  * GET /api/token/[id]
  *
@@ -20,7 +22,7 @@ import { readSnapshot, writeSnapshot } from "@/lib/store";
 import { getTokenByContract, getTokenInfo, getAllTokenPools } from "@/lib/coingecko/endpoints";
 import { getHolderData, toConcentrationScore } from "@/lib/solana/holders";
 import { getDeployerHistory } from "@/lib/solana/deployer";
-import { getMintInfo } from "@/lib/solana/helius";
+
 import { CoinGeckoError } from "@/lib/coingecko/client";
 import {
   computeSurvivalScore,
@@ -36,28 +38,28 @@ import { COIN_SECTOR } from "@/lib/sector-mapping";
 import type { TokenVerdict, SurvivalScore, ConcentrationScore, DeployerHistory } from "@/lib/types/terminal";
 
 export const dynamic = "force-dynamic";
-const TTL_MS = 5 * 60 * 1000; // 5 min — price data should refresh every 5 min, not 15
-const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const TTL_MS = 60 * 1000; // 5 min — price data should refresh every 5 min, not 15
+
 
 function snapshotKey(mint: string) { return `token:${mint}`; }
 
-export async function GET(
+async function computeToken(
   _req: NextRequest,
   { params }: { params: { id: string } }
 ) {
   const mint = params.id?.trim() ?? "";
 
-  if (!MINT_RE.test(mint)) {
+  if (!isSolanaAddress(mint)) {
     return NextResponse.json({ error: "invalid_mint" }, { status: 400 });
   }
 
   const cached = await readSnapshot<TokenVerdict>(snapshotKey(mint));
-  if (cached && !cached.stale && Date.now() - Date.parse(cached.generatedAt) < TTL_MS) {
+  if (cached && cached.sources.includes("coingecko-only-v2") && !cached.stale && Date.now() - Date.parse(cached.generatedAt) < TTL_MS) {
     return NextResponse.json(cached);
   }
 
   try {
-    const sources: string[] = [];
+    const sources: string[] = ["coingecko-only-v2"];
 
     // ── 1. CoinGecko coin data ──
     let coinId: string | null = null;
@@ -142,12 +144,14 @@ export async function GET(
     let topPoolVolume24hUsd: number | null = null;
     let poolCapacity: NonNullable<TokenVerdict["poolCapacity"]> = [];
     let indexedPoolCount = 0;
+    let poolCoverage: TokenVerdict["poolCoverage"];
     let exitPools: NonNullable<TokenVerdict["exitPools"]> = [];
     let bestScreenedPool: NonNullable<TokenVerdict["bestScreenedPool"]> | null = null;
 
     try {
       const allPools = await getAllTokenPools(mint, 10); // up to 10 pages = 200 pools
-      sources.push(`/onchain/networks/solana/tokens/${mint}/pools (all pages)`);
+      poolCoverage = allPools.coverage;
+      sources.push(`/onchain/networks/solana/tokens/${mint}/pools (${allPools.coverage.reason})`);
 
       let totalLiq = 0;
       let maxReserve = -1;
@@ -185,23 +189,23 @@ export async function GET(
       exitPools = [...poolCapacity];
       poolCapacity = poolCapacity.sort((a, b) => b.reserveUsd - a.reserveUsd).slice(0, 5);
     } catch (poolErr) {
-      console.warn("[/api/token] pool fetch failed:", poolErr);
+      throw poolErr;
     }
 
     // ── 3. Survival data from registry ──
     const registry = await loadRegistry();
-    const mintLower = mint.toLowerCase();
+    const mintExact = mint;
     const trackedPool = Object.values(registry.pools).find(
-      (p) => p.baseTokenAddress.toLowerCase() === mintLower
+      (p) => p.baseTokenAddress === mintExact
     );
 
     let survivalScore: SurvivalScore;
 
-    if (trackedPool && trackedPool.observations.length > 0) {
-      const last = trackedPool.observations[trackedPool.observations.length - 1];
-      const ageMinutes = last.ageMinutes;
+    if (trackedPool && trackedPool.observations.some(o => o.quality !== "legacy_zero_unverified")) {
+      const last = trackedPool.observations.filter(o => o.quality !== "legacy_zero_unverified").slice(-1)[0];
+      const ageMinutes = last!.ageMinutes;
       const liquidityRetention = trackedPool.initialReserveUsd > 0
-        ? last.reserveUsd / trackedPool.initialReserveUsd : null;
+        ? last!.reserveUsd / trackedPool.initialReserveUsd : null;
       const ageFactor = Math.min(1, ageMinutes / (30 * 24 * 60));
 
       survivalScore = computeSurvivalScore({
@@ -267,31 +271,13 @@ export async function GET(
       };
     }
 
-    // ── 4. Mint authorities (Helius) ──
-    // A revoked mint authority (null) is a POSITIVE signal for stablecoins — not "unknown deployer".
-    let mintAuthority: string | null | "revoked" = "unknown";
-    let freezeAuthority: string | null | "revoked" = "unknown";
-    let tokenFirstSeen: string | null = null;
-
-    try {
-      const mintInfo = await getMintInfo(mint);
-      if (mintInfo) {
-        mintAuthority = mintInfo.mintAuthority ?? "revoked";
-        freezeAuthority = mintInfo.freezeAuthority ?? "revoked";
-        sources.push("helius-rpc-mint-info");
-      }
-    } catch {
-      // mintAuthority stays "unknown" — surfaced in deployer reason
-    }
+    const tokenFirstSeen: string | null = null;
 
     // ── 5. Holder concentration + deployer (parallel) ──
     let concentrationError: string | null = null;
-    let deployerError: string | null = null;
 
-    const [holderData, deployerResult] = await Promise.allSettled([
-      getHolderData(mint),
-      getDeployerHistory(mint),
-    ]);
+
+    const [holderData] = await Promise.allSettled([getHolderData(mint)]);
 
     const concentration: ConcentrationScore = holderData.status === "fulfilled"
       ? toConcentrationScore(holderData.value)
@@ -302,51 +288,9 @@ export async function GET(
           return { top10Pct: null, top50Pct: null, lpWalletPct: null, holderCount: null, risk: "unknown" as const };
         })();
 
-    let deployer: DeployerHistory;
-
-    if (deployerResult.status === "fulfilled") {
-      deployer = deployerResult.value.history;
-
-      // If Helius confirmed mint authority is revoked, upgrade "unknown" deployer status
-      // to reflect the authority signal (revoked authority is immutable — high-trust signal)
-      if (
-        deployer.status === "unknown" &&
-        mintAuthority === "revoked"
-      ) {
-        deployer = {
-          ...deployer,
-          status: "known" as const,
-          reason:
-            "Mint authority is revoked (immutable supply). " +
-            "Deployer wallet lookup was inconclusive, but revoked authority is a positive trust signal.",
-        };
-      }
-    } else {
-      deployerError = deployerResult.reason instanceof Error
-        ? deployerResult.reason.message
-        : String(deployerResult.reason);
-
-      // Even without deployer history, surface authority status
-      const authorityNote = mintAuthority === "revoked"
-        ? "Mint authority is revoked (immutable supply — positive signal). "
-        : mintAuthority === "unknown"
-          ? "Mint authority status unavailable (Helius RPC unreachable). "
-          : `Mint authority: ${mintAuthority}. `;
-
-      deployer = {
-        address: null,
-        priorLaunches: 0,
-        survivors: 0,
-        deadWithin7d: 0,
-        unverified: 0,
-        trustRatio: null,
-        status: "unknown",
-        reason: `${authorityNote}Deployer history temporarily unavailable: ${deployerError}`,
-      };
-    }
-
+    const deployer: DeployerHistory = (await getDeployerHistory(mint)).history;
     if (holderData.status === "fulfilled") sources.push("holder-data");
-    if (deployerResult.status === "fulfilled") sources.push("deployer-history");
+
 
     // ── 6. Enrich survival with holder growth ──
     if (
@@ -360,7 +304,7 @@ export async function GET(
       const current = hist[hist.length - 1][1];
       const holderGrowthNorm = initial > 0 ? Math.min(1, current / Math.max(initial, 10)) : null;
       if (holderGrowthNorm !== null) {
-        const last = trackedPool.observations[trackedPool.observations.length - 1];
+        const last = trackedPool.observations.filter(o => o.quality !== "legacy_zero_unverified").slice(-1)[0];
         survivalScore = computeSurvivalScore({
           liquidityRetention: survivalScore.liquidityRetention,
           holderGrowthNorm,
@@ -416,9 +360,7 @@ export async function GET(
     if (concentrationError) {
       sources.push(`concentration-unavailable:${concentrationError.slice(0, 80)}`);
     }
-    if (deployerError) {
-      sources.push(`deployer-unavailable:${deployerError.slice(0, 80)}`);
-    }
+
 
     const tokenVerdict: TokenVerdict = {
       mint,
@@ -438,6 +380,7 @@ export async function GET(
       primaryPoolVolume24hUsd: topPoolVolume24hUsd,
       poolCapacity,
       indexedPoolCount,
+      poolCoverage,
       exitPools,
       bestScreenedPool,
       primaryPoolCreatedAt: topPoolCreatedAt,
@@ -455,12 +398,12 @@ export async function GET(
       stale: false,
     };
 
-    await writeSnapshot(snapshotKey(mint), tokenVerdict);
+
     return NextResponse.json(tokenVerdict);
 
   } catch (err) {
     console.error("[/api/token]", err);
-    if (cached) {
+    if (cached && cached.sources.includes("coingecko-only-v2")) {
       return NextResponse.json({ ...cached, stale: true });
     }
     return NextResponse.json(
@@ -468,4 +411,15 @@ export async function GET(
       { status: 500 }
     );
   }
+}
+
+export async function GET(req: NextRequest, context: { params: { id: string } }) {
+  const { value: response, reads } = await captureSources(() => computeToken(req, context));
+  if (!response.ok || !reads.length) return response;
+  const token = await response.json() as TokenVerdict;
+  if (!token.mint) return NextResponse.json(token, { status: response.status });
+  const oldest = reads.map(read => read.fetchedAt).sort()[0];
+  const result = { ...token, generatedAt: oldest, stale: token.stale || reads.some(read => read.stale), provenance: { oldestFetchedAt: oldest, cacheUsed: reads.some(read => read.cached) } };
+  await writeSnapshot(snapshotKey(token.mint), result);
+  return NextResponse.json(result);
 }

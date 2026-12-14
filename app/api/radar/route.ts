@@ -5,11 +5,11 @@ import type { RadarPayload } from "@/lib/types/terminal";
 
 export const dynamic = "force-dynamic";
 const KEY = "radar";
-const MAX_AGE = 30 * 60 * 1000; // 30 min
+const MAX_AGE = 60 * 1000; // 30 min
 
 export async function GET(req: NextRequest) {
   const cached = await readSnapshot<RadarPayload>(KEY);
-  if (cached && Date.now() - Date.parse(cached.capturedAt) < MAX_AGE) {
+  if (cached && cached.scoreVersion === 2 && Date.now() - Date.parse(cached.capturedAt) < MAX_AGE) {
     return withFilters(cached, req);
   }
   try {

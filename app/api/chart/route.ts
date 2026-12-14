@@ -1,3 +1,5 @@
+import { provenanceResponse } from "@/lib/server/provenance-response";
+import { isSolanaAddress, isCoinId } from "@/lib/validation";
 import { NextResponse } from "next/server";
 import { getCoinChart, getPoolChart } from "@/lib/analytics/charts";
 import { isTimeframe } from "@/lib/chart-types";
@@ -11,14 +13,14 @@ export const dynamic = "force-dynamic";
  *   /api/chart?coin=solana&tf=7d
  *   /api/chart?pool=<solana pool address>&tf=24h
  */
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const url = new URL(request.url);
   const coin = url.searchParams.get("coin");
   const pool = url.searchParams.get("pool");
   const tfParam = url.searchParams.get("tf");
   const timeframe = isTimeframe(tfParam) ? tfParam : "7d";
 
-  if (!coin && !pool) {
+  if ((!coin && !pool) || (coin && pool) || (coin && !isCoinId(coin)) || (pool && !isSolanaAddress(pool)) || (tfParam && !isTimeframe(tfParam))) {
     return NextResponse.json(
       { error: "bad_request", message: "Pass either ?coin= or ?pool=" },
       { status: 400 }
@@ -47,3 +49,5 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "upstream", message }, { status: 502 });
   }
 }
+
+export async function GET(...args: Parameters<typeof handleGET>) { return provenanceResponse(() => handleGET(...args)); }

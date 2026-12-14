@@ -1,3 +1,4 @@
+import { sourceMetadata } from "@/lib/coingecko/provenance";
 /**
  * Snapshot persistence.
  *
@@ -54,7 +55,7 @@ async function kvGet<T>(name: string): Promise<T | null> {
 }
 
 async function kvSet(name: string, value: unknown): Promise<void> {
-  await fetch(`${KV_URL()}/set/${encodeURIComponent(name)}`, {
+  const response = await fetch(`${KV_URL()}/set/${encodeURIComponent(name)}`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${KV_TOKEN()}`,
@@ -63,6 +64,7 @@ async function kvSet(name: string, value: unknown): Promise<void> {
     body: JSON.stringify(value),
     cache: "no-store",
   });
+  if (!response.ok) throw new Error("Snapshot KV write failed");
 }
 
 /** Reads a snapshot, or null when it has never been written. */
@@ -83,6 +85,8 @@ export async function writeSnapshot(
   name: SnapshotName | string,
   value: unknown
 ): Promise<boolean> {
+  const provenance = sourceMetadata();
+  if (provenance && value && typeof value === "object" && ("capturedAt" in value || "meta" in value || "generatedAt" in value)) value = { ...value, ...provenance };
   if (kvConfigured()) {
     try {
       await kvSet(name, value);
@@ -93,7 +97,9 @@ export async function writeSnapshot(
   }
   try {
     await fs.mkdir(snapshotDir(), { recursive: true });
-    await fs.writeFile(filePath(name), JSON.stringify(value, null, 2), "utf8");
+    const temporary = `${filePath(name)}.${crypto.randomUUID()}.tmp`;
+    await fs.writeFile(temporary, JSON.stringify(value, null, 2), "utf8");
+    await fs.rename(temporary, filePath(name));
     return true;
   } catch {
     return false;

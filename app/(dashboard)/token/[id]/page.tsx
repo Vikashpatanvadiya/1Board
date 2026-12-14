@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import dynamic from "next/dynamic";
+import { TokenMarketChart } from "@/components/modules/TokenMarketChart";
+import { LiveTrades } from "@/components/modules/LiveTrades";
 import { useTokenVerdict, useTokenHolders, useTokenDeployer } from "@/lib/api-terminal";
-import { useCoinDetail } from "@/lib/api";
+
 import { VerdictChip } from "@/components/modules/VerdictChip";
 import { SurvivalScorecard } from "@/components/modules/SurvivalScorecard";
 import { HolderChart } from "@/components/modules/HolderChart";
@@ -15,11 +16,6 @@ import { Badge } from "@/components/ui/Badge";
 import { LoadingPanel, ErrorPanel, EmptyPanel } from "@/components/ui/DataState";
 import { fmtCompact, fmtPrice, fmtPct, fmtAgo } from "@/lib/format";
 import { SECTOR_COLORS } from "@/lib/sector-mapping";
-
-const PriceLineChart = dynamic(
-  () => import("@/components/charts/PriceLineChart").then((m) => ({ default: m.PriceLineChart })),
-  { ssr: false, loading: () => <div className="h-48 animate-pulse rounded-lg bg-raised" /> }
-);
 
 type Tab = "exit" | "overview" | "survival" | "risk" | "narrative";
 
@@ -34,18 +30,8 @@ export default function TokenPage() {
   const [copied, setCopied] = useState(false);
 
   const { data: verdict, error, isLoading } = useTokenVerdict(mint);
-  const { data: holderData } = useTokenHolders(tab === "risk" ? mint : null);
+  const { data: holderData, error: holderError } = useTokenHolders(tab === "risk" ? mint : null);
   const { data: deployerResult } = useTokenDeployer(tab === "survival" || tab === "risk" ? mint : null);
-
-  // 7d price chart — only fetch when on Overview
-  const { data: coinDetail } = useCoinDetail(
-    tab === "overview" && verdict?.coinId ? verdict.coinId : null
-  );
-
-  const chartData = (coinDetail?.chart?.prices ?? []).map(([ts, v]) => ({
-    time: Math.floor(ts / 1000) as number,
-    value: v,
-  }));
 
   function handleCopyMint() {
     copyToClipboard(mint ?? "");
@@ -214,7 +200,7 @@ export default function TokenPage() {
         <Card>
           <EmptyPanel title="No pool data found">
             No active pools or CoinGecko listing found for this mint.
-            This is a warning sign — a token with no traceable pools may be very new or inactive.
+            The supplied address has no indexed pool data in this response. This does not establish token risk or on-chain mint validity.
           </EmptyPanel>
         </Card>
       )}
@@ -244,18 +230,8 @@ export default function TokenPage() {
           {/* ── OVERVIEW TAB ── */}
           {tab === "overview" && (
             <div className="space-y-5">
-              {/* 7d price chart */}
-              {verdict.coinId && (
-                <Card>
-                  <CardTitle right={<span className="text-xs text-fg-faint">7 days</span>}>
-                    Price Chart
-                  </CardTitle>
-                  {chartData.length > 1
-                    ? <PriceLineChart data={chartData} height={200} />
-                    : <div className="h-48 animate-pulse rounded-lg bg-raised" />
-                  }
-                </Card>
-              )}
+              <TokenMarketChart key={verdict.mint} coinId={verdict.coinId} pool={verdict.bestScreenedPool?.address ?? verdict.primaryPoolAddress ?? null} />
+              <LiveTrades key={`trades:${verdict.mint}`} mint={verdict.mint} />
 
               {/* Not listed notice */}
               {!verdict.coinId && (
@@ -331,7 +307,7 @@ export default function TokenPage() {
               {/* Holder concentration */}
               <Card>
                 <CardTitle>Holder Concentration</CardTitle>
-                {holderData ? (
+                {holderError ? <p role="alert" className="text-sm text-gold">Holder data could not load. Reopen this tab to retry.</p> : holderData ? (
                   <HolderChart concentration={verdict.concentration} holderData={holderData} />
                 ) : (
                   <LoadingPanel rows={4} label="Loading holder data" />
@@ -342,10 +318,10 @@ export default function TokenPage() {
               <Card>
                 <CardTitle>Token Authorities</CardTitle>
                 <div className="space-y-2 text-sm">
-                  <AuthRow label="Mint Authority" value={coinDetail?.detail?.platforms ? Object.keys(coinDetail.detail.platforms)[0] ?? null : null} />
+                  <AuthRow label="Mint Authority" value={null} />
                   <AuthRow label="Freeze Authority" value={null} />
                   <p className="text-xs text-fg-faint mt-2">
-                    Authority data from Helius RPC. A live mint authority means new tokens can be minted at any time.
+                    Authority data is unavailable from the CoinGecko endpoints used here.
                   </p>
                 </div>
               </Card>
@@ -414,26 +390,6 @@ export default function TokenPage() {
                 </Card>
               )}
 
-              {/* Insights from CoinGecko if listed */}
-              {verdict.coinId && (
-                <Card>
-                  <CardTitle>On-Chain Insights</CardTitle>
-                  <p className="text-sm text-fg-soft">
-                    Insights for listed coins load in the{" "}
-                    <button
-                      onClick={() => {/* movers drawer */}}
-                      className="text-gold hover:underline"
-                    >
-                      coin detail drawer
-                    </button>{" "}
-                    via the{" "}
-                    <a href="/movers" className="text-gold hover:underline">
-                      Top Movers
-                    </a>{" "}
-                    page (CoinGecko /insights endpoint).
-                  </p>
-                </Card>
-              )}
             </div>
           )}
 

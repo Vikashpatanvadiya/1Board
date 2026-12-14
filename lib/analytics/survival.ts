@@ -55,6 +55,7 @@ const HORIZON_MINUTES = 43_200;
 // ─────────────────────────── registry ───────────────────────────
 
 export interface Observation {
+  quality?: "observed" | "legacy_zero_unverified";
   at: string;
   ageMinutes: number;
   reserveUsd: number;
@@ -74,6 +75,7 @@ export interface TrackedPool {
   observations: Observation[];
   lastCheckedAt: string;
   retired: boolean;
+  missingChecks?: string[];
 }
 
 export interface CohortRegistry {
@@ -90,6 +92,11 @@ export function emptyRegistry(): CohortRegistry {
 export async function loadRegistry(): Promise<CohortRegistry> {
   const r = await readSnapshot<CohortRegistry>("cohorts");
   if (!r || r.version !== 1 || typeof r.pools !== "object") return emptyRegistry();
+  // Old collector versions encoded unresolved pools as all-zero observations.
+  // They cannot now be distinguished from actual zero readings; exclude conservatively.
+  for (const pool of Object.values(r.pools)) for (const obs of pool.observations) {
+    if (!obs.quality && obs.reserveUsd === 0 && obs.volume24hUsd === 0 && obs.txns24h === 0) obs.quality = "legacy_zero_unverified";
+  }
   return r;
 }
 
@@ -100,8 +107,10 @@ export function saveRegistry(r: CohortRegistry) {
 // ─────────────────────────── parsing ───────────────────────────
 
 function num(v: string | null | undefined): number {
+  if (v == null || v === "") throw new Error("Pool observation is missing a required numeric field");
   const n = Number(v);
-  return Number.isFinite(n) ? n : 0;
+  if (!Number.isFinite(n) || n < 0) throw new Error("Invalid pool observation");
+  return n;
 }
 
 function minutesBetween(fromIso: string, toIso: string): number {
@@ -148,6 +157,7 @@ function observationFrom(pool: CgPool, at: string): Observation {
   const a = pool.attributes;
   const tx = a.transactions?.h24;
   return {
+    quality: "observed",
     at,
     ageMinutes: Math.round(minutesBetween(a.pool_created_at, at)),
     reserveUsd: num(a.reserve_in_usd),
@@ -212,7 +222,7 @@ function nextDueCheckpoint(pool: TrackedPool, nowIso: string): CheckpointLabel |
     if (age < cp.minutes) return null; // not old enough for this or any later one
     if (age > cp.minutes * 1.25) continue; // missed window; never backfill it
     const covered = pool.observations.some(
-      (o) => o.ageMinutes >= cp.minutes && o.ageMinutes <= cp.minutes * 1.25
+      (o) => o.quality !== "legacy_zero_unverified" && o.ageMinutes >= cp.minutes && o.ageMinutes <= cp.minutes * 1.25
     );
     if (!covered) return cp.label;
   }
@@ -266,15 +276,7 @@ export async function checkpointDuePools(
       const fresh = byAddress.get(tracked.address);
       const at = new Date().toISOString();
       if (!fresh) {
-        // Pool no longer resolvable — treat as fully drained, which is what
-        // delisting from the index means in practice.
-        tracked.observations.push({
-          at,
-          ageMinutes: Math.round(minutesBetween(tracked.createdAt, at)),
-          reserveUsd: 0,
-          volume24hUsd: 0,
-          txns24h: 0,
-        });
+        tracked.missingChecks = [...(tracked.missingChecks ?? []), at].slice(-100);
       } else {
         tracked.observations.push(observationFrom(fresh, at));
       }
@@ -293,6 +295,7 @@ function observationAt(pool: TrackedPool, targetMinutes: number): Observation | 
   let best: Observation | null = null;
   let bestGap = Infinity;
   for (const o of pool.observations) {
+    if (o.quality === "legacy_zero_unverified") continue;
     if (o.ageMinutes < targetMinutes) continue;
     if (o.ageMinutes > targetMinutes * 1.25) continue;
     const gap = Math.abs(o.ageMinutes - targetMinutes);
@@ -394,7 +397,7 @@ function formatAge(minutes: number): string {
 }
 
 function liveFrom(pool: TrackedPool, label: string): LivePool {
-  const last = pool.observations[pool.observations.length - 1];
+  const last = pool.observations.filter(o => o.quality !== "legacy_zero_unverified").slice(-1)[0];
   const age = last?.ageMinutes ?? 0;
   const reserve = last?.reserveUsd ?? 0;
   const status: LivePool["status"] =
@@ -409,7 +412,7 @@ function liveFrom(pool: TrackedPool, label: string): LivePool {
     launchpadLabel: label,
     initialLiquidity: Math.round(pool.initialReserveUsd),
     currentLiquidity: Math.round(reserve),
-    priceUsd: 0,
+    priceUsd: null,
     volume24hUsd: Math.round(last?.volume24hUsd ?? 0),
     txns24h: last?.txns24h ?? 0,
     uniqueTraders24h: 0,
@@ -446,6 +449,7 @@ export async function computeSurvival(
     .map((r) => r.label);
 
   const livePools = pools
+    .filter(pool => pool.observations.some(o => o.quality !== "legacy_zero_unverified"))
     .slice()
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
     .slice(0, 24)

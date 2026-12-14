@@ -44,7 +44,7 @@ export interface LivePool {
   launchpadLabel: string;
   initialLiquidity: number;
   currentLiquidity: number;
-  priceUsd: number;
+  priceUsd: number | null;
   volume24hUsd: number;
   txns24h: number;
   uniqueTraders24h: number;
@@ -152,6 +152,7 @@ export interface NarrativesPayload {
 
 /** One weekly summary stored in the history snapshot. */
 export interface NarrativesWeeklySummary {
+  expectedProofHash?: string;
   week: string;         // ISO week string "YYYY-WNN"
   capturedAt: string;
   dominantSector: string | null;

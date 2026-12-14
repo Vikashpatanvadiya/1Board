@@ -49,7 +49,7 @@ export function RadarTable() {
   const { data, error, isLoading } = useSWR<RadarPayload, ApiError>(
     `/api/radar?${params.toString()}`,
     fetcher,
-    { revalidateOnFocus: false, refreshInterval: 120_000, keepPreviousData: true }
+    { revalidateOnFocus: true, refreshInterval: 30_000, keepPreviousData: true }
   );
 
   const rows = useMemo(() => {

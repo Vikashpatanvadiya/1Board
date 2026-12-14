@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
+import { LiveMarketStrip } from "@/components/layout/LiveMarketStrip";
+import { SourceWarnings } from "@/components/layout/SourceWarnings";
 import { SolanaWalletProvider } from "@/components/solana/WalletProvider";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -14,6 +16,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <Sidebar open={open} onClose={() => setOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header onMenu={() => setOpen(true)} />
+        <LiveMarketStrip />
+        <SourceWarnings />
         <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 md:px-6">
           {children}
         </main>
@@ -28,7 +32,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             >
               CoinGecko API
             </a>
-            {" "}· Onchain data via Helius · Sector definitions and survival methodology are this project&apos;s own.
+            {" "}· Solana market data via CoinGecko · Sector definitions and survival methodology are this project&apos;s own.
           </p>
           <p className="mt-1">
             Not financial advice. All scores are deterministic from public data.

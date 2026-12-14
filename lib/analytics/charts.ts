@@ -74,25 +74,8 @@ export async function getCoinChart(
     }))
   );
 
-  // Volume comes from market_chart, matched to the nearest candle.
-  const volumes = chart.total_volumes;
-  if (volumes.length && candles.length) {
-    for (const candle of candles) {
-      const target = intraday
-        ? Number(candle.time) * 1000
-        : Date.parse(`${String(candle.time)}T00:00:00Z`);
-      let best = 0;
-      let bestGap = Infinity;
-      for (const [t, v] of volumes) {
-        const gap = Math.abs(t - target);
-        if (gap < bestGap) {
-          bestGap = gap;
-          best = v;
-        }
-      }
-      candle.volume = Math.round(best);
-    }
-  }
+  // Coin OHLC has no interval volume. Rolling 24h turnover must not be
+  // presented as per-candle volume. Pool OHLCV retains actual candle volume.
 
   const series: SeriesPoint[] = dedupeSeries(
     chart.prices.map(([t, v]) => ({

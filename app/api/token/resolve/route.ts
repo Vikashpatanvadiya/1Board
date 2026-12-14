@@ -1,3 +1,4 @@
+import { isSolanaAddress } from "@/lib/validation";
 /**
  * GET /api/token/resolve?mint=<address>
  *
@@ -17,7 +18,7 @@ const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 export async function GET(req: NextRequest) {
   const mint = req.nextUrl.searchParams.get("mint")?.trim() ?? "";
 
-  if (!MINT_RE.test(mint)) {
+  if (!isSolanaAddress(mint)) {
     return NextResponse.json(
       { error: "invalid_mint", message: "That does not look like a Solana mint address." },
       { status: 400 }
@@ -50,7 +51,7 @@ export async function GET(req: NextRequest) {
     const pools = await getTokenPools(mint, 1); // just page 1 to check existence
     hasPools = (pools.data?.length ?? 0) > 0;
   } catch {
-    // Pool lookup failing is not fatal — hasPools stays false
+    return NextResponse.json({ error: "upstream_unavailable", message: "Pool lookup failed. Mint validity cannot be assessed from this response." }, { status: 503 });
   }
 
   const result: ResolveResult = { mint, coinId, hasPools, name, symbol, logoUrl };

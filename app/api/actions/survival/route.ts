@@ -59,7 +59,7 @@ function headline(payload: SurvivalPayload | null): Headline | null {
         `Data by CoinGecko.`,
       memo:
         `solana-survival | tracking ${payload.meta.poolsTracked} pools | ` +
-        `no mature cohort | ${new Date().toISOString()} | data: CoinGecko`,
+        `no mature cohort | ${payload.meta.capturedAt} | data: CoinGecko`,
     };
   }
 

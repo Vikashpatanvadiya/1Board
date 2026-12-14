@@ -15,7 +15,7 @@ import type { Verdict } from "@/lib/types/terminal";
  */
 const CONFIG: Record<Verdict, { label: string; classes: string; icon: string }> = {
   survivor: {
-    label: "Survivor",
+    label: "Retention screen passed",
     classes: "bg-[var(--positive-muted)] text-positive border-positive/30",
     icon: "✓",
   },

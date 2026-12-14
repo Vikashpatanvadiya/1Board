@@ -1,3 +1,4 @@
+import { provenanceResponse } from "@/lib/server/provenance-response";
 /**
  * GET /api/market-intel
  *
@@ -16,7 +17,7 @@ const SNAPSHOT_KEY = "market-intel";
 /** Serve a snapshot that is at most this old without recomputing. */
 const MAX_AGE_SECONDS = 3600;
 
-export async function GET() {
+async function handleGET() {
   const cached = await readSnapshot<MarketIntelPayload>(SNAPSHOT_KEY);
   if (cached) {
     const ageMs = Date.now() - Date.parse(cached.capturedAt);
@@ -30,7 +31,7 @@ export async function GET() {
     await writeSnapshot(SNAPSHOT_KEY, payload);
     return NextResponse.json(payload);
   } catch (err) {
-    if (cached) return NextResponse.json(cached);
+    if (cached) return NextResponse.json({ ...cached, stale: true });
     if (isPlanGated(err)) {
       return NextResponse.json(
         { error: "plan_gated", message: "This feature requires a Pro CoinGecko key." },
@@ -44,3 +45,5 @@ export async function GET() {
     );
   }
 }
+
+export async function GET(...args: Parameters<typeof handleGET>) { return provenanceResponse(() => handleGET(...args)); }

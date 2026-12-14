@@ -8,12 +8,20 @@ import {
 } from "@/lib/analytics/survival";
 import { hasApiKey } from "@/lib/coingecko/client";
 
+import { liveRefresh } from "@/lib/server/live-refresh";
+
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
     const stored = await readSurvival();
     if (stored) {
+      if (hasApiKey() && Date.now() - Date.parse(stored.meta.capturedAt) > 300_000) {
+        try {
+          await liveRefresh("survival-collector", () => runSurvivalCollector({ capturePages: 1, maxCheckpointCalls: 2 }));
+          return NextResponse.json(await readSurvival());
+        } catch { return NextResponse.json(stored); }
+      }
       return NextResponse.json(stored);
     }
 

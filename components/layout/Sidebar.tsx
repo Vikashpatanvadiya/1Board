@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV = [
+  { href: "/discover", label: "Solana Discovery", icon: "M11 3a8 8 0 1 0 0 16a8 8 0 0 0 0-16m6 14l4 4", badge: "NEW" },
+  { href: "/watchlist", label: "Daily Watchlist", icon: "M12 3v3m0 12v3M3 12h3m12 0h3M7 7l10 10M7 17L17 7", badge: "NEW" },
   { href: "/", label: "Overview", icon: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" },
   { href: "/token", label: "Token Terminal", icon: "M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18", badge: "NEW" },
   { href: "/survival", label: "Launchpad Survival", icon: "M2 12h4l3-8 4 16 3-8h6" },

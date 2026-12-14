@@ -1,3 +1,4 @@
+import { provenanceResponse } from "@/lib/server/provenance-response";
 import { NextResponse } from "next/server";
 import { computeNarratives, readNarratives } from "@/lib/analytics/narratives";
 import { hasApiKey } from "@/lib/coingecko/client";
@@ -6,9 +7,9 @@ import { writeSnapshot } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 /** Sector shares move slowly; half an hour is plenty. */
-const MAX_AGE_SECONDS = 1_800;
+const MAX_AGE_SECONDS = 60;
 
-export async function GET() {
+async function handleGET() {
   try {
     const stored = await readNarratives();
     const age = stored
@@ -18,7 +19,7 @@ export async function GET() {
     if (stored && age < MAX_AGE_SECONDS) return NextResponse.json(stored);
 
     if (!hasApiKey()) {
-      if (stored) return NextResponse.json(stored);
+      if (stored) return NextResponse.json({ ...stored, stale: true });
       return NextResponse.json(
         {
           error: "no_api_key",
@@ -33,8 +34,10 @@ export async function GET() {
     return NextResponse.json(payload);
   } catch (err) {
     const stored = await readNarratives();
-    if (stored) return NextResponse.json(stored);
+    if (stored) return NextResponse.json({ ...stored, stale: true });
     const message = err instanceof Error ? err.message : "unknown error";
     return NextResponse.json({ error: "upstream", message }, { status: 502 });
   }
 }
+
+export async function GET(...args: Parameters<typeof handleGET>) { return provenanceResponse(() => handleGET(...args)); }

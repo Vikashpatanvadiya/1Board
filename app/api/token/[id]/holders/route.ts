@@ -1,3 +1,4 @@
+import { isSolanaAddress } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { readSnapshot, writeSnapshot } from "@/lib/store";
 import { getHolderData } from "@/lib/solana/holders";
@@ -13,8 +14,9 @@ export async function GET(
   { params }: { params: { id: string } }
 ) {
   const mint = params.id;
+  if (!isSolanaAddress(mint)) return NextResponse.json({ error: "invalid_mint" }, { status: 400 });
   const cached = await readSnapshot<HolderData>(key(mint));
-  if (cached && Date.now() - Date.parse(cached.capturedAt) < TTL_MS) {
+  if (cached && cached.source === "coingecko" && Date.now() - Date.parse(cached.capturedAt) < TTL_MS) {
     return NextResponse.json(cached);
   }
   try {
@@ -22,7 +24,7 @@ export async function GET(
     await writeSnapshot(key(mint), data);
     return NextResponse.json(data);
   } catch (err) {
-    if (cached) return NextResponse.json(cached);
+    if (cached?.source === "coingecko") return NextResponse.json(cached);
     return NextResponse.json({ error: "unavailable", message: String(err) }, { status: 503 });
   }
 }

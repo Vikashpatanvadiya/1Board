@@ -1,3 +1,6 @@
+import { Connection, PublicKey } from "@solana/web3.js";
+import { rpcEndpoint } from "@/lib/server/actions";
+import { matchesMemo } from "@/lib/onchain/verify-memo";
 import { NextResponse } from "next/server";
 import { readNarrativesHistory } from "@/lib/analytics/narratives";
 
@@ -13,6 +16,7 @@ export async function GET(
   { params }: { params: { week: string } }
 ) {
   const { week } = params;
+  if (!/^\d{4}-W\d{2}$/.test(week)) return NextResponse.json({ error: "Invalid week" }, { status: 400 });
   const history = await readNarrativesHistory();
   const entry = history.weeks.find((w) => w.week === week);
 
@@ -23,7 +27,21 @@ export async function GET(
     );
   }
 
+  let verified = false;
+  let verification = !entry.memoTxid ? "not_anchored" : !entry.expectedProofHash ? "legacy_proof_missing_preimage" : "unverified";
+  if (entry.memoTxid && entry.expectedProofHash) {
+    try {
+      const connection = new Connection(rpcEndpoint(), "confirmed");
+      const tx = await connection.getParsedTransaction(entry.memoTxid, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
+      verified = !!tx && !tx.meta?.err && tx.transaction.message.instructions.some(instruction =>
+        instruction.programId.equals(new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr")) &&
+        "parsed" in instruction && typeof instruction.parsed === "string" && matchesMemo(instruction.parsed, week, entry.expectedProofHash!)
+      );
+      verification = verified ? "verified_memo_content" : "content_mismatch_or_unconfirmed";
+    } catch { verification = "rpc_unavailable"; }
+  }
   return NextResponse.json({
+    verified, verification, expectedHash: entry.expectedProofHash ?? null,
     week: entry.week,
     capturedAt: entry.capturedAt,
     memoTxid: entry.memoTxid,

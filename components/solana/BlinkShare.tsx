@@ -44,11 +44,10 @@ export function BlinkShare() {
       </CardTitle>
 
       <p className="text-sm leading-6 text-fg-soft">
-        A survival rate only means something if it was recorded before anyone
-        knew how the cohort turned out. This Blink writes the current reading,
-        its sample size and a timestamp into a Memo instruction on Solana, so
-        the claim can be checked later against what this dashboard says then.
-        Nothing moves but the network fee.
+        This Action prepares a Memo containing the captured survival reading,
+        sample size and source timestamp. Your wallet approves the transaction
+        and pays its network fee. A Memo timestamps a claim; it does not verify
+        the underlying data or predict a cohort outcome.
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">

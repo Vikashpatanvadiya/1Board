@@ -83,14 +83,14 @@ describe("computeSurvivalScore", () => {
     assert.equal(s.score, 100);
   });
 
-  it("scores correctly: zero retention → score = 25+20+15 = 60 at max age with neutral growth/vol", () => {
-    // 40*0 + 25*0.5 + 20*1 + 15*0.5 = 0+12.5+20+7.5 = 40
+  it("scores correctly: zero retention with missing optional signals uses observed weights only", () => {
+    // Only 40 retention + 20 age weight are observed: 100 * 20/60 = 33.
     const s = computeSurvivalScore({
       liquidityRetention: 0, holderGrowthNorm: null,
       ageFactor: 1.0, volumeRetention: null, ageMinutes: 50_000,
     });
     assert.equal(s.status, "scored");
-    assert.equal(s.score, 40);
+    assert.equal(s.score, 33);
   });
 
   it("boundary: ageMinutes exactly 1440 (24h) is old enough to score", () => {

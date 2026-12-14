@@ -85,13 +85,13 @@ export function SurvivalScorecard({ score }: Props) {
         </div>
         <Methodology title="Survival Score formula">
           <div className="space-y-2 font-mono text-[11px]">
-            <p>Score = 40 × liquidityRetention + 25 × holderGrowthNorm + 20 × ageFactor + 15 × volumeRetention</p>
+            <p>Score = 100 × sum(observed value × weight) / sum(observed weights)</p>
             <p>All inputs are clamped to [0, 1].</p>
             <p>liquidityRetention = currentLiquidity / initialLiquidity</p>
             <p>holderGrowthNorm = min(1, holderCountNow / max(holderCountInitial, 10))</p>
             <p>ageFactor = min(1, ageDays / 30)</p>
             <p>volumeRetention = last7dVolume / first7dVolume</p>
-            <p className="mt-2 text-fg-faint">When holderGrowthNorm or volumeRetention are unavailable, 0.5 (neutral) is substituted and noted in the reasons.</p>
+            <p className="mt-2 text-fg-faint">Missing components are excluded, never assigned neutral values. Coverage is shown in the reasons; scores with different coverage are not directly comparable.</p>
             <p className="text-fg-faint">Score is null and status is &quot;insufficient_data&quot; until the pool is at least 24h old.</p>
           </div>
         </Methodology>

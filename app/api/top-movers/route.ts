@@ -1,3 +1,4 @@
+import { provenanceResponse } from "@/lib/server/provenance-response";
 /**
  * GET /api/top-movers?duration=24h
  *
@@ -13,13 +14,13 @@ import { isPlanGated } from "@/lib/coingecko/client";
 export const dynamic = "force-dynamic";
 
 const VALID_DURATIONS: MoverDuration[] = ["1h", "24h", "7d", "14d", "30d"];
-const MAX_AGE_SECONDS = 600;
+const MAX_AGE_SECONDS = 60;
 
 function snapshotKey(duration: string) {
   return `top-movers-${duration}`;
 }
 
-export async function GET(req: NextRequest) {
+async function handleGET(req: NextRequest) {
   const raw = req.nextUrl.searchParams.get("duration") ?? "24h";
   const duration = VALID_DURATIONS.includes(raw as MoverDuration)
     ? (raw as MoverDuration)
@@ -38,7 +39,7 @@ export async function GET(req: NextRequest) {
     await writeSnapshot(snapshotKey(duration), payload);
     return NextResponse.json(payload);
   } catch (err) {
-    if (cached) return NextResponse.json(cached);
+    if (cached) return NextResponse.json({ ...cached, stale: true });
     if (isPlanGated(err)) {
       return NextResponse.json(
         { error: "plan_gated", message: "This feature requires a Pro CoinGecko key." },
@@ -52,3 +53,5 @@ export async function GET(req: NextRequest) {
     );
   }
 }
+
+export async function GET(...args: Parameters<typeof handleGET>) { return provenanceResponse(() => handleGET(...args)); }

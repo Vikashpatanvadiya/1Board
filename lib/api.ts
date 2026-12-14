@@ -7,6 +7,7 @@
  * CoinGecko — the API key stays on the server, and the routes serve from
  * snapshots so the browser cannot burn the monthly call budget by refreshing.
  */
+import { reportSource } from "@/lib/source-status";
 import useSWR, { type SWRConfiguration } from "swr";
 import type { ChartPayload, Timeframe } from "@/lib/chart-types";
 import type {
@@ -41,6 +42,7 @@ export class ApiError extends Error {
 async function fetcher<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) {
+    reportSource(url, null, true);
     let code = "http_error";
     let message = `${res.status} ${res.statusText}`;
     try {
@@ -52,21 +54,29 @@ async function fetcher<T>(url: string): Promise<T> {
     }
     throw new ApiError(res.status, code, message);
   }
-  return (await res.json()) as T;
+  const data = await res.json();
+  reportSource(url, data);
+  return data as T;
 }
 
 /** Snapshot-backed data changes slowly; don't hammer it on focus. */
 const SLOW: SWRConfiguration = {
-  revalidateOnFocus: false,
-  refreshInterval: 0,
+  revalidateOnFocus: true,
+  refreshInterval: 60_000,
   keepPreviousData: true,
+  refreshWhenHidden: false,
+  refreshWhenOffline: false,
+  dedupingInterval: 10_000,
 };
 
 /** The pool feed is the one thing worth polling. */
 const LIVE: SWRConfiguration = {
-  revalidateOnFocus: false,
-  refreshInterval: 120_000,
+  revalidateOnFocus: true,
+  refreshInterval: 30_000,
   keepPreviousData: true,
+  refreshWhenHidden: false,
+  refreshWhenOffline: false,
+  dedupingInterval: 10_000,
 };
 
 export function useSurvival() {
@@ -161,7 +171,7 @@ export function useCoinDetail(coinId: string | null) {
   return useSWR<CoinDetailPayload, ApiError>(
     coinId ? `/api/coin/${coinId}` : null,
     fetcher,
-    { revalidateOnFocus: false, refreshInterval: 0, keepPreviousData: false }
+    { revalidateOnFocus: true, refreshInterval: 60_000, keepPreviousData: false }
   );
 }
 
@@ -198,6 +208,6 @@ export interface TrendingPoolsData {
 export function useTrendingPools() {
   return useSWR<TrendingPoolsData, ApiError>("/api/trending-pools", fetcher, {
     ...SLOW,
-    refreshInterval: 120_000, // pools move fast — poll every 2 min like survival
+    refreshInterval: 30_000, // pools move fast — poll every 2 min like survival
   });
 }

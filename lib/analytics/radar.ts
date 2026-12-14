@@ -42,7 +42,7 @@ export async function buildRadarSnapshot(): Promise<RadarPayload> {
     .slice(0, 200);
 
   const rows: RadarRow[] = sampled.map((pool) => {
-    const last = pool.observations[pool.observations.length - 1];
+    const last = pool.observations.filter(o => o.quality !== "legacy_zero_unverified").slice(-1)[0];
     const ageMin = last?.ageMinutes ?? 0;
     const liquidityRetention = pool.initialReserveUsd > 0 && last
       ? last.reserveUsd / pool.initialReserveUsd : null;
@@ -74,7 +74,7 @@ export async function buildRadarSnapshot(): Promise<RadarPayload> {
       name: pool.name,
       symbol: pool.symbol,
       logoUrl: null,
-      priceUsd: last ? parseFloat(String(last.reserveUsd > 0 ? 0 : 0)) : null,
+      priceUsd: null,
       change24h: null,
       liquidityUsd: last ? Math.round(last.reserveUsd) : null,
       liquidityRetention,
@@ -97,5 +97,5 @@ export async function buildRadarSnapshot(): Promise<RadarPayload> {
     return b.rankScore - a.rankScore;
   });
 
-  return { capturedAt: new Date().toISOString(), rows };
+  return { scoreVersion: 2, capturedAt: new Date().toISOString(), rows };
 }

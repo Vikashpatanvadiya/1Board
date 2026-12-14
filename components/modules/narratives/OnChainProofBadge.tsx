@@ -23,7 +23,7 @@ export function OnChainProofBadge({ memoTxid, week }: OnChainProofBadgeProps) {
         }
       >
         <span className="text-[10px]">🧾</span>
-        {memoTxid ? "On-chain proof" : "Not yet anchored"}
+        {memoTxid ? "Recorded signature" : "Not yet anchored"}
       </button>
 
       {open && (
@@ -73,13 +73,8 @@ export function OnChainProofBadge({ memoTxid, week }: OnChainProofBadgeProps) {
                     </a>
                     <div className="rounded-lg border border-line bg-base p-3 text-xs text-fg-faint">
                       <p>
-                        Each Sunday the collector hashes{" "}
-                        <code className="font-mono">SHA256(note + sorted_stats_json)</code>{" "}
-                        and writes the result to the Solana Memo program. Any
-                        external party can re-compute the hash from the data
-                        returned by{" "}
-                        <code className="font-mono">/api/narratives/verify/{week}</code>{" "}
-                        and confirm it matches the on-chain payload.
+                        A stored signature alone is not verified proof. Use the verification endpoint to check confirmation and exact Memo hash content:
+                        <a className="ml-1 text-gold underline" href={`/api/narratives/verify/${week}`} target="_blank" rel="noreferrer">Verify recorded Memo</a>.
                       </p>
                     </div>
                   </>
@@ -87,9 +82,7 @@ export function OnChainProofBadge({ memoTxid, week }: OnChainProofBadgeProps) {
                   <div className="rounded-lg border border-line bg-base p-3 text-xs text-fg-faint">
                     <p>
                       No Memo transaction has been submitted for this week yet.
-                      Set{" "}
-                      <code className="font-mono">SOLANA_MEMO_PAYER_SECRET_KEY</code>{" "}
-                      in your environment to enable on-chain anchoring.
+                      Analytical page reads do not submit transactions. The survival Action offers an explicit wallet-authorized Memo workflow.
                     </p>
                   </div>
                 )}

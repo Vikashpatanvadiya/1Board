@@ -11,7 +11,10 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { recordSource } from "./provenance";
+import { validateUpstream } from "./validate";
 import Coingecko from "@coingecko/coingecko-typescript";
+import { liveRefresh } from "@/lib/server/live-refresh";
 
 export type Plan = "demo" | "pro";
 
@@ -79,7 +82,7 @@ function schedule<T>(fn: () => Promise<T>): Promise<T> {
 
 // ─────────────────────────── caches ───────────────────────────
 
-type Entry = { expires: number; body: unknown };
+type Entry = { expires: number; fetchedAt?: string; body: unknown };
 
 const mem = new Map<string, Entry>();
 
@@ -213,7 +216,8 @@ export async function cgFetch<T>(
   const key = getApiKey();
   if (!key) throw new MissingKeyError();
 
-  const ttl = opts.ttl ?? DEFAULT_TTL;
+  const liveMarket = /^\/coins\/markets$|^\/onchain\/networks\/solana\/.*(?:pools|trending_pools)$/.test(endpoint);
+  const ttl = liveMarket ? Math.min(opts.ttl ?? DEFAULT_TTL, getPlan() === "pro" ? 30 : 120) : opts.ttl ?? DEFAULT_TTL;
 
   const qs = new URLSearchParams();
   for (const [k, v] of Object.entries(query)) {
@@ -221,14 +225,16 @@ export async function cgFetch<T>(
   }
   const suffix = qs.toString() ? `?${qs}` : "";
   const url = `${client.baseURL}${endpoint}${suffix}`;
-  const ck = keyFor(url);
+  const ck = keyFor(`validated-v2:${url}`);
   const now = Date.now();
 
   if (!opts.noCache) {
     const hit = mem.get(ck) ?? (await readDisk(ck));
     if (hit) {
       mem.set(ck, hit);
-      if (hit.expires > now) {
+      if (hit.fetchedAt && hit.expires > now) {
+        validateUpstream(endpoint, hit.body);
+        recordSource({ endpoint, fetchedAt: hit.fetchedAt, cached: true, stale: false });
         await bumpUsage("cacheHits");
         return hit.body as T;
       }
@@ -236,24 +242,41 @@ export async function cgFetch<T>(
   }
 
   const run = async (): Promise<T> => {
-    const body = await client.get<T>(endpoint, {
+    const overrides = opts.maxRetries === undefined ? {} : { maxRetries: opts.maxRetries };
+    const ohlcId = endpoint.match(/^\/coins\/([^/]+)\/ohlc$/)?.[1];
+    const chartId = endpoint.match(/^\/coins\/([^/]+)\/market_chart$/)?.[1];
+    const tradeMint = endpoint.match(/^\/onchain\/networks\/solana\/tokens\/([^/]+)\/trades$/)?.[1];
+    // Named methods verified against the official endpoint SDK Examples.
+    const body = tradeMint ? await client.onchain.networks.tokens.trades.get(tradeMint, { network: "solana", per_page: 30 }, overrides) as T
+      : ohlcId ? await client.coins.ohlc.get(ohlcId, { vs_currency: String(query.vs_currency ?? "usd"), days: String(query.days ?? 7) as NonNullable<Parameters<typeof client.coins.ohlc.get>[1]>["days"] }, overrides) as T
+      : chartId ? await client.coins.marketChart.get(chartId, { vs_currency: String(query.vs_currency ?? "usd"), days: String(query.days ?? 7), ...(query.interval ? { interval: String(query.interval) as "daily" } : {}) }, overrides) as T
+      : await client.get<T>(endpoint, {
       query,
       ...(opts.maxRetries === undefined ? {} : { maxRetries: opts.maxRetries }),
     });
+    validateUpstream(endpoint, body);
     await bumpUsage("calls");
-    const entry: Entry = { expires: Date.now() + ttl * 1000, body };
+    const entry: Entry = { fetchedAt: new Date().toISOString(), expires: Date.now() + ttl * 1000, body };
     mem.set(ck, entry);
+    if (mem.size > 500) mem.delete(mem.keys().next().value!);
     await writeDisk(ck, entry);
     return body;
   };
 
   try {
-    return await schedule(run);
+    const body = await liveRefresh(`cg:${ck}`, () => schedule(run));
+    const saved = mem.get(ck);
+    recordSource({ endpoint, fetchedAt: saved?.fetchedAt ?? new Date().toISOString(), cached: false, stale: false });
+    return body;
   } catch (err) {
     if (err instanceof Coingecko.RateLimitError) await bumpUsage("rateLimited");
     if (opts.staleOnError) {
       const stale = mem.get(ck) ?? (await readDisk(ck));
-      if (stale) return stale.body as T;
+      if (stale?.fetchedAt) {
+        validateUpstream(endpoint, stale.body);
+        recordSource({ endpoint, fetchedAt: stale.fetchedAt, cached: true, stale: true });
+        return stale.body as T;
+      }
     }
     throw err;
   }

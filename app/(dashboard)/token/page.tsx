@@ -84,7 +84,7 @@ export default function TokenIndexPage() {
       </div>
 
       <p className="text-xs text-fg-faint">
-        The terminal fetches live data from CoinGecko and Helius on first load.
+        The terminal fetches live data from CoinGecko on first load.
         Results are cached for 15 minutes. Every score is deterministic — same input, same output.
       </p>
     </div>

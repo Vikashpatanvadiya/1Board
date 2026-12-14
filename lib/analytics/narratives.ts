@@ -1,3 +1,4 @@
+import { computeProofHash } from "@/lib/onchain/memo-proof";
 /**
  * Narrative rotation tracker.
  *
@@ -36,7 +37,7 @@ import type {
   SectorWow,
 } from "@/lib/types";
 import { generateNote } from "@/lib/llm/note-generator";
-import { sendMemoProof } from "@/lib/onchain/memo-proof";
+
 
 /** Lookback windows, newest last. */
 const WINDOWS: { label: string; days: number; field: keyof CgMarket }[] = [
@@ -318,14 +319,8 @@ export async function computeNarratives(): Promise<NarrativesPayload> {
     universeMarketCap,
   });
 
-  // ── On-chain Memo proof (fire-and-forget; failures don't block the collector) ──
-  let memoTxid: string | null = null;
-  try {
-    const proof = await sendMemoProof({ week, note, sectors: wow });
-    memoTxid = proof?.txid ?? null;
-  } catch (err) {
-    console.warn("[narratives] Memo proof skipped:", err);
-  }
+  // Analytical reads never submit transactions or spend fees.
+  const memoTxid: string | null = null;
 
   // Record this run so volume-change and a longer share history can be computed.
   history.entries.push({
@@ -339,6 +334,7 @@ export async function computeNarratives(): Promise<NarrativesPayload> {
   // ── Persist proof-history entry ──
   const capturedAt = new Date().toISOString();
   const summary: NarrativesWeeklySummary = {
+    expectedProofHash: await computeProofHash(note, wow),
     week,
     capturedAt,
     dominantSector,

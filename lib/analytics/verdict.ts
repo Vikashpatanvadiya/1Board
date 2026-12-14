@@ -73,24 +73,18 @@ export function computeSurvivalScore(input: {
     };
   }
 
-  // Use neutral 0.5 for missing optional inputs — documented in reasons
-  const holderGrowthUsed = holderGrowthNorm ?? 0.5;
-  const volumeRetentionUsed = volumeRetention ?? 0.5;
-
-  if (holderGrowthNorm === null) {
-    reasons.push("Holder growth not available; neutral value used.");
-  }
-  if (volumeRetention === null) {
-    reasons.push("Volume retention not available (less than 8 days of data); neutral value used.");
-  }
-
-  const S =
-    40 * clamp01(liquidityRetention) +
-    25 * clamp01(holderGrowthUsed) +
-    20 * clamp01(ageFactor) +
-    15 * clamp01(volumeRetentionUsed);
-
-  const score = Math.round(S);
+  const components = [
+    { value: liquidityRetention, weight: 40 },
+    { value: holderGrowthNorm, weight: 25 },
+    { value: ageFactor, weight: 20 },
+    { value: volumeRetention, weight: 15 },
+  ];
+  const observed = components.filter((item): item is { value: number; weight: number } => item.value !== null && Number.isFinite(item.value));
+  const availableWeight = observed.reduce((sum, item) => sum + item.weight, 0);
+  const score = Math.round(observed.reduce((sum, item) => sum + item.weight * clamp01(item.value), 0) / availableWeight * 100);
+  reasons.push(`Observed-input score; coverage ${availableWeight}/100 weight. Missing inputs add no points and are excluded from the denominator.`);
+  if (holderGrowthNorm === null) reasons.push("Holder growth unavailable; excluded.");
+  if (volumeRetention === null) reasons.push("Volume retention unavailable; excluded.");
 
   // Reason generation
   const retPct = Math.round(liquidityRetention * 100);
@@ -177,7 +171,7 @@ export function computeVerdict(v: {
   if (D !== null && D < 0.20) return "avoid";
 
   // Survivor gate — all three signals must be confirmed positive
-  if (S! >= 60 && C !== null && C < 0.35 && D !== null && D > 0.40) {
+  if (S! >= 60 && C !== null && C < 0.35 && (v.survival.liquidityRetention ?? 0) >= 0.8 && (D === null || D > 0.40)) {
     return "survivor";
   }
 
@@ -188,17 +182,19 @@ export function computeVerdict(v: {
 // ─────────────────────────── 7.5 Rank score ───────────────────────────
 
 export function computeRankScore(v: Pick<TokenVerdict, "survival" | "concentration" | "deployer">): number | null {
-  const S = v.survival.score ?? 0;
-  const C = v.concentration.top10Pct;
-  const D = v.deployer.trustRatio ?? 0.5;
-  if (C === null) return S * 0.6 + D * 40 * 0.4;
-  return 0.5 * S + 0.3 * (1 - C) * 100 + 0.2 * D * 100;
+  const signals = [
+    { value: v.survival.score, weight: 0.5 },
+    { value: v.concentration.top10Pct === null ? null : (1 - v.concentration.top10Pct) * 100, weight: 0.3 },
+    { value: v.deployer.trustRatio === null ? null : v.deployer.trustRatio * 100, weight: 0.2 },
+  ].filter((item): item is { value: number; weight: number } => item.value !== null);
+  if (!signals.length) return null;
+  return signals.reduce((sum, item) => sum + item.value * item.weight, 0) / signals.reduce((sum, item) => sum + item.weight, 0);
 }
 
 // ─────────────────────────── 7.6 Headlines ───────────────────────────
 
 export const HEADLINES: Record<Verdict, string> = {
-  survivor: "Strong liquidity, low concentration, deployer has a track record.",
+  survivor: "Observed liquidity retention and concentration meet the screen. Deployer provenance may be unavailable.",
   watch: "Liquidity and activity look reasonable for its age. Keep monitoring.",
   risky: "Survival score is below threshold or concentration is elevated.",
   avoid: "Confirmed red flag: high concentration, collapsed liquidity, or a deployer with a rugged history.",

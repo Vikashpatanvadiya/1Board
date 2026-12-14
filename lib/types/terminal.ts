@@ -66,6 +66,8 @@ export interface TokenVerdict {
   /** Largest indexed pools by reserves; limited to the first 200 indexed pools. */
   poolCapacity?: Array<{ address: string; dex: string | null; reserveUsd: number; volume24hUsd: number | null }>;
   indexedPoolCount?: number;
+  poolCoverage?: { complete: boolean; reason: string; pagesFetched: number };
+  provenance?: { oldestFetchedAt: string; cacheUsed: boolean };
   exitPools?: Array<{ address: string; dex: string | null; reserveUsd: number; volume24hUsd: number | null }>;
   bestScreenedPool?: { address: string; dex: string | null; reserveUsd: number; volume24hUsd: number; screenedCapacityUsd: number } | null;
   /** ISO string of when the primary (max-reserve) pool was created. */
@@ -108,6 +110,7 @@ export interface RadarRow {
 }
 
 export interface RadarPayload {
+  scoreVersion?: number;
   capturedAt: string;
   rows: RadarRow[];
 }

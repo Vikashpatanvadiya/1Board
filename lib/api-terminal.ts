@@ -4,6 +4,7 @@
  * SWR hooks for all terminal routes.
  * Follows the same pattern as lib/api.ts — API key stays on the server.
  */
+import { reportSource } from "@/lib/source-status";
 import useSWR, { type SWRConfiguration } from "swr";
 import { ApiError } from "@/lib/api";
 import type { TokenVerdict, ResolveResult } from "@/lib/types/terminal";
@@ -13,6 +14,7 @@ import type { DeployerResult } from "@/lib/solana/deployer";
 async function fetcher<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) {
+    reportSource(url, null, true);
     let code = "http_error";
     let message = `${res.status} ${res.statusText}`;
     try {
@@ -22,11 +24,13 @@ async function fetcher<T>(url: string): Promise<T> {
     } catch { /* non-JSON */ }
     throw new ApiError(res.status, code, message);
   }
-  return res.json() as Promise<T>;
+  const data = await res.json();
+  reportSource(url, data);
+  return data as T;
 }
 
-const SLOW: SWRConfiguration = { revalidateOnFocus: false, refreshInterval: 0, keepPreviousData: true };
-const FAST: SWRConfiguration = { revalidateOnFocus: false, refreshInterval: 120_000, keepPreviousData: true };
+const SLOW: SWRConfiguration = { revalidateOnFocus: true, refreshInterval: 0, keepPreviousData: true };
+const FAST: SWRConfiguration = { revalidateOnFocus: true, refreshInterval: 30_000, keepPreviousData: true };
 
 export function useTokenVerdict(mint: string | null) {
   return useSWR<TokenVerdict, ApiError>(

@@ -6,6 +6,7 @@ import { assessExitReality, type ExitCondition } from "@/lib/analytics/exit-real
 import type { TokenVerdict } from "@/lib/types/terminal";
 import { Card } from "@/components/ui/Card";
 import { LiquidityStressLab } from "@/components/modules/LiquidityStressLab";
+import { WatchTokenButton } from "@/components/modules/WatchTokenButton";
 
 const COPY: Record<ExitCondition, { title: string; tone: string; detail: string }> = {
   unavailable: { title: "Capacity unknown", tone: "text-fg-soft", detail: "The largest pool does not have both reserve and trading observations. Refresh the token data to run this screen." },
@@ -56,6 +57,7 @@ export function ExitRealityLab({ token }: { token: TokenVerdict }) {
         <input id="exit-amount" type="number" min="1" step="any" value={amount} onChange={(event) => setAmount(event.target.value)} className="w-full bg-transparent px-2 py-3 font-mono text-lg text-fg outline-none" />
       </div>
       {(!Number.isFinite(amountUsd) || amountUsd <= 0) && <p className="mt-2 text-xs text-negative">Enter an amount greater than zero.</p>}
+      <WatchTokenButton token={token} amountUsd={amountUsd} />
     </Card>
 
     <Card>
@@ -75,7 +77,8 @@ export function ExitRealityLab({ token }: { token: TokenVerdict }) {
 
     <Card>
       <h3 className="text-lg font-semibold">Where the liquidity actually sits</h3>
-      <p className="mt-2 text-sm leading-6 text-fg-soft">The deepest pool holds {topShare === null ? "an unknown share" : `${topShare}%`} of the {money(token.liquidityUsd)} reserves seen across {token.indexedPoolCount ?? "the indexed"} pools. Reserves in separate pools cannot be treated as one executable quote.</p>
+      {token.poolCoverage?.complete !== true && <p role="status" className="mt-2 text-sm text-gold">Partial pool coverage: {token.poolCoverage?.reason ?? "legacy snapshot; completeness unknown"}. Liquidity and capacity describe only the pools returned, not the entire token market.</p>}
+      <p className="mt-2 text-sm leading-6 text-fg-soft">The deepest observed pool holds {topShare === null ? "an unknown share" : `${topShare}%`} of the {money(token.liquidityUsd)} observed reserves across {token.indexedPoolCount ?? "the indexed"} pools. Reserves in separate pools cannot be treated as one executable quote.</p>
       {token.poolCapacity?.length ? <div className="mt-4 divide-y divide-line rounded-lg border border-line">
         {token.poolCapacity.map((pool, index) => <div key={pool.address} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
           <div className="min-w-0"><span className="mr-2 font-mono text-xs text-fg-faint">{index + 1}.</span><span className="font-medium text-fg">{pool.dex ?? "Unknown DEX"}</span><a href={`https://www.geckoterminal.com/solana/pools/${pool.address}`} target="_blank" rel="noreferrer" className="ml-2 font-mono text-xs text-gold hover:underline">{pool.address.slice(0, 6)}…{pool.address.slice(-4)} ↗</a></div>

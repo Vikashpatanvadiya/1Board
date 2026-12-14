@@ -1,5 +1,15 @@
 # 1Board — Solana Long-Tail Analytics
 
+See the [review remediation checklist](docs/FIX_CHECKLIST.md) and [analytical scope and scoring version 2](docs/ANALYTICAL_SCOPE.md) for data-quality guarantees, coverage limits, and the screening methodology.
+
+**Automatic updates:** dashboard views poll while visible and reconnect on focus. A shared CoinGecko market strip checks six assets every 30 seconds on Pro (120 seconds on Demo), displaying source age every second. Token Overview includes a recent-trades feed polling every 10 seconds with pause/resume. Charts poll each minute; token analysis expires after one minute; survival collection runs on demand when its last capture is over five minutes old. Identical in-flight API calls are shared within each server process and failures cool down for 30 seconds. Source update cadence still determines when numbers change. Historical cohort findings and dated recaps remain observations of their capture time.
+
+**Token market history:** the Overview tab provides 24h / 7d / 30d / 90d candle and price-line charts using CoinGecko. Switch between aggregate coin history and the selected Solana pool's OHLCV. Pool candle volumes are actual interval volumes; aggregate coin candles do not substitute rolling 24h turnover for interval volume. TradingView Lightweight Charts renders the data locally.
+
+**Solana Discovery:** `/discover` uses the new CoinGecko Coins Megafilter to screen listed Solana assets by market cap and turnover, then resolves their Solana mint for Exit Lab. Analyst access is required.
+
+**Daily Watchlist:** save a mint and position size from Exit Lab or `/watchlist`. “Check all watches” compares each new reading with the previous distinct capture, highlighting capacity declines, threshold crossings, and changes in the strongest pool. Change calculations use only pools present in both captures. Up to ten watches and thirty readings per token are stored in the current browser. Stale responses never replace the baseline; the feature runs on demand and does not send background notifications.
+
 **Liquidity Stress Lab:** open any token's Exit Lab, enter a position size, and simulate liquidity withdrawals, falling turnover, or the loss of a DEX. A clickable resilience map shows which scenarios still meet the screen, which venue remains strongest, and the position's reserve/turnover breakpoints. Download a JSON evidence bundle to reproduce the scenario. See the [winner comparison and feature rationale](docs/WINNER_COMPARISON.md).
 
 The [hackathon first-place plan](HACKATHON_PLAN.md) tracks the judging criteria, submission deliverables, and remaining work. The new [Field Note](/field-note) turns the sampled pool-survival data into a shareable finding with its denominator, thresholds, capture time, and limitations beside the claim. This field-note feature was built during the December 2026 hackathon window.
@@ -49,7 +59,7 @@ The app does not fall back to fake data. Without a key it can show committed sna
 
 ## How CoinGecko API is used
 
-CoinGecko is the only market-data source in the project. There is no second provider and no hardcoded figure anywhere.
+CoinGecko supplies the analytical data. Holder analytics have no external fallback; deployer and token authority fields are unavailable where CoinGecko does not supply them. Solana RPC is used for wallet and transaction operations. See [data source audit](docs/DATA_SOURCE_AUDIT.md).
 
 **Market data** — `/coins/markets` is called once with a curated list of Solana-native coin ids, returning price, market cap, volume and change at 1h / 24h / 7d / 14d / 30d plus 7-day sparklines. That single call drives the whole narratives module and the recap's movers.
 
@@ -133,7 +143,6 @@ INTERVAL=3600 ./scripts/collect-loop.sh   # hourly, all collectors
 - **There is no purchase timeline.** The treasury endpoint reports aggregate holdings and entry value, not per-purchase history. The chart applies the current unit count to historical prices and says so, instead of fabricating purchase dates.
 - **Recaps are not backfilled.** A recap is a point-in-time artefact. Only dates actually captured appear in the calendar; rebuilding a past day from today's prices would be fiction.
 - **The recap copy is deterministic**, generated from the day's figures with no model call — same data in, same copy out. It states what moved and by how much, and never *why*. Attributing a price move to a partnership or a narrative is the failure mode of automated market commentary, and it is fabrication.
-- **Holder charts are absent.** `onchain/.../top_holders` is Analyst-only; the embed builder offers price and OHLCV instead of pretending.
 
 ---
 

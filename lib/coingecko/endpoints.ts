@@ -1,3 +1,4 @@
+import { collectPoolPages } from "./paginate-pools";
 /**
  * Typed wrappers over the CoinGecko endpoints this dashboard uses.
  *
@@ -422,32 +423,8 @@ export async function getAllTokenPools(
   mintAddress: string,
   maxPages = 10,
   opts: FetchOptions = {}
-): Promise<CgPoolList> {
-  const seen = new Set<string>();
-  const all: import("./types").CgPool[] = [];
-
-  for (let page = 1; page <= maxPages; page++) {
-    let result: CgPoolList;
-    try {
-      result = await getTokenPools(mintAddress, page, opts);
-    } catch {
-      break; // stop on error — return what we have
-    }
-
-    const pools = result.data ?? [];
-    if (pools.length === 0) break;
-
-    for (const p of pools) {
-      const addr = p.attributes.address;
-      if (!addr || seen.has(addr)) continue;
-      seen.add(addr);
-      all.push(p);
-    }
-
-    if (pools.length < 20) break; // last page
-  }
-
-  return { data: all };
+): Promise<CgPoolList & { coverage: { complete: boolean; reason: string; pagesFetched: number } }> {
+  return collectPoolPages(maxPages, page => getTokenPools(mintAddress, page, { ...opts, staleOnError: false }));
 }
 
 /**

@@ -1,3 +1,4 @@
+import { provenanceResponse } from "@/lib/server/provenance-response";
 /**
  * GET /api/news
  *
@@ -15,7 +16,7 @@ export const dynamic = "force-dynamic";
 const SNAPSHOT_KEY = "news";
 const MAX_AGE_SECONDS = 900;
 
-export async function GET() {
+async function handleGET() {
   const cached = await readSnapshot<NewsPayload>(SNAPSHOT_KEY);
   if (cached) {
     const ageMs = Date.now() - Date.parse(cached.capturedAt);
@@ -29,7 +30,7 @@ export async function GET() {
     await writeSnapshot(SNAPSHOT_KEY, payload);
     return NextResponse.json(payload);
   } catch (err) {
-    if (cached) return NextResponse.json(cached);
+    if (cached) return NextResponse.json({ ...cached, stale: true });
     if (isPlanGated(err)) {
       return NextResponse.json(
         { error: "plan_gated", message: "This feature requires a Pro CoinGecko key." },
@@ -43,3 +44,5 @@ export async function GET() {
     );
   }
 }
+
+export async function GET(...args: Parameters<typeof handleGET>) { return provenanceResponse(() => handleGET(...args)); }

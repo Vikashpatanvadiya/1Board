@@ -15,7 +15,7 @@ export async function GET(request: Request) {
 
   const observations = Object.values(registry.pools).flatMap((pool) => {
     const observation = pool.observations
-      .filter((item) => item.ageMinutes >= checkpoint.minutes && item.ageMinutes <= checkpoint.minutes * 1.25)
+      .filter((item) => item.quality !== "legacy_zero_unverified" && item.ageMinutes >= checkpoint.minutes && item.ageMinutes <= checkpoint.minutes * 1.25)
       .sort((a, b) => a.ageMinutes - b.ageMinutes)[0];
     return observation ? [{ address: pool.address, launchpad: pool.dex, createdAt: pool.createdAt,
       observedAt: observation.at, ageMinutes: observation.ageMinutes, reserveUsd: observation.reserveUsd,

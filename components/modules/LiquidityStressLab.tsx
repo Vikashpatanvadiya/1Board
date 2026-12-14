@@ -12,7 +12,7 @@ export function LiquidityStressLab({ token, amountUsd }: { token: TokenVerdict; 
   const [scenario, setScenario] = useState<StressScenario>({ reserveDropPct: 50, volumeDropPct: 50, excludedDex: null });
   // Older saved readings contain only the top five plus the selected venue.
   const pools = token.exitPools ?? [...(token.poolCapacity ?? []), ...(token.bestScreenedPool ? [token.bestScreenedPool] : [])];
-  const fullCoverage = token.exitPools !== undefined;
+  const fullCoverage = token.exitPools !== undefined && token.poolCoverage?.complete === true;
   const validAmount = Number.isFinite(amountUsd) && amountUsd > 0;
   const result = validAmount ? simulateLiquidityStress(pools, amountUsd, scenario) : null;
   const dexes = Array.from(new Set(pools.flatMap(pool => pool.dex ? [pool.dex] : []))).sort();
@@ -31,7 +31,7 @@ export function LiquidityStressLab({ token, amountUsd }: { token: TokenVerdict; 
     <p className="text-xs font-semibold uppercase tracking-widest text-gold">Liquidity Stress Lab</p>
     <h3 className="mt-2 text-2xl font-bold">What breaks your exit screen?</h3>
     <p className="mt-2 text-sm leading-6 text-fg-soft">Apply a hypothetical shock to the captured pools. Watch capacity change and discover whether another venue still passes for your position.</p>
-    <p className="mt-2 text-xs text-fg-faint">{fullCoverage ? "Indexed pool sample" : "Partial saved sample — top pools only"} · captured {new Date(token.generatedAt).toLocaleString("en-US", { timeZone: "UTC", timeZoneName: "short" })}{token.stale ? " · stale" : ""}. Scenarios are assumptions, not forecasts.</p>
+    <p className="mt-2 text-xs text-fg-faint">{fullCoverage ? "Indexed pool sample" : "Partial pool sample — coverage incomplete or unverified"} · captured {new Date(token.generatedAt).toLocaleString("en-US", { timeZone: "UTC", timeZoneName: "short" })}{token.stale ? " · stale" : ""}. Scenarios are assumptions, not forecasts.</p>
 
     <div className="mt-5 flex flex-wrap gap-2">
       {[{ label: "As captured", reserveDropPct: 0, volumeDropPct: 0 }, { label: "Half the liquidity", reserveDropPct: 50, volumeDropPct: 0 }, { label: "Trading dries up", reserveDropPct: 25, volumeDropPct: 90 }].map(preset => <button key={preset.label} type="button" onClick={() => update({ reserveDropPct: preset.reserveDropPct, volumeDropPct: preset.volumeDropPct, excludedDex: null })} className="rounded-lg border border-line px-3 py-2 text-xs text-fg-soft hover:border-gold">{preset.label}</button>)}
