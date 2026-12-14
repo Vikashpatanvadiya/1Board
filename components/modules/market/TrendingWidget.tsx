@@ -61,9 +61,7 @@ export function TrendingWidget() {
           {data.coins.map((coin, i) => (
             <a
               key={coin.id}
-              href={`https://www.coingecko.com/en/coins/${coin.id}`}
-              target="_blank"
-              rel="noreferrer"
+              href={`/coins/${encodeURIComponent(coin.id)}`}
               className="flex items-center gap-3 py-2.5 px-1 hover:bg-raised/50 rounded transition-colors group"
             >
               <span className="w-5 text-right text-xs text-fg-faint shrink-0 tabular-nums">

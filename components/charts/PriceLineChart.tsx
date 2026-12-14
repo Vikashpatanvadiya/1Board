@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { ChartTheme } from "./CandlestickChart";
+import { chartPriceFormat } from "@/lib/chart-precision";
 
 interface PriceLineChartProps {
   data: { time: string | number; value: number }[];
@@ -46,6 +47,7 @@ export function PriceLineChart({
       });
 
       const area = chart.addAreaSeries({
+        priceFormat: chartPriceFormat(data.map(row => row.value)),
         lineColor: "#D4A843",
         topColor: "rgba(212, 168, 67, 0.2)",
         bottomColor: "rgba(212, 168, 67, 0.02)",

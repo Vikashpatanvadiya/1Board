@@ -1,3 +1,4 @@
+import { provenanceResponse } from "@/lib/server/provenance-response";
 /**
  * GET /api/coin/[id]
  *
@@ -10,7 +11,7 @@ import { CoinGeckoError, isPlanGated } from "@/lib/coingecko/client";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(
+async function handleGET(
   _req: NextRequest,
   { params }: { params: { id: string } }
 ) {
@@ -23,11 +24,11 @@ export async function GET(
   try {
     const [detail, chart, insights] = await Promise.all([
       getCoinDetail(id),
-      getCoinMarketChart(id, 7),
+      getCoinMarketChart(id, 7).catch(() => null),
       getCoinInsights(id).catch(() => []), // non-fatal — not every coin has insights
     ]);
 
-    return NextResponse.json({ detail, chart, insights });
+    return NextResponse.json({ detail, chart: chart ?? { prices: [], market_caps: [], total_volumes: [] }, chartUnavailable: chart === null, insights });
   } catch (err) {
     if (err instanceof CoinGeckoError) {
       if (err.status === 404) {
@@ -41,3 +42,5 @@ export async function GET(
     return NextResponse.json({ error: "fetch_failed", message: String(err) }, { status: 500 });
   }
 }
+
+export async function GET(...args: Parameters<typeof handleGET>) { return provenanceResponse(() => handleGET(...args)); }

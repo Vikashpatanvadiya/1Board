@@ -85,6 +85,10 @@ export interface ChartPayload {
   source: "coin" | "pool";
   candles: Candle[];
   series: SeriesPoint[];
+  marketCaps?: SeriesPoint[];
+  turnover24h?: SeriesPoint[];
+  dataAsOf?: string;
+  stale?: boolean;
   /** Latest price, for the embed header. */
   lastPrice: number;
   changePct: number | null;

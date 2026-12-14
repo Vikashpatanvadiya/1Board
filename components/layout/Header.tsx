@@ -33,7 +33,6 @@ export function Header({ onMenu }: { onMenu: () => void }) {
           <Badge tone="negative">no API key</Badge>
         ) : (
           <>
-            <Badge tone="neutral">{data.plan}</Badge>
             <span className="tnum hidden font-mono text-xs text-fg-soft sm:block">
               {used.toLocaleString()} / {limit.toLocaleString()}
             </span>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Candle } from "@/lib/types";
+import { chartPriceFormat } from "@/lib/chart-precision";
 
 export type ChartTheme = "dark" | "light";
 
@@ -80,6 +81,7 @@ export function CandlestickChart({
       });
 
       const candles = chart.addCandlestickSeries({
+        priceFormat: chartPriceFormat(data.flatMap(row => [row.open, row.close, row.low, row.high])),
         upColor: UP,
         downColor: DOWN,
         borderUpColor: UP,
@@ -107,6 +109,7 @@ export function CandlestickChart({
       }
 
       chart.timeScale().fitContent();
+      if (data.length < 5) chart.timeScale().applyOptions({ barSpacing: 12, rightOffset: 5 });
       chartRef.current = chart;
     });
 

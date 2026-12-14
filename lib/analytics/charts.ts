@@ -91,6 +91,8 @@ export async function getCoinChart(
     label: coinId,
     timeframe,
     source: "coin",
+    marketCaps: dedupeSeries(chart.market_caps.map(([t, v]) => ({ t: timeFor(t, intraday), v }))),
+    turnover24h: dedupeSeries(chart.total_volumes.map(([t, v]) => ({ t: timeFor(t, intraday), v }))),
     candles,
     series,
     lastPrice,

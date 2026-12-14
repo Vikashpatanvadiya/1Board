@@ -1,92 +1,41 @@
 "use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Card, CardTitle } from "@/components/ui/Card";
+import Link from "next/link";
+import { useTokenVerdict } from "@/lib/api-terminal";
+import { useTrendingPools } from "@/lib/api";
+import { isSolanaAddress } from "@/lib/validation";
+import { TokenMarketChart } from "@/components/modules/TokenMarketChart";
+import { LiveTrades } from "@/components/modules/LiveTrades";
+import { fmtCompact, fmtPrice, fmtPct } from "@/lib/format";
 
-const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
-
-const EXAMPLE_MINTS = [
-  { label: "SOL (Wrapped)", mint: "So11111111111111111111111111111111111111112", desc: "Wrapped SOL — the reference asset" },
-  { label: "BONK", mint: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", desc: "Meme token" },
-  { label: "JUP", mint: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", desc: "Jupiter exchange token" },
-  { label: "JTO (Jito)", mint: "jtojtomepa8b1ck1ztp6f1DZz1J6yQwM2f3mgFwDzSw", desc: "Jito governance token" },
+const ASSETS = [
+  { symbol: "JUP", name: "Jupiter", mint: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" },
+  { symbol: "SOL", name: "Wrapped SOL", mint: "So11111111111111111111111111111111111111112" },
+  { symbol: "BONK", name: "Bonk", mint: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" },
 ];
-
 export default function TokenIndexPage() {
-  const router = useRouter();
-  const [value, setValue] = useState("");
-  const [error, setError] = useState<string | null>(null);
-
-  function go(mint: string) {
-    if (!MINT_RE.test(mint.trim())) {
-      setError("That does not look like a Solana mint address.");
-      return;
-    }
-    router.push(`/token/${mint.trim()}`);
+  const [mint, setMint] = useState(ASSETS[0].mint);
+  const [input, setInput] = useState("");
+  const [error, setError] = useState("");
+  const { data: token, error: tokenError, isLoading } = useTokenVerdict(mint);
+  const { data: pools } = useTrendingPools();
+  const current = token?.mint === mint ? token : undefined;
+  function select(value: string) {
+    if (!isSolanaAddress(value.trim())) { setError("Enter a valid Solana mint address."); return; }
+    setMint(value.trim()); setInput(""); setError("");
   }
-
-  return (
-    <div className="space-y-8 max-w-2xl mx-auto">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Token Terminal</h1>
-        <p className="mt-2 text-sm text-fg-soft">
-          Paste any Solana mint address to get a deterministic verdict on
-          whether its liquidity is real, who holds it, and whether the deployer
-          has a track record. You can also use the search bar in the header on any page.
-        </p>
-      </div>
-
-      {/* Search input */}
-      <Card>
-        <CardTitle>Paste a mint address</CardTitle>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={value}
-            onChange={(e) => { setValue(e.target.value); setError(null); }}
-            onKeyDown={(e) => { if (e.key === "Enter") go(value); }}
-            placeholder="e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
-            className={
-              "flex-1 rounded-lg border bg-base px-3 py-2 text-sm text-fg placeholder-fg-faint outline-none transition-colors " +
-              (error ? "border-negative" : "border-line focus:border-line-strong")
-            }
-            autoFocus
-            spellCheck={false}
-            autoComplete="off"
-          />
-          <button
-            onClick={() => go(value)}
-            className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-black hover:opacity-90 transition-opacity"
-          >
-            Analyze →
-          </button>
-        </div>
-        {error && <p className="mt-2 text-xs text-negative">{error}</p>}
-      </Card>
-
-      {/* Example tokens */}
-      <div>
-        <h2 className="text-sm font-semibold text-fg mb-3">Or try an example</h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {EXAMPLE_MINTS.map(({ label, mint, desc }) => (
-            <button
-              key={mint}
-              onClick={() => go(mint)}
-              className="rounded-xl border border-line bg-panel p-4 text-left hover:border-line-strong hover:bg-raised transition-colors"
-            >
-              <div className="text-sm font-semibold text-fg">{label}</div>
-              <div className="mt-0.5 text-xs text-fg-faint">{desc}</div>
-              <div className="mt-2 font-mono text-[10px] text-fg-faint truncate">{mint}</div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <p className="text-xs text-fg-faint">
-        The terminal fetches live data from CoinGecko on first load.
-        Results are cached for 15 minutes. Every score is deterministic — same input, same output.
-      </p>
+  return <div className="space-y-4">
+    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4"><div><p className="font-mono text-xs uppercase tracking-widest text-gold">1Board / markets</p><h1 className="mt-1 text-2xl font-bold">Token Terminal</h1></div><div className="flex gap-4 text-xs text-fg-soft"><Link href="/discover" className="hover:text-gold">Discover assets ↗</Link><Link href="/watchlist" className="hover:text-gold">My watchlist ↗</Link></div></div>
+    <form onSubmit={event => { event.preventDefault(); select(input); }} className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-panel p-3"><label htmlFor="terminal-mint" className="font-mono text-sm text-gold">SOLANA /</label><input id="terminal-mint" value={input} onChange={event => setInput(event.target.value)} placeholder="Paste a mint address to load its market" spellCheck={false} autoComplete="off" className="min-w-0 flex-1 bg-transparent py-2 font-mono text-sm text-fg placeholder:text-fg-faint focus-visible:outline-gold" /><button className="rounded-md bg-gold px-4 py-2 text-sm font-semibold text-black">Load market</button></form>
+    {error && <p role="alert" className="text-sm text-negative">{error}</p>}
+    <div className="grid items-start gap-4 xl:grid-cols-[190px_minmax(0,1fr)_230px]">
+      <aside className="space-y-4"><section className="overflow-hidden rounded-xl border border-line bg-panel"><h2 className="border-b border-line px-4 py-3 text-xs font-semibold uppercase tracking-widest text-fg-soft">Quick markets</h2>{ASSETS.map(asset => <button key={asset.mint} onClick={() => select(asset.mint)} aria-pressed={mint === asset.mint} className={`flex w-full items-center justify-between border-b border-line/50 px-4 py-4 text-left hover:bg-raised ${mint === asset.mint ? "bg-gold-muted text-gold" : "text-fg-soft"}`}><span><strong className="block font-mono text-sm">{asset.symbol}</strong><span className="text-xs">{asset.name}</span></span><span>↗</span></button>)}</section><section className="rounded-xl border border-line bg-panel p-4"><h2 className="text-xs font-semibold uppercase tracking-widest text-fg-soft">Research workflow</h2><ol className="mt-4 space-y-3 text-xs leading-5 text-fg-soft"><li>01 / Load a mint</li><li>02 / Inspect price and trades</li><li>03 / Test position capacity</li><li>04 / Save a daily watch</li></ol></section></aside>
+      <section className="min-w-0 space-y-4"><div className="rounded-xl border border-line bg-panel p-4"><div className="flex flex-wrap items-baseline justify-between gap-3"><div><h2 className="text-xl font-bold">{current?.name ?? (isLoading ? "Loading market…" : "Market unavailable")} <span className="font-mono text-sm uppercase text-fg-faint">{current?.symbol}</span></h2><p className="mt-1 break-all font-mono text-[10px] text-fg-faint">{mint}</p></div><div className="text-right"><p className="font-mono text-2xl font-semibold">{current?.priceUsd != null ? fmtPrice(current.priceUsd) : "—"}</p><p className={`text-xs ${(current?.change24h ?? 0) < 0 ? "text-negative" : "text-positive"}`}>{current?.change24h != null ? `${fmtPct(current.change24h)} / 24h` : "Change unavailable"}</p></div></div></div>
+        {tokenError && <p role="alert" className="rounded-lg border border-negative/30 p-4 text-sm text-negative">Market data could not load. Choose another market or try again shortly.</p>}
+        {current ? <TokenMarketChart key={mint} coinId={current.coinId} pool={current.bestScreenedPool?.address ?? current.primaryPoolAddress ?? null} /> : <div className="h-96 rounded-xl border border-line bg-panel p-5 text-sm text-fg-faint">{isLoading ? "Loading CoinGecko market history…" : "No chart data available."}</div>}
+        <LiveTrades key={mint} mint={mint} />
+      </section>
+      <aside className="space-y-4"><section className="rounded-xl border border-line bg-panel p-4"><h2 className="text-xs font-semibold uppercase tracking-widest text-fg-soft">Market snapshot</h2><dl className="mt-4 space-y-4">{[{ label: "Market cap", value: current?.marketCap }, { label: "24h traded · all venues", value: current?.volume24h }, { label: "Observed pool reserves", value: current?.liquidityUsd }, { label: "Screened capacity", value: current?.bestScreenedPool?.screenedCapacityUsd }].map(item => <div key={item.label}><dt className="text-xs text-fg-faint">{item.label}</dt><dd className="mt-1 font-mono text-lg">{item.value != null ? fmtCompact(item.value) : "—"}</dd></div>)}</dl><Link href={`/token/${mint}`} className="mt-5 block rounded-lg bg-gold px-3 py-3 text-center text-sm font-semibold text-black">Open Exit Lab →</Link><p className="mt-3 text-xs leading-5 text-fg-faint">Test a position size against pool reserves and turnover. Screening assumptions apply.</p></section><section className="rounded-xl border border-line bg-panel p-4"><h2 className="text-xs font-semibold uppercase tracking-widest text-fg-soft">Active Solana pools</h2><div className="mt-3 divide-y divide-line">{pools?.pools.slice(0, 5).map(pool => <a key={pool.address} href={`https://www.geckoterminal.com/solana/pools/${pool.address}`} target="_blank" rel="noreferrer" className="block py-3 text-xs hover:text-gold"><span className="block truncate font-medium">{pool.name} ↗</span><span className="mt-1 block text-fg-faint">{fmtCompact(pool.volume24h)} / 24h</span></a>) ?? <p className="text-xs text-fg-faint">Loading indexed pools…</p>}</div></section></aside>
     </div>
-  );
+  </div>;
 }
