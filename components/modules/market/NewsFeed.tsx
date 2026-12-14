@@ -6,6 +6,8 @@
  * Displays a list of crypto news articles from the CoinGecko Pro /news endpoint,
  * with Solana-related articles surfaced first.
  */
+import Link from "next/link";
+import { storyHref } from "./SolanaNewspaper";
 import { useNews } from "@/lib/api";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -36,18 +38,17 @@ export function NewsFeed({ limit = 12 }: { limit?: number }) {
           <span className="text-xs text-fg-faint">{fmtAgo(data.capturedAt)}</span>
         }
       >
-        Crypto News
+        Solana News
       </CardTitle>
 
+      <Link href="/news" className="mb-4 inline-flex min-h-10 items-center text-sm text-gold">Read the digital newspaper →</Link>
       <div className="divide-y divide-line/40">
         {articles.map((a, i) => {
           const sol = isSolana(a.title, a.description);
           return (
-            <a
+            <Link
               key={i}
-              href={a.url}
-              target="_blank"
-              rel="noreferrer"
+              href={storyHref(a)}
               className="flex items-start gap-3 py-3 hover:bg-raised/50 rounded transition-colors px-1 group"
             >
               {a.thumb && (
@@ -79,7 +80,7 @@ export function NewsFeed({ limit = 12 }: { limit?: number }) {
                   <span>· {fmtAgo(a.publishedAt)}</span>
                 </div>
               </div>
-            </a>
+            </Link>
           );
         })}
       </div>

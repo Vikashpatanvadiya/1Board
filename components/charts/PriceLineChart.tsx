@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { ChartTheme } from "./CandlestickChart";
 import { chartPalette } from "@/lib/chart-palette";
-import { chartPriceFormat } from "@/lib/chart-precision";
+import { chartPriceFormat, compactChartPrice } from "@/lib/chart-precision";
 
 interface PriceLineChartProps {
   data: { time: string | number; value: number }[];
@@ -31,6 +31,7 @@ export function PriceLineChart({
 
       const chart = mod.createChart(containerRef.current, {
         height,
+        localization: { priceFormatter: compactChartPrice },
         autoSize: true,
         layout: {
           background: { color: "transparent" } as never,

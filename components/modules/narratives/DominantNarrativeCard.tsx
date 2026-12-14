@@ -74,7 +74,7 @@ export function DominantNarrativeCard({
           </>
         ) : (
           <div className="mt-2 text-sm text-fg-faint">
-            No share data yet — run the collector for 7 days.
+            A leading sector is not available in this capture. Current sector allocations are shown below.
           </div>
         )}
       </div>

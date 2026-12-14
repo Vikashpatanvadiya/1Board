@@ -12,7 +12,7 @@ import {
   ErrorPanel,
   EmptyPanel,
 } from "@/components/ui/DataState";
-import { fmtCompact, fmtAgo } from "@/lib/format";
+import { fmtCompact, fmtAgo, fmtPrice } from "@/lib/format";
 import { reportSource } from "@/lib/source-status";
 import { ApiError } from "@/lib/api";
 import type { RadarPayload, RadarRow } from "@/lib/types/terminal";
@@ -182,10 +182,15 @@ export function RadarTable() {
         )}
 
         <span className="ml-auto self-center text-xs text-fg-faint">
-          {data ? `${rows.length} tokens` : ""}
+          {data ? `${rows.length} observed pools` : ""}
         </span>
       </div>
 
+      <p className="text-xs leading-6 text-fg-soft">
+        Mature tracked pools appear first. New pools remain unrated until 24
+        hours of age; retention needs an initial reserve observation. Open a
+        token for available price, activity, and position screening.
+      </p>
       {error && <ErrorPanel error={error} />}
       {isLoading && !data && <LoadingPanel rows={8} label="Loading radar" />}
 
@@ -207,11 +212,11 @@ export function RadarTable() {
                 <SortTh k="ageHours" label="Age" />
                 <SortTh k="liquidityUsd" label="Liquidity" />
                 <SortTh k="liquidityRetention" label="Retention" />
-                <th className="pb-2 pr-4 text-left text-[10px] uppercase tracking-wide text-fg-faint font-medium">
-                  <Term term="concentration">Top 10%</Term>
+                <th className="pr-4 text-left font-medium text-fg-faint">
+                  Price
                 </th>
-                <th className="pb-2 pr-4 text-left text-[10px] uppercase tracking-wide text-fg-faint font-medium">
-                  Sector
+                <th className="pr-4 text-left font-medium text-fg-faint">
+                  <Term term="volume">24h traded</Term>
                 </th>
                 <SortTh k="survivalScore" label="Score" />
                 <th className="pb-2 pr-4 text-left text-[10px] uppercase tracking-wide text-fg-faint font-medium">
@@ -220,8 +225,11 @@ export function RadarTable() {
               </tr>
             </thead>
             <tbody>
-              {rows.slice(0, 100).map((row) => (
-                <RowItem key={row.mint} row={row} />
+              {rows.slice(0, 100).map((row, index) => (
+                <RowItem
+                  key={row.poolAddress ?? `${row.mint}:${index}`}
+                  row={row}
+                />
               ))}
             </tbody>
           </table>
@@ -230,10 +238,10 @@ export function RadarTable() {
 
       {data && (
         <p className="text-[10px] text-fg-faint">
-          {rows.length > 100 && `Showing top 100 of ${rows.length} tokens. `}
+          {rows.length > 100 && `Showing top 100 of ${rows.length} pools. `}
           Current reserves are refreshed from CoinGecko. Scores use the observed
-          pool sample; they are not investment recommendations. Click any row
-          for a full analysis. Snapshot: {fmtAgo(data.capturedAt)}.
+          pool sample; they are not investment recommendations. Open a pool’s
+          token for a full analysis. Snapshot: {fmtAgo(data.capturedAt)}.
         </p>
       )}
     </div>
@@ -242,9 +250,11 @@ export function RadarTable() {
 
 function RowItem({ row }: { row: RadarRow }) {
   const ageLabel =
-    row.ageHours < 24
-      ? `${row.ageHours}h`
-      : `${Math.round(row.ageHours / 24)}d`;
+    row.ageHours < 1
+      ? `${Math.max(0, Math.floor(row.ageHours * 60))}m`
+      : row.ageHours < 24
+        ? `${Math.floor(row.ageHours)}h`
+        : `${Math.round(row.ageHours / 24)}d`;
 
   return (
     <tr className="border-b border-line/40 hover:bg-raised/50 transition-colors">
@@ -272,7 +282,11 @@ function RowItem({ row }: { row: RadarRow }) {
         {ageLabel}
       </td>
       <td className="py-2.5 pr-4 text-xs tabular-nums text-fg">
-        {row.liquidityUsd !== null ? fmtCompact(row.liquidityUsd) : "—"}
+        {row.liquidityUsd !== null
+          ? row.liquidityUsd > 0 && row.liquidityUsd < 1
+            ? "<$1"
+            : fmtCompact(row.liquidityUsd)
+          : "—"}
       </td>
       <td className="py-2.5 pr-4 text-xs tabular-nums">
         {row.liquidityRetention !== null ? (
@@ -291,15 +305,11 @@ function RowItem({ row }: { row: RadarRow }) {
           <span className="text-fg-faint">—</span>
         )}
       </td>
-      <td className="py-2.5 pr-4 text-xs tabular-nums text-fg-faint">
-        {row.top10Pct !== null ? `${(row.top10Pct * 100).toFixed(0)}%` : "—"}
+      <td className="py-2.5 pr-4 font-mono text-xs text-fg-soft">
+        {row.priceUsd != null ? fmtPrice(row.priceUsd) : "—"}
       </td>
-      <td className="py-2.5 pr-4">
-        {row.sector ? (
-          <Badge tone="neutral">{row.sector}</Badge>
-        ) : (
-          <span className="text-xs text-fg-faint">—</span>
-        )}
+      <td className="py-2.5 pr-4 font-mono text-xs text-fg-soft">
+        {row.volume24hUsd != null ? fmtCompact(row.volume24hUsd) : "—"}
       </td>
       <td className="py-2.5 pr-4 tabular-nums text-xs font-semibold">
         {row.survivalScore !== null ? (
@@ -316,7 +326,7 @@ function RowItem({ row }: { row: RadarRow }) {
             {row.survivalScore}
           </span>
         ) : (
-          <span className="text-fg-faint text-[10px]">accruing</span>
+          <span className="text-fg-faint text-[10px]">observing</span>
         )}
       </td>
       <td className="py-2.5 pr-4">

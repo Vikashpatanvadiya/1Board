@@ -80,7 +80,7 @@ export async function getCoinChart(
   const series: SeriesPoint[] = dedupeSeries(
     chart.prices.map(([t, v]) => ({
       t: timeFor(t, intraday),
-      v: Number(v.toFixed(v >= 1 ? 4 : 10)),
+      v,
     }))
   );
 

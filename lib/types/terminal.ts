@@ -90,6 +90,8 @@ export interface TokenVerdict {
 
 /** Lightweight version stored in the Radar snapshot — full verdict fetched on demand */
 export interface RadarRow {
+  poolAddress?: string;
+  volume24hUsd?: number | null;
   mint: string;
   coinId: string | null;
   name: string | null;

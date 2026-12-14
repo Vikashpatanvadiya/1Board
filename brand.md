@@ -21,3 +21,7 @@ Ground #100f0e; panels #171614; elevated #201e1b; foreground #eeece6; secondary 
 ## Help and motion
 
 A replayable optional tour explains the product; terms have short definitions accessible by pointer, keyboard, and touch. Motion is subtle and disabled for reduced-motion users. No decorative financial numbers, simulated feeds, or invented chart paths.
+
+## Editorial exception
+
+Solana News uses paper-colored surfaces and Georgia serif typography for its masthead and editorial content, as requested in the newspaper reference. Navigation and data tools retain Geist.

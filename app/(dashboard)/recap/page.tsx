@@ -62,7 +62,22 @@ export default function RecapPage() {
   return (
     <div className="space-y-6">
       <Header />
-
+      <div className="flex flex-wrap gap-3">
+        {data?.dates.length ? (
+          <Link
+            href={`/recap/${[...data.dates].sort().reverse()[0]}`}
+            className="inline-flex min-h-11 items-center rounded-lg bg-gold px-4 text-sm font-medium text-base"
+          >
+            Open latest media studio →
+          </Link>
+        ) : null}
+        <Link
+          href={`/recap/${new Date().toISOString().slice(0, 10)}`}
+          className="inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-sm text-fg-soft"
+        >
+          Open today’s edition
+        </Link>
+      </div>
       <Card>
         <CardTitle
           right={
@@ -82,7 +97,9 @@ export default function RecapPage() {
               <Button variant="ghost" onClick={prev}>
                 &larr;
               </Button>
-              <span className="text-sm font-semibold text-fg">{monthLabel}</span>
+              <span className="text-sm font-semibold text-fg">
+                {monthLabel}
+              </span>
               <Button variant="ghost" onClick={next}>
                 &rarr;
               </Button>
@@ -149,7 +166,7 @@ export default function RecapPage() {
             fiction.
           </p>
           <pre className="mt-3 overflow-x-auto rounded bg-base p-3 font-mono text-xs text-fg-soft">
-{`npm run collect recap    # capture today
+            {`npm run collect recap    # capture today
 # or let the Vercel cron at /api/cron/recap run daily`}
           </pre>
         </Card>
@@ -168,11 +185,12 @@ function Header() {
   return (
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">
-        Daily Market Recap
+        Daily recap & media
       </h1>
       <p className="mt-1 text-sm text-fg-soft">
-        A dated recap of the Solana market, with a 60-second video script and an
-        X thread generated from the day&apos;s figures.
+        Turn a captured Solana market edition into a video, PNG, captions, and
+        editable X drafts. Open a stored date to create from its recorded
+        figures.
       </p>
     </div>
   );

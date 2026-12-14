@@ -36,7 +36,7 @@ const CONFIG: Record<Verdict, { label: string; classes: string; icon: string }> 
   },
   unknown: {
     // Gray — explicitly neutral, not a warning color
-    label: "Insufficient data",
+    label: "Not yet rated",
     classes: "bg-raised text-fg-faint border-line",
     icon: "–",
   },

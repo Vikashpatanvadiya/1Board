@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { Candle } from "@/lib/types";
 import { chartPalette } from "@/lib/chart-palette";
-import { chartPriceFormat } from "@/lib/chart-precision";
+import { chartPriceFormat, compactChartPrice } from "@/lib/chart-precision";
 
 export type ChartTheme = "dark" | "light";
 
@@ -20,6 +20,13 @@ export function CandlestickChart({
   showVolume = false,
   theme = "dark",
 }: CandlestickChartProps) {
+  const positiveLow = Math.min(
+    ...data.map((candle) => candle.low).filter((value) => value > 0),
+  );
+  const logarithmic =
+    data.length > 0 &&
+    data.every((candle) => candle.low > 0) &&
+    Math.max(...data.map((candle) => candle.high)) / positiveLow > 1000;
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<{ remove: () => void } | null>(null);
 
@@ -35,6 +42,7 @@ export function CandlestickChart({
 
       const chart = mod.createChart(containerRef.current, {
         height,
+        localization: { priceFormatter: compactChartPrice },
         autoSize: true,
         layout: {
           background: { color: "transparent" } as never,
@@ -51,6 +59,9 @@ export function CandlestickChart({
           horzLine: { color: palette.crosshair, style: 2 },
         },
         rightPriceScale: {
+          mode: logarithmic
+            ? mod.PriceScaleMode.Logarithmic
+            : mod.PriceScaleMode.Normal,
           borderColor: palette.border,
           // Leave room at the bottom so volume bars don't overlap the candles.
           scaleMargins: showVolume
@@ -61,6 +72,20 @@ export function CandlestickChart({
       });
 
       const candles = chart.addCandlestickSeries({
+        autoscaleInfoProvider: (
+          original: () => import("lightweight-charts").AutoscaleInfo | null,
+        ) => {
+          const result = original();
+          return result
+            ? {
+                ...result,
+                priceRange: {
+                  minValue: Math.max(0, result.priceRange.minValue),
+                  maxValue: result.priceRange.maxValue,
+                },
+              }
+            : null;
+        },
         priceFormat: chartPriceFormat(
           data.flatMap((row) => [row.open, row.close, row.low, row.high]),
         ),
@@ -95,7 +120,14 @@ export function CandlestickChart({
 
       chart.timeScale().fitContent();
       if (data.length < 5)
-        chart.timeScale().applyOptions({ barSpacing: 12, rightOffset: 5 });
+        chart.timeScale().applyOptions({ barSpacing: 12, rightOffset: 3 });
+      if (data.length < 5)
+        chart
+          .timeScale()
+          .setVisibleLogicalRange({
+            from: -5,
+            to: Math.max(5, data.length + 2),
+          });
       chartRef.current = chart;
     });
 
@@ -104,7 +136,17 @@ export function CandlestickChart({
       chartRef.current?.remove();
       chartRef.current = null;
     };
-  }, [data, height, showVolume, theme]);
+  }, [data, height, showVolume, theme, logarithmic]);
 
-  return <div ref={containerRef} className="w-full" />;
+  return (
+    <div className="min-w-0">
+      <div ref={containerRef} className="w-full" />
+      {logarithmic && (
+        <p className="mt-2 text-xs leading-5 text-fg-faint">
+          Logarithmic price scale: used because this range spans more than
+          1,000×. Labels use scientific notation for very small prices.
+        </p>
+      )}
+    </div>
+  );
 }

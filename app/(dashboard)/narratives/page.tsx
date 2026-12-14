@@ -1,5 +1,6 @@
 "use client";
 
+import { NarrativeShare } from "@/components/modules/narratives/NarrativeShare";
 import { useState } from "react";
 import { useNarratives } from "@/lib/api";
 import { SECTOR_COLORS, SECTOR_DESCRIPTIONS, type Sector } from "@/lib/sector-mapping";
@@ -139,8 +140,8 @@ export default function NarrativesPage() {
       </div>
 
       {/* ── Trend chart + momentum ── */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
+      <div className="grid grid-cols-1 gap-6">
+        <Card>
           <CardTitle
             right={
               <span className="text-xs text-fg-faint">
@@ -317,6 +318,7 @@ export default function NarrativesPage() {
         </Card>
       )}
 
+      <NarrativeShare data={data} />
       {/* Pro: Crypto News feed */}
       <NewsFeed limit={12} />
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { RecapStudio } from "@/components/modules/recap/RecapStudio";
 import { useState } from "react";
 import Link from "next/link";
 import { useRecap } from "@/lib/api";
@@ -8,7 +9,11 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { StatTile } from "@/components/ui/StatTile";
 import { Table, Td, Tr } from "@/components/ui/Table";
-import { EmptyPanel, ErrorPanel, LoadingPanel } from "@/components/ui/DataState";
+import {
+  EmptyPanel,
+  ErrorPanel,
+  LoadingPanel,
+} from "@/components/ui/DataState";
 import { fmtAgo, fmtCompact, fmtPct, fmtPrice } from "@/lib/format";
 
 export default function RecapDetailPage({
@@ -66,6 +71,7 @@ export default function RecapDetailPage({
   return (
     <div className="space-y-6">
       <Head date={date} />
+      <RecapStudio key={recap.date} recap={recap} />
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <StatTile
@@ -73,7 +79,9 @@ export default function RecapDetailPage({
           value={fmtPrice(recap.solPrice)}
           sub={
             <span
-              className={recap.solChange24h >= 0 ? "text-positive" : "text-negative"}
+              className={
+                recap.solChange24h >= 0 ? "text-positive" : "text-negative"
+              }
             >
               {fmtPct(recap.solChange24h)} 24h
             </span>
@@ -108,7 +116,9 @@ export default function RecapDetailPage({
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>
-          <CardTitle right={<Badge tone="positive">24h</Badge>}>Gainers</CardTitle>
+          <CardTitle right={<Badge tone="positive">24h</Badge>}>
+            Gainers
+          </CardTitle>
           {recap.gainers.length ? (
             <Table head={["Token", "Price", "24h"]}>
               {recap.gainers.map((t, i) => (
@@ -130,7 +140,9 @@ export default function RecapDetailPage({
         </Card>
 
         <Card>
-          <CardTitle right={<Badge tone="negative">24h</Badge>}>Decliners</CardTitle>
+          <CardTitle right={<Badge tone="negative">24h</Badge>}>
+            Decliners
+          </CardTitle>
           {recap.losers.length ? (
             <Table head={["Token", "Price", "24h"]}>
               {recap.losers.map((t, i) => (
@@ -154,10 +166,15 @@ export default function RecapDetailPage({
 
       {recap.newPools.length > 0 && (
         <Card>
-          <CardTitle right={<Badge tone="info">{recap.newPools.length} pools</Badge>}>
+          <CardTitle
+            right={<Badge tone="info">{recap.newPools.length} pools</Badge>}
+          >
             New Pools in the Sample
           </CardTitle>
-          <Table head={["Pool", "Launchpad", "Liquidity", "24h Volume"]} minWidth={560}>
+          <Table
+            head={["Pool", "Launchpad", "Liquidity", "24h Volume"]}
+            minWidth={560}
+          >
             {recap.newPools.map((p, i) => (
               <Tr key={p.address} dark={i % 2 === 1}>
                 <Td className="font-medium text-fg">{p.name}</Td>
@@ -165,7 +182,9 @@ export default function RecapDetailPage({
                   <Badge tone="neutral">{p.launchpad}</Badge>
                 </Td>
                 <Td className="tnum text-fg-soft">{fmtCompact(p.liquidity)}</Td>
-                <Td className="tnum text-fg-soft">{fmtCompact(p.volume24hUsd)}</Td>
+                <Td className="tnum text-fg-soft">
+                  {fmtCompact(p.volume24hUsd)}
+                </Td>
               </Tr>
             ))}
           </Table>
@@ -175,7 +194,11 @@ export default function RecapDetailPage({
       <Card>
         <CardTitle
           right={
-            <Button variant="primary" onClick={() => copy("script", scriptText)} className="text-xs">
+            <Button
+              variant="primary"
+              onClick={() => copy("script", scriptText)}
+              className="text-xs"
+            >
               {copied === "script" ? "Copied" : "Copy script"}
             </Button>
           }
@@ -184,7 +207,10 @@ export default function RecapDetailPage({
         </CardTitle>
         <div className="space-y-3">
           {recap.videoScript.map((seg) => (
-            <div key={seg.time} className="rounded-lg border border-line bg-base p-3">
+            <div
+              key={seg.time}
+              className="rounded-lg border border-line bg-base p-3"
+            >
               <div className="mb-1 flex items-center gap-2">
                 <span className="font-mono text-xs text-gold">{seg.time}</span>
                 <Badge tone="gold">{seg.label}</Badge>
@@ -198,7 +224,11 @@ export default function RecapDetailPage({
       <Card>
         <CardTitle
           right={
-            <Button variant="primary" onClick={() => copy("thread", threadText)} className="text-xs">
+            <Button
+              variant="primary"
+              onClick={() => copy("thread", threadText)}
+              className="text-xs"
+            >
               {copied === "thread" ? "Copied" : "Copy thread"}
             </Button>
           }
