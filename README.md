@@ -2,6 +2,8 @@
 
 **Recap media and news:** stored recaps include local video/PNG/caption exports and X drafts. An optional OpenHiggsfield-compatible provider connector adds illustrative image/video generation using server credentials. `/news` opens credited CoinGecko briefings in an in-app Crypto News edition. See [media studio setup and limits](docs/MEDIA_STUDIO.md).
 
+**Landing preview:** product links open inside the landing-page preview. Explicit workspace entry buttons open the dashboard. The dashboard offers an optional wallet welcome once per tab session; continuing without a wallet leaves all research tools available. Embedded previews skip wallet prompts and automatic wallet reconnection.
+
 **Interface:** Control uses an original caret identity, self-hosted Geist fonts, shadcn/ui primitives, grouped navigation, a four-step research tour, and a searchable glossary with hover and tap explanations. The public landing page is `/`; the analytics overview is `/dashboard`. Explore markets in `/discover`, inspect them in `/token`, and track changes in `/watchlist`. Design tokens and reference attribution are in [brand.md](brand.md).
 
 See the [review remediation checklist](docs/FIX_CHECKLIST.md) and [analytical scope and scoring version 2](docs/ANALYTICAL_SCOPE.md) for data-quality guarantees, coverage limits, and the screening methodology.

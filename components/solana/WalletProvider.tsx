@@ -19,6 +19,8 @@ import "@solana/wallet-adapter-react-ui/styles.css";
  * heavily rate-limited — set NEXT_PUBLIC_SOLANA_RPC to a real provider before
  * demoing.
  */
+const autoConnectOutsidePreview = async () => window.self === window.top;
+
 export function SolanaWalletProvider({
   children,
 }: {
@@ -28,12 +30,15 @@ export function SolanaWalletProvider({
     () =>
       process.env.NEXT_PUBLIC_SOLANA_RPC ||
       "https://api.mainnet-beta.solana.com",
-    []
+    [],
   );
 
   return (
     <ConnectionProvider endpoint={endpoint}>
-      <BaseWalletProvider wallets={[]} autoConnect>
+      <BaseWalletProvider
+        wallets={[]}
+        autoConnect={autoConnectOutsidePreview}
+      >
         <WalletModalProvider>{children}</WalletModalProvider>
       </BaseWalletProvider>
     </ConnectionProvider>

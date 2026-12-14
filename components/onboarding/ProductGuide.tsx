@@ -1,4 +1,5 @@
 "use client";
+import { showLandingPreview } from "@/lib/landing-preview";
 import { createContext, useContext, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -210,7 +211,8 @@ export function ProductGuide({ children }: { children: React.ReactNode }) {
                     variant="ghost"
                     onClick={() => {
                       setMode(null);
-                      router.push(current.route);
+                      if (!showLandingPreview(current.route))
+                        router.push(current.route);
                     }}
                   >
                     {current.action}

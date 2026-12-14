@@ -4,7 +4,7 @@ import React from "react";
 import { JSDOM } from "jsdom";
 import { SWRConfig } from "swr";
 
-it("lets a visitor try a position against real supplied pool evidence and enter the full tool", async () => {
+it("lets a visitor try a position against real supplied pool evidence and open full tools without leaving the landing page", async () => {
   const dom = new JSDOM("<!doctype html><html><body></body></html>", {
     url: "http://localhost",
     pretendToBeVisual: true,
@@ -93,8 +93,29 @@ it("lets a visitor try a position against real supplied pool evidence and enter 
         .getAttribute("href"),
       `/token/${mint}`,
     );
+    await user.click(
+      view.getByRole("link", { name: "Open the full Exit Lab" }),
+    );
+    assert.equal(
+      view.getByTitle("Control workspace preview").getAttribute("src"),
+      `/token/${mint}?preview=1`,
+    );
+    assert.equal(dom.window.location.pathname, "/");
     await user.click(view.getByRole("button", { name: "Market view" }));
     assert.equal(view.queryByLabelText("Position size · USD"), null);
+    await user.click(
+      view.getByRole("link", { name: "Open Solana market details" }),
+    );
+    assert.equal(
+      view.getByTitle("Control workspace preview").getAttribute("src"),
+      "/coins/solana?preview=1",
+    );
+    await user.click(view.getByRole("link", { name: "Discover" }));
+    assert.equal(
+      view.getByTitle("Control workspace preview").getAttribute("src"),
+      "/discover?preview=1",
+    );
+    assert.equal(dom.window.location.pathname, "/");
   } finally {
     cleanup();
     dom.window.close();

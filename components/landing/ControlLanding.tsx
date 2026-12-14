@@ -1,4 +1,5 @@
 "use client";
+import { showLandingPreview } from "@/lib/landing-preview";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -51,15 +52,29 @@ const WORKFLOW = [
 ];
 export function ControlLanding() {
   const { startTour } = useGuide();
+  function stayInPreview(event: React.MouseEvent<HTMLDivElement>) {
+    const href = (event.target as Element)
+      .closest("a[href]")
+      ?.getAttribute("href");
+    if (!href || href === "/" || href === "/dashboard" || !href.startsWith("/"))
+      return;
+    if (showLandingPreview(href)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
   return (
-    <div className="control-landing min-h-screen overflow-x-clip bg-base text-fg">
+    <div
+      onClickCapture={stayInPreview}
+      className="control-landing min-h-screen overflow-x-clip bg-base text-fg"
+    >
       <a
         href="#main-content"
         className="sr-only fixed left-4 top-4 z-50 rounded bg-gold p-3 text-base focus:not-sr-only"
       >
         Skip to content
       </a>
-      <header className="landing-nav sticky top-0 z-30 border-b border-line bg-base/95">
+      <header className="landing-nav sticky top-0 z-30 border-b border-line bg-base">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-5 px-5 md:px-8">
           <Link href="/" aria-label="Control home">
             <ControlLogo />
