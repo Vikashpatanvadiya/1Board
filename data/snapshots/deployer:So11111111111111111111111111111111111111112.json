@@ -1,0 +1,14 @@
+{
+  "history": {
+    "address": "Dz43ok5qASaNBLzy5vyhgpMgELcxpMmMD55M8LT4CHJ5",
+    "priorLaunches": 0,
+    "survivors": 0,
+    "deadWithin7d": 0,
+    "unverified": 0,
+    "trustRatio": null,
+    "status": "first_launch",
+    "reason": "First launch by this deployer. No history to judge."
+  },
+  "launches": [],
+  "incomplete": false
+}

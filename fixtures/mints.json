@@ -1,0 +1,159 @@
+{
+  "_comment": "Regression fixtures for /api/token/[id]. Verified against live CoinGecko Pro API 2026-12.",
+  "_manual_verify": "npm run dev → open http://localhost:3000/token/<mint>",
+
+  "golden_path": [
+    {
+      "label": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "confirmed": {
+        "coinId": "usd-coin",
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "sector": "Stablecoin",
+        "priceUsd_approx": 1.0,
+        "marketCap_gt": 1000000000,
+        "deployer_note": "Mint authority revoked — should show positive signal, not 'unknown'"
+      },
+      "assert": {
+        "name_ne_symbol": "USD Coin !== USDC — symbol pill should be suppressed in UI since they differ",
+        "change24h_not_negative_zero": "value like -0.04 must render as '0.0%' or '+0.0%', never '-0.0%'",
+        "sector_eq": "Stablecoin",
+        "survival_reason_not_contains": "younger than 24 hours",
+        "survival_reason_not_contains_2": "accruing",
+        "deployer_status_ne": "unknown"
+      }
+    },
+    {
+      "label": "USDT (Solana)",
+      "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "confirmed": {
+        "coinId": "tether",
+        "symbol": "USDT",
+        "sector": "Stablecoin",
+        "priceUsd_approx": 1.0
+      },
+      "assert": {
+        "sector_eq": "Stablecoin",
+        "change24h_not_negative_zero": true
+      }
+    },
+    {
+      "label": "wSOL",
+      "mint": "So11111111111111111111111111111111111111112",
+      "confirmed": {
+        "coinId": "wrapped-solana",
+        "symbol": "WSOL",
+        "sector": "Wrapped"
+      },
+      "assert": {
+        "sector_eq": "Wrapped",
+        "priceUsd_gt": 1
+      }
+    },
+    {
+      "label": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "confirmed": {
+        "coinId": "bonk",
+        "name": "Bonk",
+        "symbol_from_cg": "bonk",
+        "symbol_display": "BONK",
+        "priceUsd": 0.00000187,
+        "marketCap_approx": 164000000,
+        "total_pools_at_200": 200,
+        "total_reserve_200_pages_usd": 29361170,
+        "total_reserve_1_page_usd": 692348,
+        "top_holders_pct_field": "string like '10.6207'",
+        "holders_chart_field": "token_holders_list (NOT holders_history)",
+        "sector": "Meme"
+      },
+      "assert": {
+        "name_eq": "Bonk",
+        "symbol_eq": "BONK",
+        "_symbol_note": "symbol='bonk' from CoinGecko must be uppercased; name='Bonk' !== 'BONK' so pill must render",
+        "sector_eq": "Meme",
+        "liquidityUsd_gt": 1000000,
+        "verdict_ne": "risky",
+        "_verdict_note": "survival is insufficient_data with no confirmed red flags → must be 'unknown', never 'risky'",
+        "verdict_ne_2": "avoid",
+        "survival_reason_not_contains": "younger than 24 hours",
+        "concentration_risk_ne": "unknown_silently"
+      }
+    },
+    {
+      "label": "JUP",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "confirmed": {
+        "coinId": "jupiter-exchange-solana",
+        "sector_curated": "DeFi"
+      },
+      "assert": {
+        "sector_eq": "DeFi",
+        "priceUsd_gt": 0
+      }
+    }
+  ],
+
+  "adversarial": [
+    {
+      "label": "Random wallet (not a mint)",
+      "mint": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+      "assert": {
+        "no_crash": true,
+        "verdict_not": "survivor"
+      }
+    },
+    {
+      "label": "Token program ID",
+      "mint": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "assert": {
+        "no_crash": true,
+        "verdict_not": "survivor"
+      }
+    },
+    {
+      "label": "Empty string",
+      "mint": "",
+      "assert": {
+        "http_status": 400,
+        "error": "invalid_mint"
+      }
+    },
+    {
+      "label": "Whitespace",
+      "mint": "   ",
+      "assert": {
+        "http_status": 400,
+        "error": "invalid_mint"
+      }
+    },
+    {
+      "label": "solana: prefix",
+      "mint": "solana:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "assert": {
+        "http_status": 400,
+        "error": "invalid_mint"
+      }
+    },
+    {
+      "label": "Malformed base58 (contains 0)",
+      "mint": "0PjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "assert": {
+        "http_status": 400,
+        "error": "invalid_mint"
+      }
+    }
+  ],
+
+  "unit_test_cases": {
+    "pool_created_at_null": {
+      "input": { "pool_created_at": null },
+      "assert": "survival reason must NOT contain 'younger than 24' — null timestamp means unknown age"
+    },
+    "fmt_pct_negative_zero": {
+      "inputs": [-0.04, -0, 0, 0.04, -0.001, "NaN", "Infinity"],
+      "assert": "none should produce '-0.0%'; NaN and Infinity should produce '—'"
+    }
+  }
+}

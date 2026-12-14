@@ -1,0 +1,14 @@
+{
+  "history": {
+    "address": null,
+    "priorLaunches": 0,
+    "survivors": 0,
+    "deadWithin7d": 0,
+    "unverified": 0,
+    "trustRatio": null,
+    "status": "unknown",
+    "reason": "Deployer wallet could not be determined from on-chain data."
+  },
+  "launches": [],
+  "incomplete": false
+}

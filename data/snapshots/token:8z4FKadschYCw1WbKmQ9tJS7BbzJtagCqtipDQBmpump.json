@@ -1,0 +1,66 @@
+{
+  "mint": "8z4FKadschYCw1WbKmQ9tJS7BbzJtagCqtipDQBmpump",
+  "coinId": null,
+  "name": "The Greater Fool",
+  "symbol": "FOOL",
+  "logoUrl": "https://assets.geckoterminal.com/89x93cpx7mk3t0qe5tbnbbzpcqoz",
+  "priceUsd": 0.000001682063982,
+  "change24h": null,
+  "marketCap": null,
+  "fdv": 1682.063982,
+  "volume24h": null,
+  "liquidityUsd": 1338.0936,
+  "primaryPoolCreatedAt": "2026-12-06T11:48:47Z",
+  "tokenFirstSeen": null,
+  "verdict": "avoid",
+  "rankScore": 42,
+  "survival": {
+    "score": 64,
+    "liquidityRetention": 0.9942054852309156,
+    "holderGrowthNorm": null,
+    "ageFactor": 0.19662037037037036,
+    "volumeRetention": null,
+    "status": "scored",
+    "reasons": [
+      "Holder growth not available; neutral value used.",
+      "Volume retention not available (less than 8 days of data); neutral value used.",
+      "Retained 99% of initial liquidity.",
+      "Pool age factor: 5.9 days (max 30d)."
+    ]
+  },
+  "concentration": {
+    "top10Pct": 1,
+    "top50Pct": 1,
+    "lpWalletPct": null,
+    "holderCount": 1,
+    "risk": "high"
+  },
+  "deployer": {
+    "address": "ErPSCNbPTQ7AFu8bErSHDBDTYLs4xPkrtWBqyVCiuE6i",
+    "priorLaunches": 0,
+    "survivors": 0,
+    "deadWithin7d": 0,
+    "unverified": 0,
+    "trustRatio": null,
+    "status": "first_launch",
+    "reason": "First launch by this deployer. No history to judge."
+  },
+  "washFlags": {
+    "volumeOverLiquidity": false,
+    "volumeSpike": false,
+    "volumeToMcap": false,
+    "details": []
+  },
+  "headline": "Confirmed red flag: high concentration, collapsed liquidity, or a deployer with a rugged history.",
+  "sector": null,
+  "sources": [
+    "/onchain/networks/solana/tokens/8z4FKadschYCw1WbKmQ9tJS7BbzJtagCqtipDQBmpump",
+    "/onchain/networks/solana/tokens/8z4FKadschYCw1WbKmQ9tJS7BbzJtagCqtipDQBmpump/pools (all pages)",
+    "survival-registry",
+    "helius-rpc-mint-info",
+    "holder-data",
+    "deployer-history"
+  ],
+  "generatedAt": "2026-12-12T12:16:17.600Z",
+  "stale": false
+}

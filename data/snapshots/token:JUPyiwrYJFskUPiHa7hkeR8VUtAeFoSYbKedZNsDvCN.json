@@ -1,0 +1,64 @@
+{
+  "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+  "coinId": "jupiter-exchange-solana",
+  "name": "Jupiter",
+  "symbol": "JUP",
+  "logoUrl": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
+  "priceUsd": 0.196754,
+  "change24h": 3.32818,
+  "marketCap": 652859678,
+  "fdv": 1349529648,
+  "volume24h": 37282590,
+  "liquidityUsd": 3501202.107999998,
+  "primaryPoolCreatedAt": "2024-03-19T03:11:43Z",
+  "tokenFirstSeen": null,
+  "verdict": "unknown",
+  "rankScore": 20.587089999999996,
+  "survival": {
+    "score": null,
+    "liquidityRetention": null,
+    "holderGrowthNorm": null,
+    "ageFactor": 1,
+    "volumeRetention": null,
+    "status": "insufficient_data",
+    "reasons": [
+      "Primary pool created Mar 19, 2024.",
+      "Not in cohort tracker — the survival study only tracks pools captured since tracking began.",
+      "Liquidity retention cannot be measured without an initial snapshot. Score: not applicable."
+    ]
+  },
+  "concentration": {
+    "top10Pct": 0.6470970000000001,
+    "top50Pct": 0.6470970000000001,
+    "lpWalletPct": null,
+    "holderCount": 824493,
+    "risk": "high"
+  },
+  "deployer": {
+    "address": null,
+    "priorLaunches": 0,
+    "survivors": 0,
+    "deadWithin7d": 0,
+    "unverified": 0,
+    "trustRatio": null,
+    "status": "known",
+    "reason": "Mint authority is revoked (immutable supply). Deployer wallet lookup was inconclusive, but revoked authority is a positive trust signal."
+  },
+  "washFlags": {
+    "volumeOverLiquidity": false,
+    "volumeSpike": false,
+    "volumeToMcap": false,
+    "details": []
+  },
+  "headline": "Insufficient data to issue a verdict. This is not a warning — it means we cannot yet assess this token.",
+  "sector": "DeFi",
+  "sources": [
+    "/coins/solana/contract/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools (all pages)",
+    "helius-rpc-mint-info",
+    "holder-data",
+    "deployer-history"
+  ],
+  "generatedAt": "2026-12-12T07:03:32.806Z",
+  "stale": false
+}

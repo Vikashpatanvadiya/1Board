@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Solana launchpad survival">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0E11"/>
+      <stop offset="1" stop-color="#181B22"/>
+    </linearGradient>
+    <linearGradient id="curve" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22C55E"/>
+      <stop offset="0.55" stop-color="#D4A843"/>
+      <stop offset="1" stop-color="#EF4444"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#bg)"/>
+
+  <!-- decay curve: most pools die in the first hours -->
+  <path d="M70 140 C 150 150, 190 360, 260 420 C 330 470, 430 482, 530 486"
+        fill="none" stroke="url(#curve)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M70 140 C 150 150, 190 360, 260 420 C 330 470, 430 482, 530 486 L 530 500 L 70 500 Z"
+        fill="url(#curve)" opacity="0.12"/>
+
+  <!-- axes -->
+  <line x1="70" y1="500" x2="530" y2="500" stroke="#374151" stroke-width="3"/>
+  <line x1="70" y1="120" x2="70" y2="500" stroke="#374151" stroke-width="3"/>
+
+  <text x="70" y="90" fill="#F0F0F0" font-family="Inter, system-ui, sans-serif" font-size="46" font-weight="700">
+    Launchpad survival
+  </text>
+  <text x="70" y="556" fill="#9CA3AF" font-family="Inter, system-ui, sans-serif" font-size="26">
+    Solana pools, sampled and followed forward
+  </text>
+  <text x="530" y="556" fill="#6B7280" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="22">
+    Data by CoinGecko
+  </text>
+</svg>

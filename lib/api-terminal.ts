@@ -1,0 +1,53 @@
+"use client";
+
+/**
+ * SWR hooks for all terminal routes.
+ * Follows the same pattern as lib/api.ts — API key stays on the server.
+ */
+import useSWR, { type SWRConfiguration } from "swr";
+import { ApiError } from "@/lib/api";
+import type { TokenVerdict, ResolveResult } from "@/lib/types/terminal";
+import type { HolderData } from "@/lib/solana/holders";
+import type { DeployerResult } from "@/lib/solana/deployer";
+
+async function fetcher<T>(url: string): Promise<T> {
+  const res = await fetch(url);
+  if (!res.ok) {
+    let code = "http_error";
+    let message = `${res.status} ${res.statusText}`;
+    try {
+      const body = await res.json();
+      code = body.error ?? code;
+      message = body.message ?? message;
+    } catch { /* non-JSON */ }
+    throw new ApiError(res.status, code, message);
+  }
+  return res.json() as Promise<T>;
+}
+
+const SLOW: SWRConfiguration = { revalidateOnFocus: false, refreshInterval: 0, keepPreviousData: true };
+const FAST: SWRConfiguration = { revalidateOnFocus: false, refreshInterval: 120_000, keepPreviousData: true };
+
+export function useTokenVerdict(mint: string | null) {
+  return useSWR<TokenVerdict, ApiError>(
+    mint ? `/api/token/${mint}` : null,
+    fetcher,
+    { ...FAST, dedupingInterval: 60_000 }
+  );
+}
+
+export function useTokenHolders(mint: string | null) {
+  return useSWR<HolderData, ApiError>(
+    mint ? `/api/token/${mint}/holders` : null,
+    fetcher,
+    SLOW
+  );
+}
+
+export function useTokenDeployer(mint: string | null) {
+  return useSWR<DeployerResult, ApiError>(
+    mint ? `/api/token/${mint}/deployer` : null,
+    fetcher,
+    SLOW
+  );
+}

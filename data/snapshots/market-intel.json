@@ -1,0 +1,917 @@
+{
+  "capturedAt": "2026-12-14T11:45:18.641Z",
+  "fearGreed": [
+    {
+      "date": "2026-09-15",
+      "value": 45,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-16",
+      "value": 42,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-17",
+      "value": 44,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-18",
+      "value": 50,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-19",
+      "value": 52,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-20",
+      "value": 50,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-21",
+      "value": 59,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-22",
+      "value": 54,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-23",
+      "value": 50,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-24",
+      "value": 48,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-25",
+      "value": 49,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-26",
+      "value": 49,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-27",
+      "value": 50,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-28",
+      "value": 51,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-29",
+      "value": 51,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-09-30",
+      "value": 50,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-01",
+      "value": 54,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-02",
+      "value": 50,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-03",
+      "value": 47,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-04",
+      "value": 54,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-05",
+      "value": 49,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-06",
+      "value": 51,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-07",
+      "value": 47,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-08",
+      "value": 44,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-09",
+      "value": 44,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-10",
+      "value": 44,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-11",
+      "value": 46,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-12",
+      "value": 43,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-13",
+      "value": 43,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-14",
+      "value": 39,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-10-15",
+      "value": 39,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-10-16",
+      "value": 45,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-17",
+      "value": 44,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-18",
+      "value": 44,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-19",
+      "value": 44,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-20",
+      "value": 48,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-21",
+      "value": 51,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-22",
+      "value": 47,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-23",
+      "value": 46,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-24",
+      "value": 40,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-10-25",
+      "value": 44,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-26",
+      "value": 47,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-27",
+      "value": 48,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-28",
+      "value": 49,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-29",
+      "value": 41,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-10-30",
+      "value": 40,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-10-31",
+      "value": 46,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-11-01",
+      "value": 42,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-11-02",
+      "value": 43,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-11-03",
+      "value": 46,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-11-04",
+      "value": 48,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-11-05",
+      "value": 41,
+      "label": "Neutral"
+    },
+    {
+      "date": "2026-11-06",
+      "value": 40,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-07",
+      "value": 39,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-08",
+      "value": 37,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-09",
+      "value": 37,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-10",
+      "value": 35,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-11",
+      "value": 34,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-12",
+      "value": 33,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-13",
+      "value": 27,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-14",
+      "value": 21,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-15",
+      "value": 19,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-16",
+      "value": 22,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-17",
+      "value": 23,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-18",
+      "value": 22,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-19",
+      "value": 22,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-20",
+      "value": 20,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-21",
+      "value": 18,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-22",
+      "value": 20,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-23",
+      "value": 19,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-24",
+      "value": 20,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-25",
+      "value": 22,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-26",
+      "value": 22,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-11-27",
+      "value": 17,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-28",
+      "value": 19,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-29",
+      "value": 19,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-30",
+      "value": 17,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-01",
+      "value": 22,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-12-02",
+      "value": 19,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-03",
+      "value": 12,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-04",
+      "value": 15,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-05",
+      "value": 15,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-06",
+      "value": 15,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-07",
+      "value": 12,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-08",
+      "value": 14,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-09",
+      "value": 14,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-10",
+      "value": 16,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-11",
+      "value": 15,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-12",
+      "value": 12,
+      "label": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-13",
+      "value": 7,
+      "label": "Extreme Fear"
+    }
+  ],
+  "globalChart": [
+    {
+      "date": "2026-09-15",
+      "marketCap": 2765902885999,
+      "volume": 89155516739
+    },
+    {
+      "date": "2026-09-16",
+      "marketCap": 2674037351324,
+      "volume": 102820304993
+    },
+    {
+      "date": "2026-09-17",
+      "marketCap": 2698933147307,
+      "volume": 89635563080
+    },
+    {
+      "date": "2026-09-18",
+      "marketCap": 2721850728116,
+      "volume": 76688051860
+    },
+    {
+      "date": "2026-09-19",
+      "marketCap": 2868327295004,
+      "volume": 127524545673
+    },
+    {
+      "date": "2026-09-20",
+      "marketCap": 2880679507600,
+      "volume": 78116374694
+    },
+    {
+      "date": "2026-09-21",
+      "marketCap": 2886783653865,
+      "volume": 76339685249
+    },
+    {
+      "date": "2026-09-22",
+      "marketCap": 3041708838451,
+      "volume": 157077915942
+    },
+    {
+      "date": "2026-09-23",
+      "marketCap": 3039383910974,
+      "volume": 120599545207
+    },
+    {
+      "date": "2026-09-24",
+      "marketCap": 2969369541017,
+      "volume": 122272499718
+    },
+    {
+      "date": "2026-09-25",
+      "marketCap": 2982022101429,
+      "volume": 105427431835
+    },
+    {
+      "date": "2026-09-26",
+      "marketCap": 2991822980020,
+      "volume": 106757503804
+    },
+    {
+      "date": "2026-09-27",
+      "marketCap": 3000408870802,
+      "volume": 57411491502
+    },
+    {
+      "date": "2026-09-28",
+      "marketCap": 3002154526759,
+      "volume": 68095466710
+    },
+    {
+      "date": "2026-09-29",
+      "marketCap": 2967678991249,
+      "volume": 115555318411
+    },
+    {
+      "date": "2026-09-30",
+      "marketCap": 2966134963675,
+      "volume": 96645033460
+    },
+    {
+      "date": "2026-10-01",
+      "marketCap": 2969766038072,
+      "volume": 106817459578
+    },
+    {
+      "date": "2026-10-02",
+      "marketCap": 2999328644897,
+      "volume": 95425196728
+    },
+    {
+      "date": "2026-10-03",
+      "marketCap": 2980320110152,
+      "volume": 120156111272
+    },
+    {
+      "date": "2026-10-04",
+      "marketCap": 2995434414037,
+      "volume": 45946098657
+    },
+    {
+      "date": "2026-10-05",
+      "marketCap": 3045236790401,
+      "volume": 49471358120
+    },
+    {
+      "date": "2026-10-06",
+      "marketCap": 3028583959814,
+      "volume": 88468939528
+    },
+    {
+      "date": "2026-10-07",
+      "marketCap": 3017923561125,
+      "volume": 76209896693
+    },
+    {
+      "date": "2026-10-08",
+      "marketCap": 2936466100610,
+      "volume": 108452166847
+    },
+    {
+      "date": "2026-10-09",
+      "marketCap": 2864829031163,
+      "volume": 120161248163
+    },
+    {
+      "date": "2026-10-10",
+      "marketCap": 2891867730531,
+      "volume": 74572687575
+    },
+    {
+      "date": "2026-10-11",
+      "marketCap": 2909072669497,
+      "volume": 46392921244
+    },
+    {
+      "date": "2026-10-12",
+      "marketCap": 2935620530054,
+      "volume": 51732167768
+    },
+    {
+      "date": "2026-10-13",
+      "marketCap": 2858768756473,
+      "volume": 83041268977
+    },
+    {
+      "date": "2026-10-14",
+      "marketCap": 2899042686834,
+      "volume": 87014838852
+    },
+    {
+      "date": "2026-10-15",
+      "marketCap": 2844265876716,
+      "volume": 87537263192
+    },
+    {
+      "date": "2026-10-16",
+      "marketCap": 2861023760519,
+      "volume": 108666801696
+    },
+    {
+      "date": "2026-10-17",
+      "marketCap": 2839089094131,
+      "volume": 78684132602
+    },
+    {
+      "date": "2026-10-18",
+      "marketCap": 2827305628925,
+      "volume": 44984104470
+    },
+    {
+      "date": "2026-10-19",
+      "marketCap": 2842743651138,
+      "volume": 56439391557
+    },
+    {
+      "date": "2026-10-20",
+      "marketCap": 2839754002495,
+      "volume": 68892007915
+    },
+    {
+      "date": "2026-10-21",
+      "marketCap": 2876323065144,
+      "volume": 77907895186
+    },
+    {
+      "date": "2026-10-22",
+      "marketCap": 2910206779580,
+      "volume": 82930142875
+    },
+    {
+      "date": "2026-10-23",
+      "marketCap": 2823017099653,
+      "volume": 80519230517
+    },
+    {
+      "date": "2026-10-24",
+      "marketCap": 2814051537663,
+      "volume": 66868717732
+    },
+    {
+      "date": "2026-10-25",
+      "marketCap": 2803736310144,
+      "volume": 58142453942
+    },
+    {
+      "date": "2026-10-26",
+      "marketCap": 2780185793503,
+      "volume": 41722980098
+    },
+    {
+      "date": "2026-10-27",
+      "marketCap": 2781186897428,
+      "volume": 71404436581
+    },
+    {
+      "date": "2026-10-28",
+      "marketCap": 2806270085533,
+      "volume": 63173460334
+    },
+    {
+      "date": "2026-10-29",
+      "marketCap": 2820908689516,
+      "volume": 69157879449
+    },
+    {
+      "date": "2026-10-30",
+      "marketCap": 2706488589210,
+      "volume": 113024567189
+    },
+    {
+      "date": "2026-10-31",
+      "marketCap": 2698948854820,
+      "volume": 115565626321
+    },
+    {
+      "date": "2026-11-01",
+      "marketCap": 2701623954009,
+      "volume": 71007983575
+    },
+    {
+      "date": "2026-11-02",
+      "marketCap": 2718894388601,
+      "volume": 102102055735
+    },
+    {
+      "date": "2026-11-03",
+      "marketCap": 2672222801566,
+      "volume": 67615056637
+    },
+    {
+      "date": "2026-11-04",
+      "marketCap": 2694212269718,
+      "volume": 62090334678
+    },
+    {
+      "date": "2026-11-05",
+      "marketCap": 2786115230400,
+      "volume": 99026403023
+    },
+    {
+      "date": "2026-11-06",
+      "marketCap": 2643565041325,
+      "volume": 103046404806
+    },
+    {
+      "date": "2026-11-07",
+      "marketCap": 2641244436428,
+      "volume": 72528841057
+    },
+    {
+      "date": "2026-11-08",
+      "marketCap": 2636103427743,
+      "volume": 31399583636
+    },
+    {
+      "date": "2026-11-09",
+      "marketCap": 2586492237497,
+      "volume": 46720413627
+    },
+    {
+      "date": "2026-11-10",
+      "marketCap": 2600760069969,
+      "volume": 78433641369
+    },
+    {
+      "date": "2026-11-11",
+      "marketCap": 2546386518161,
+      "volume": 79094908712
+    },
+    {
+      "date": "2026-11-12",
+      "marketCap": 2549257101751,
+      "volume": 66566726574
+    },
+    {
+      "date": "2026-11-13",
+      "marketCap": 2480829684007,
+      "volume": 69143187477
+    },
+    {
+      "date": "2026-11-14",
+      "marketCap": 2395781500969,
+      "volume": 97604875266
+    },
+    {
+      "date": "2026-11-15",
+      "marketCap": 2253812862524,
+      "volume": 103237958556
+    },
+    {
+      "date": "2026-11-16",
+      "marketCap": 2301444403802,
+      "volume": 91007662907
+    },
+    {
+      "date": "2026-11-17",
+      "marketCap": 2285797434581,
+      "volume": 77054965753
+    },
+    {
+      "date": "2026-11-18",
+      "marketCap": 2294752311700,
+      "volume": 80742590121
+    },
+    {
+      "date": "2026-11-19",
+      "marketCap": 2241476610946,
+      "volume": 71253255993
+    },
+    {
+      "date": "2026-11-20",
+      "marketCap": 2211854866610,
+      "volume": 75863170934
+    },
+    {
+      "date": "2026-11-21",
+      "marketCap": 2105429168641,
+      "volume": 119292109300
+    },
+    {
+      "date": "2026-11-22",
+      "marketCap": 2145969962929,
+      "volume": 111413636978
+    },
+    {
+      "date": "2026-11-23",
+      "marketCap": 2175311260728,
+      "volume": 56769915748
+    },
+    {
+      "date": "2026-11-24",
+      "marketCap": 2179573952320,
+      "volume": 93132895451
+    },
+    {
+      "date": "2026-11-25",
+      "marketCap": 2136285501295,
+      "volume": 72252255976
+    },
+    {
+      "date": "2026-11-26",
+      "marketCap": 2155853584566,
+      "volume": 86852281914
+    },
+    {
+      "date": "2026-11-27",
+      "marketCap": 2159068874228,
+      "volume": 53408001143
+    },
+    {
+      "date": "2026-11-28",
+      "marketCap": 2143285474971,
+      "volume": 73676984990
+    },
+    {
+      "date": "2026-11-29",
+      "marketCap": 2126014115150,
+      "volume": 44198055490
+    },
+    {
+      "date": "2026-11-30",
+      "marketCap": 2143572038395,
+      "volume": 51988791977
+    },
+    {
+      "date": "2026-12-01",
+      "marketCap": 2138396992571,
+      "volume": 73476915052
+    },
+    {
+      "date": "2026-12-02",
+      "marketCap": 2140347311760,
+      "volume": 73309375881
+    },
+    {
+      "date": "2026-12-03",
+      "marketCap": 2116948595860,
+      "volume": 60363948836
+    },
+    {
+      "date": "2026-12-04",
+      "marketCap": 1977430070826,
+      "volume": 220083862026
+    },
+    {
+      "date": "2026-12-05",
+      "marketCap": 1750381999086,
+      "volume": 193091620443
+    },
+    {
+      "date": "2026-12-06",
+      "marketCap": 1689151489925,
+      "volume": 192736979669
+    },
+    {
+      "date": "2026-12-07",
+      "marketCap": 1788051795139,
+      "volume": 103560453842
+    },
+    {
+      "date": "2026-12-08",
+      "marketCap": 1805117946447,
+      "volume": 102788988151
+    },
+    {
+      "date": "2026-12-09",
+      "marketCap": 1804107996483,
+      "volume": 70113223661
+    },
+    {
+      "date": "2026-12-10",
+      "marketCap": 1886956447612,
+      "volume": 95499014349
+    },
+    {
+      "date": "2026-12-11",
+      "marketCap": 1793807618303,
+      "volume": 69754302680
+    },
+    {
+      "date": "2026-12-12",
+      "marketCap": 1796979499104,
+      "volume": 64324115424
+    },
+    {
+      "date": "2026-12-13",
+      "marketCap": 1814048555417,
+      "volume": 38655875050
+    },
+    {
+      "date": "2026-12-14",
+      "marketCap": 1787485714580,
+      "volume": 39575232851
+    }
+  ],
+  "currentFearGreed": {
+    "date": "2026-12-13",
+    "value": 7,
+    "label": "Extreme Fear"
+  }
+}

@@ -1,0 +1,1455 @@
+{
+  "meta": {
+    "capturedAt": "2026-12-14T12:21:34.078Z",
+    "trackingSince": "2026-12-06T11:19:14.242Z",
+    "poolsTracked": 313,
+    "captureRuns": 9,
+    "liquidityFloorUsd": 1000,
+    "activityFloorUsd": 100,
+    "matureCheckpoints": [
+      "7d"
+    ],
+    "samplingNote": "Sample of 313 Solana pools captured from CoinGecko's new_pools feed over 9 collection runs, then followed forward. Solana creates roughly 40–50k pools a day, so this is a sample rather than a census; each figure shows the number of pools behind it.",
+    "usedMegafilter": false
+  },
+  "rows": [
+    {
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "totalTokens": 216,
+      "avgInitialLiquidity": 1523,
+      "medianInitialLiquidity": 1338,
+      "rates": [
+        {
+          "label": "1h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "6h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "24h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "7d",
+          "sampleSize": 125,
+          "pct": 59.2,
+          "activePct": 0
+        },
+        {
+          "label": "30d",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        }
+      ],
+      "curve": [
+        {
+          "day": 0,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 1,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 2,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 3,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 4,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 5,
+          "sampleSize": 125,
+          "pct": 59.2
+        },
+        {
+          "day": 6,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 7,
+          "sampleSize": 125,
+          "pct": 59.2
+        },
+        {
+          "day": 8,
+          "sampleSize": 125,
+          "pct": 59.2
+        },
+        {
+          "day": 9,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 10,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 11,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 12,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 13,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 14,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 15,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 16,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 17,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 18,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 19,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 20,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 21,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 22,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 23,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 24,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 25,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 26,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 27,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 28,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 29,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 30,
+          "sampleSize": 0,
+          "pct": null
+        }
+      ]
+    },
+    {
+      "launchpad": "meteora-damm-v2",
+      "launchpadLabel": "Meteora DAMM V2",
+      "totalTokens": 33,
+      "avgInitialLiquidity": 1401,
+      "medianInitialLiquidity": 2,
+      "rates": [
+        {
+          "label": "1h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "6h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "24h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "7d",
+          "sampleSize": 19,
+          "pct": 10.5,
+          "activePct": 0
+        },
+        {
+          "label": "30d",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        }
+      ],
+      "curve": [
+        {
+          "day": 0,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 1,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 2,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 3,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 4,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 5,
+          "sampleSize": 19,
+          "pct": 10.5
+        },
+        {
+          "day": 6,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 7,
+          "sampleSize": 19,
+          "pct": 10.5
+        },
+        {
+          "day": 8,
+          "sampleSize": 19,
+          "pct": 10.5
+        },
+        {
+          "day": 9,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 10,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 11,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 12,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 13,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 14,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 15,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 16,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 17,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 18,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 19,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 20,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 21,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 22,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 23,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 24,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 25,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 26,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 27,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 28,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 29,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 30,
+          "sampleSize": 0,
+          "pct": null
+        }
+      ]
+    },
+    {
+      "launchpad": "meteora-dbc",
+      "launchpadLabel": "Meteora DBC",
+      "totalTokens": 29,
+      "avgInitialLiquidity": 122371,
+      "medianInitialLiquidity": 21817,
+      "rates": [
+        {
+          "label": "1h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "6h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "24h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "7d",
+          "sampleSize": 17,
+          "pct": 5.9,
+          "activePct": 0
+        },
+        {
+          "label": "30d",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        }
+      ],
+      "curve": [
+        {
+          "day": 0,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 1,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 2,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 3,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 4,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 5,
+          "sampleSize": 17,
+          "pct": 5.9
+        },
+        {
+          "day": 6,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 7,
+          "sampleSize": 17,
+          "pct": 5.9
+        },
+        {
+          "day": 8,
+          "sampleSize": 17,
+          "pct": 5.9
+        },
+        {
+          "day": 9,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 10,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 11,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 12,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 13,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 14,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 15,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 16,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 17,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 18,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 19,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 20,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 21,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 22,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 23,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 24,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 25,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 26,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 27,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 28,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 29,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 30,
+          "sampleSize": 0,
+          "pct": null
+        }
+      ]
+    },
+    {
+      "launchpad": "pumpswap",
+      "launchpadLabel": "PumpSwap",
+      "totalTokens": 27,
+      "avgInitialLiquidity": 21284,
+      "medianInitialLiquidity": 12285,
+      "rates": [
+        {
+          "label": "1h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "6h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "24h",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        },
+        {
+          "label": "7d",
+          "sampleSize": 17,
+          "pct": 11.8,
+          "activePct": 0
+        },
+        {
+          "label": "30d",
+          "sampleSize": 0,
+          "pct": null,
+          "activePct": null
+        }
+      ],
+      "curve": [
+        {
+          "day": 0,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 1,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 2,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 3,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 4,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 5,
+          "sampleSize": 17,
+          "pct": 11.8
+        },
+        {
+          "day": 6,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 7,
+          "sampleSize": 17,
+          "pct": 11.8
+        },
+        {
+          "day": 8,
+          "sampleSize": 17,
+          "pct": 11.8
+        },
+        {
+          "day": 9,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 10,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 11,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 12,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 13,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 14,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 15,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 16,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 17,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 18,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 19,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 20,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 21,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 22,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 23,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 24,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 25,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 26,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 27,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 28,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 29,
+          "sampleSize": 0,
+          "pct": null
+        },
+        {
+          "day": 30,
+          "sampleSize": 0,
+          "pct": null
+        }
+      ]
+    }
+  ],
+  "overall": {
+    "launchpad": "all",
+    "launchpadLabel": "All launchpads",
+    "totalTokens": 313,
+    "avgInitialLiquidity": 9786,
+    "medianInitialLiquidity": 1339,
+    "rates": [
+      {
+        "label": "1h",
+        "sampleSize": 0,
+        "pct": null,
+        "activePct": null
+      },
+      {
+        "label": "6h",
+        "sampleSize": 0,
+        "pct": null,
+        "activePct": null
+      },
+      {
+        "label": "24h",
+        "sampleSize": 0,
+        "pct": null,
+        "activePct": null
+      },
+      {
+        "label": "7d",
+        "sampleSize": 180,
+        "pct": 44.4,
+        "activePct": 0
+      },
+      {
+        "label": "30d",
+        "sampleSize": 0,
+        "pct": null,
+        "activePct": null
+      }
+    ],
+    "curve": [
+      {
+        "day": 0,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 1,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 2,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 3,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 4,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 5,
+        "sampleSize": 180,
+        "pct": 44.4
+      },
+      {
+        "day": 6,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 7,
+        "sampleSize": 180,
+        "pct": 44.4
+      },
+      {
+        "day": 8,
+        "sampleSize": 180,
+        "pct": 44.4
+      },
+      {
+        "day": 9,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 10,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 11,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 12,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 13,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 14,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 15,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 16,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 17,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 18,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 19,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 20,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 21,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 22,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 23,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 24,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 25,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 26,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 27,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 28,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 29,
+        "sampleSize": 0,
+        "pct": null
+      },
+      {
+        "day": 30,
+        "sampleSize": 0,
+        "pct": null
+      }
+    ]
+  },
+  "livePools": [
+    {
+      "id": "7a8gRWdPyVbnjuTRxNaUYyM56NVHaHWU47EGCC2D93P3",
+      "address": "7a8gRWdPyVbnjuTRxNaUYyM56NVHaHWU47EGCC2D93P3",
+      "name": "ZERGING / SOL",
+      "symbol": "ZERGING",
+      "baseTokenAddress": "BQHRuZixm7GNyYrzVwf92tayDs1kC54dQB6LoryTpump",
+      "launchpad": "pumpswap",
+      "launchpadLabel": "PumpSwap",
+      "initialLiquidity": 9108,
+      "currentLiquidity": 9108,
+      "priceUsd": 0,
+      "volume24hUsd": 234,
+      "txns24h": 23,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:21:15Z",
+      "ageMinutes": 0,
+      "age": "0m",
+      "status": "new"
+    },
+    {
+      "id": "5KwyyGwnPmHWAe5v2csxjLX1TT7JBiCVkbq5Ug8Knbav",
+      "address": "5KwyyGwnPmHWAe5v2csxjLX1TT7JBiCVkbq5Ug8Knbav",
+      "name": "$HAVOC / SOL",
+      "symbol": "$HAVOC",
+      "baseTokenAddress": "Fmtad2UjPYQsgfFCfKtfP2xHT67K6Nhw4wnPcFAppump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 2282,
+      "currentLiquidity": 2282,
+      "priceUsd": 0,
+      "volume24hUsd": 27,
+      "txns24h": 8,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:21:08Z",
+      "ageMinutes": 0,
+      "age": "0m",
+      "status": "new"
+    },
+    {
+      "id": "4D8xVUoQ1C6DmQUQAvAfYKDz67RYP9phzgn1v4dZ3cTW",
+      "address": "4D8xVUoQ1C6DmQUQAvAfYKDz67RYP9phzgn1v4dZ3cTW",
+      "name": "alxcoocks / SOL",
+      "symbol": "alxcoocks",
+      "baseTokenAddress": "6XcRjD8YPCXFhVfCNM2Sd9XtViwAxMNpNUoTteEJ47Tu",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 1294,
+      "currentLiquidity": 1294,
+      "priceUsd": 0,
+      "volume24hUsd": 32,
+      "txns24h": 2,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:21:07Z",
+      "ageMinutes": 0,
+      "age": "0m",
+      "status": "new"
+    },
+    {
+      "id": "2qB1hQTAcqTmcdLQn5PDaapZpp1YABnPmdTuzKCBgVXG",
+      "address": "2qB1hQTAcqTmcdLQn5PDaapZpp1YABnPmdTuzKCBgVXG",
+      "name": "COLANA / SOL",
+      "symbol": "COLANA",
+      "baseTokenAddress": "9z139PX6ioacefDm5odmBuWspxpdkESCM7HxrYhjpump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 1663,
+      "currentLiquidity": 1663,
+      "priceUsd": 0,
+      "volume24hUsd": 34,
+      "txns24h": 12,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:21:05Z",
+      "ageMinutes": 0,
+      "age": "0m",
+      "status": "new"
+    },
+    {
+      "id": "JA4ALkoXPqHiMNo37j8EEg9ByvwQkNmd87e8p7x9YcED",
+      "address": "JA4ALkoXPqHiMNo37j8EEg9ByvwQkNmd87e8p7x9YcED",
+      "name": "SXSN / SOL",
+      "symbol": "SXSN",
+      "baseTokenAddress": "9RXPHksdkywwQk4wsoXANs5JexHdKuehTXjgM4nypump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 1911,
+      "currentLiquidity": 1911,
+      "priceUsd": 0,
+      "volume24hUsd": 14,
+      "txns24h": 5,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:21:03Z",
+      "ageMinutes": 0,
+      "age": "0m",
+      "status": "new"
+    },
+    {
+      "id": "72NFJxVSD4EoPH9kXcuwuMxEE6WBkf3d2Lpm3LT6eayx",
+      "address": "72NFJxVSD4EoPH9kXcuwuMxEE6WBkf3d2Lpm3LT6eayx",
+      "name": "KIMCHI / SOL",
+      "symbol": "KIMCHI",
+      "baseTokenAddress": "4aXy6PtnrrbTMiyiiZYYWniLtxHFNCXFuxUuvysPpump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 2131,
+      "currentLiquidity": 2131,
+      "priceUsd": 0,
+      "volume24hUsd": 625,
+      "txns24h": 4,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:21:03Z",
+      "ageMinutes": 0,
+      "age": "0m",
+      "status": "new"
+    },
+    {
+      "id": "9EvDHdHjL87bwhN4MAF1x6aN1i6BGJTkkTkdq2mT7xvt",
+      "address": "9EvDHdHjL87bwhN4MAF1x6aN1i6BGJTkkTkdq2mT7xvt",
+      "name": "SATINU / SOL",
+      "symbol": "SATINU",
+      "baseTokenAddress": "5DqGQJTwzydoaJrGKku9TbPbDRLDW8v1nu3j4Krupump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 4180,
+      "currentLiquidity": 4180,
+      "priceUsd": 0,
+      "volume24hUsd": 322,
+      "txns24h": 27,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:21:01Z",
+      "ageMinutes": 0,
+      "age": "0m",
+      "status": "new"
+    },
+    {
+      "id": "4ce6RjZTp6mWW1ZAVmaMNqH19yUvEgodgR424w1QfiPw",
+      "address": "4ce6RjZTp6mWW1ZAVmaMNqH19yUvEgodgR424w1QfiPw",
+      "name": "MEHG7 / SOL",
+      "symbol": "MEHG7",
+      "baseTokenAddress": "Gz6GEdU46dxWfi3zEoxDZtcZryrn5FkwRXUUia48zDh2",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 1617,
+      "currentLiquidity": 1617,
+      "priceUsd": 0,
+      "volume24hUsd": 533,
+      "txns24h": 17,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:57Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "vL9njRUXVcZxYoEyVWGCSaCwLzeSFRykLcwjCTye6kS",
+      "address": "vL9njRUXVcZxYoEyVWGCSaCwLzeSFRykLcwjCTye6kS",
+      "name": "Q-Proof / WBTC",
+      "symbol": "Q-Proof",
+      "baseTokenAddress": "pLY835ccitasBAeCjryh9MvQtzUk73A8dVxEDXocXyb",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 2756,
+      "currentLiquidity": 2756,
+      "priceUsd": 0,
+      "volume24hUsd": 652,
+      "txns24h": 9,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:56Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "97Qn3MiZHV6QjYV1w5FYp2LYKBh2esuMci2jbnhhe4bS",
+      "address": "97Qn3MiZHV6QjYV1w5FYp2LYKBh2esuMci2jbnhhe4bS",
+      "name": "WEIGHT / SOL",
+      "symbol": "WEIGHT",
+      "baseTokenAddress": "7jqAp9wWA3vNja6eSDoHJi8uMMJvnn7XaQs6HMMTpump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 770,
+      "currentLiquidity": 770,
+      "priceUsd": 0,
+      "volume24hUsd": 61,
+      "txns24h": 21,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:52Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "CRnKX5xuABsSmDB6REXF2Rugz1SwqgXqAxjciYbU6Ga4",
+      "address": "CRnKX5xuABsSmDB6REXF2Rugz1SwqgXqAxjciYbU6Ga4",
+      "name": "TOMMY / SOL",
+      "symbol": "TOMMY",
+      "baseTokenAddress": "52m2U8knFn4Gg9CPLRbbSKwLX3pFthvc8doW7tYKpump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 1280,
+      "currentLiquidity": 1280,
+      "priceUsd": 0,
+      "volume24hUsd": 3,
+      "txns24h": 1,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:52Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "9RgodtP3JYHhbk8WmAToidcf3S4X2PHMx4VpwPwdYtwY",
+      "address": "9RgodtP3JYHhbk8WmAToidcf3S4X2PHMx4VpwPwdYtwY",
+      "name": "$NUBI / SOL",
+      "symbol": "$NUBI",
+      "baseTokenAddress": "EsfANhxV5FHNYqL4USyhvdEgdGiScfbJZPYusrKJpump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 379,
+      "currentLiquidity": 379,
+      "priceUsd": 0,
+      "volume24hUsd": 66,
+      "txns24h": 20,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:52Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "22vGyVcUEPoWedmHpR2s6vRWzEAe9M35QQQnLGsSJMvr",
+      "address": "22vGyVcUEPoWedmHpR2s6vRWzEAe9M35QQQnLGsSJMvr",
+      "name": "WEIGHTS / SOL",
+      "symbol": "WEIGHTS",
+      "baseTokenAddress": "94QJKrAwEdQCidJzDL9xxKYsnFGd5b2gdPxWDGpim1rv",
+      "launchpad": "pumpswap",
+      "launchpadLabel": "PumpSwap",
+      "initialLiquidity": 13102,
+      "currentLiquidity": 13102,
+      "priceUsd": 0,
+      "volume24hUsd": 3049,
+      "txns24h": 59,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:48Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "EhXAJJGbY5TBbhCQ6c5i6FQF6KobYYh3DcsB4ooFUbxz",
+      "address": "EhXAJJGbY5TBbhCQ6c5i6FQF6KobYYh3DcsB4ooFUbxz",
+      "name": "PIDUC / SOL",
+      "symbol": "PIDUC",
+      "baseTokenAddress": "6HztBtnSQJX3DLGty92hbFnUffgFEm5YMxzvMdNGfUDR",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 1272,
+      "currentLiquidity": 1272,
+      "priceUsd": 0,
+      "volume24hUsd": 3,
+      "txns24h": 1,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:44Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "ANnUBwa32DiwWa8R85xUZj73D4jWFbM4rcysSPKAhBXJ",
+      "address": "ANnUBwa32DiwWa8R85xUZj73D4jWFbM4rcysSPKAhBXJ",
+      "name": "SHDUC / SOL",
+      "symbol": "SHDUC",
+      "baseTokenAddress": "DPzemDFB9MFarawEY7xi5FTgvaZrSSUrYscKhwUvKMqr",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 1274,
+      "currentLiquidity": 1274,
+      "priceUsd": 0,
+      "volume24hUsd": 0,
+      "txns24h": 1,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:44Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "2SBv2QVdhie3h6TUQePK19DU8HMBw6ERm583Ef64mdMf",
+      "address": "2SBv2QVdhie3h6TUQePK19DU8HMBw6ERm583Ef64mdMf",
+      "name": "Marshmellow / SOL",
+      "symbol": "Marshmellow",
+      "baseTokenAddress": "6cZCDMgVvmU3qRCT1yDtd8yXDb3HTdo5cepPZK9VQiJR",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 1347,
+      "currentLiquidity": 1347,
+      "priceUsd": 0,
+      "volume24hUsd": 98,
+      "txns24h": 2,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:43Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "5gs2aYEWSXWHTcr1NTFAKTVybRYuLQTqRKJaQndxY1d",
+      "address": "5gs2aYEWSXWHTcr1NTFAKTVybRYuLQTqRKJaQndxY1d",
+      "name": "EMBER / WBTC",
+      "symbol": "EMBER",
+      "baseTokenAddress": "5cEhuiEcnPrYLQBWTeTXV1Y12mv8WrSoTBcfFTYQETCH",
+      "launchpad": "meteora-dbc",
+      "launchpadLabel": "Meteora DBC",
+      "initialLiquidity": 2077,
+      "currentLiquidity": 2077,
+      "priceUsd": 0,
+      "volume24hUsd": 248,
+      "txns24h": 5,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:41Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "CQWUVeD76QU8g8e9kN5gfQCPUp6GPsi596wagLKFL8QW",
+      "address": "CQWUVeD76QU8g8e9kN5gfQCPUp6GPsi596wagLKFL8QW",
+      "name": "$FROST / SOL",
+      "symbol": "$FROST",
+      "baseTokenAddress": "9fxkLWiSjrHvexFvbtFYLybQsCDacK3YYk1f8pXWpump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 1273,
+      "currentLiquidity": 1273,
+      "priceUsd": 0,
+      "volume24hUsd": 6,
+      "txns24h": 1,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:34Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "DYJvzmdQvgnNhU48dHTS5R4VP8LUa7okpVwJN83P3Cnu",
+      "address": "DYJvzmdQvgnNhU48dHTS5R4VP8LUa7okpVwJN83P3Cnu",
+      "name": "INSCRIBE / SOL",
+      "symbol": "INSCRIBE",
+      "baseTokenAddress": "HUCHPXCv9wSaYgGXW6vtvwQm8wfBdTKgm3E3LKLmi999",
+      "launchpad": "meteora-dbc",
+      "launchpadLabel": "Meteora DBC",
+      "initialLiquidity": 21780,
+      "currentLiquidity": 21780,
+      "priceUsd": 0,
+      "volume24hUsd": 647,
+      "txns24h": 17,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:33Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "GnYuyera1YBTUYsdbC3FQEpJK5p7yN58msvVqni8aNuD",
+      "address": "GnYuyera1YBTUYsdbC3FQEpJK5p7yN58msvVqni8aNuD",
+      "name": "$NUBI / SOL",
+      "symbol": "$NUBI",
+      "baseTokenAddress": "EqJyeYtnCMCeE6GQ16qFVAcr53d8KuWdBbxVQripump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 665,
+      "currentLiquidity": 665,
+      "priceUsd": 0,
+      "volume24hUsd": 39,
+      "txns24h": 11,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:31Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "cavJVtobzFfWWvcpxkxmMDgb2tA1WBsVJQZXcphga4o",
+      "address": "cavJVtobzFfWWvcpxkxmMDgb2tA1WBsVJQZXcphga4o",
+      "name": "$HAVOC / SOL",
+      "symbol": "$HAVOC",
+      "baseTokenAddress": "5YQvU2PPepb7cWZUHeS6Y8nt8DcTL5GvDQXwUeM7pump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 868,
+      "currentLiquidity": 868,
+      "priceUsd": 0,
+      "volume24hUsd": 178,
+      "txns24h": 31,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:31Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "FMRoUQRPyDgAu4extBtzD36hj3tC7m6CbTcaiYwE2ZN",
+      "address": "FMRoUQRPyDgAu4extBtzD36hj3tC7m6CbTcaiYwE2ZN",
+      "name": "SXSN / SOL",
+      "symbol": "SXSN",
+      "baseTokenAddress": "6UDUnjQ8scqiB1YTPbEu1FqY3qkU5utDiA5N5Q7wpump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 953,
+      "currentLiquidity": 953,
+      "priceUsd": 0,
+      "volume24hUsd": 29,
+      "txns24h": 9,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:29Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "68nrNvN6nD4k4gwCNEBHpyqDRqDHHxFifJonJ6iokTs7",
+      "address": "68nrNvN6nD4k4gwCNEBHpyqDRqDHHxFifJonJ6iokTs7",
+      "name": "INU / SOL",
+      "symbol": "INU",
+      "baseTokenAddress": "Z8WrcbuzyyvxMozfNgMtEF2qfCpbF321KFyQP1RXkee",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 1419,
+      "currentLiquidity": 1419,
+      "priceUsd": 0,
+      "volume24hUsd": 174,
+      "txns24h": 8,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:25Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    },
+    {
+      "id": "28mGuuQ1KaKZLk85ge32kyNSqkZQneh3YarSCbZCmD9E",
+      "address": "28mGuuQ1KaKZLk85ge32kyNSqkZQneh3YarSCbZCmD9E",
+      "name": "COLANA / SOL",
+      "symbol": "COLANA",
+      "baseTokenAddress": "FriFjvFX3UVdkFUaimDsW2oHHDWun4fvAUmShYMVpump",
+      "launchpad": "pump-fun",
+      "launchpadLabel": "Pump.fun",
+      "initialLiquidity": 873,
+      "currentLiquidity": 873,
+      "priceUsd": 0,
+      "volume24hUsd": 140,
+      "txns24h": 53,
+      "uniqueTraders24h": 0,
+      "createdAt": "2026-12-14T12:20:24Z",
+      "ageMinutes": 1,
+      "age": "1m",
+      "status": "new"
+    }
+  ]
+}

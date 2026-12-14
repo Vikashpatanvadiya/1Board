@@ -1,0 +1,408 @@
+{
+  "capturedAt": "2026-12-12T12:24:38.903Z",
+  "duration": "30d",
+  "gainers": [
+    {
+      "id": "no-crying-in-the-casino",
+      "name": "no crying in the casino",
+      "symbol": "CASINO",
+      "image": "https://coin-images.coingecko.com/coins/images/102179452/original/f599fdf06f162b6711d1f8ab8e6db50f_v2l.webp?1791834477",
+      "marketCapRank": 626,
+      "priceUsd": 0.023570853573936346,
+      "volume24hUsd": 2750038.2229075273,
+      "changePct": 1004999.3041717251
+    },
+    {
+      "id": "temo",
+      "name": "Temo",
+      "symbol": "TEMO",
+      "image": "https://coin-images.coingecko.com/coins/images/102179482/original/logo.jpg?1791932129",
+      "marketCapRank": 835,
+      "priceUsd": 0.014993685491586103,
+      "volume24hUsd": 1423308.0383841349,
+      "changePct": 301226.99573522614
+    },
+    {
+      "id": "fight-2",
+      "name": "FIGHT",
+      "symbol": "FIGHT",
+      "image": "https://coin-images.coingecko.com/coins/images/70650/original/FIGHT_Token_Icon_200x200.png?1762972217",
+      "marketCapRank": 337,
+      "priceUsd": 0.027942110404796442,
+      "volume24hUsd": 16689950.849272247,
+      "changePct": 734.0510530865079
+    },
+    {
+      "id": "cypherpunk-technologies-bstocks-tokenized-stock",
+      "name": "Cypherpunk Technologies (bStocks Tokenized Stock)",
+      "symbol": "CYPHB",
+      "image": "https://coin-images.coingecko.com/coins/images/102178975/original/CYPHB.jpg?1790819040",
+      "marketCapRank": 886,
+      "priceUsd": 10.515419584178042,
+      "volume24hUsd": 550488.6296376669,
+      "changePct": 447.3800887386725
+    },
+    {
+      "id": "bitway",
+      "name": "Bitway",
+      "symbol": "BTW",
+      "image": "https://coin-images.coingecko.com/coins/images/71205/original/BTW_Token_200x200.png?1786291907",
+      "marketCapRank": 24,
+      "priceUsd": 4.2596148608609425,
+      "volume24hUsd": 73528554.21715981,
+      "changePct": 311.13344746407006
+    },
+    {
+      "id": "super-inu-2",
+      "name": "Super Inu",
+      "symbol": "SI",
+      "image": "https://coin-images.coingecko.com/coins/images/102178943/original/q628w8jis4oj4kojo982rwo68rje.?1790746669",
+      "marketCapRank": 783,
+      "priceUsd": 0.016899798530726456,
+      "volume24hUsd": 3916101.2410740443,
+      "changePct": 278.4795145999422
+    },
+    {
+      "id": "sogni-ai",
+      "name": "Sogni AI",
+      "symbol": "SOGNI",
+      "image": "https://coin-images.coingecko.com/coins/images/67008/original/sogni.jpg?1751450446",
+      "marketCapRank": 761,
+      "priceUsd": 0.004163994948522737,
+      "volume24hUsd": 127094.16750033348,
+      "changePct": 271.20650084636577
+    },
+    {
+      "id": "tradr-2x-long-sndk-daily-etf-rstock",
+      "name": "Tradr 2X Long SNDK Daily ETF Tokenized Stock (Reality)",
+      "symbol": "RSNXX",
+      "image": "https://coin-images.coingecko.com/coins/images/102177256/original/SNXX.png?1789117319",
+      "marketCapRank": 755,
+      "priceUsd": 14.84353429895855,
+      "volume24hUsd": 1631469.093325188,
+      "changePct": 268.68691397096273
+    },
+    {
+      "id": "montra",
+      "name": "Montra",
+      "symbol": "MONTRA",
+      "image": "https://coin-images.coingecko.com/coins/images/102180229/original/st6grkdkm0fx087ncvl4r36uucre.?1794416502",
+      "marketCapRank": 923,
+      "priceUsd": 0.014255962777339492,
+      "volume24hUsd": 1152350.6189187486,
+      "changePct": 250.7347615036971
+    },
+    {
+      "id": "pieverse",
+      "name": "Pieverse",
+      "symbol": "PIEVERSE",
+      "image": "https://coin-images.coingecko.com/coins/images/68773/original/pieverse.png?1756546685",
+      "marketCapRank": 57,
+      "priceUsd": 4.46363969878013,
+      "volume24hUsd": 7129890.867410299,
+      "changePct": 172.78404011020277
+    },
+    {
+      "id": "bugscoin",
+      "name": "BugsCoin",
+      "symbol": "BGSC",
+      "image": "https://coin-images.coingecko.com/coins/images/52619/original/%EC%95%84%EB%8D%B4.png?1770439490",
+      "marketCapRank": 969,
+      "priceUsd": 0.0012114370102073798,
+      "volume24hUsd": 436372.9437645646,
+      "changePct": 146.71033553875517
+    },
+    {
+      "id": "openeden",
+      "name": "OpenEden",
+      "symbol": "EDEN",
+      "image": "https://coin-images.coingecko.com/coins/images/68283/original/eden.png?1755242478",
+      "marketCapRank": 407,
+      "priceUsd": 0.10994197737759907,
+      "volume24hUsd": 98345438.84278336,
+      "changePct": 139.49738773005726
+    },
+    {
+      "id": "claudia-2",
+      "name": "Claudia",
+      "symbol": "CLAUDIA",
+      "image": "https://coin-images.coingecko.com/coins/images/102179377/original/claudia.png?1795766808",
+      "marketCapRank": 981,
+      "priceUsd": 0.01165226703566537,
+      "volume24hUsd": 2711509.706554732,
+      "changePct": 137.2956245171989
+    },
+    {
+      "id": "power-protocol",
+      "name": "Power Protocol",
+      "symbol": "POWER",
+      "image": "https://coin-images.coingecko.com/coins/images/70944/original/power.png?1764744522",
+      "marketCapRank": 599,
+      "priceUsd": 0.12046790232291744,
+      "volume24hUsd": 15595932.218887312,
+      "changePct": 102.52487581788658
+    },
+    {
+      "id": "mango-network",
+      "name": "Mango Network",
+      "symbol": "MGO",
+      "image": "https://coin-images.coingecko.com/coins/images/66827/original/mango.jpg?1750680919",
+      "marketCapRank": 806,
+      "priceUsd": 0.01014068111919831,
+      "volume24hUsd": 396649.45620613376,
+      "changePct": 94.66044154437586
+    },
+    {
+      "id": "quantum-resistant-ledger",
+      "name": "Quantum Resistant Ledger",
+      "symbol": "QRL",
+      "image": "https://coin-images.coingecko.com/coins/images/700/original/qrl-logo.png?1763796842",
+      "marketCapRank": 186,
+      "priceUsd": 1.7037781046086324,
+      "volume24hUsd": 109252.42425769582,
+      "changePct": 82.76635702258513
+    },
+    {
+      "id": "qanplatform",
+      "name": "QANplatform",
+      "symbol": "QANX",
+      "image": "https://coin-images.coingecko.com/coins/images/15977/original/qanx.png?1696515591",
+      "marketCapRank": 577,
+      "priceUsd": 0.015503762490155745,
+      "volume24hUsd": 432874.70551523106,
+      "changePct": 76.35088606876946
+    },
+    {
+      "id": "elsa",
+      "name": "HeyElsa",
+      "symbol": "ELSA",
+      "image": "https://coin-images.coingecko.com/coins/images/71623/original/Red_circle_white_logo_512x512_%281%29.png?1768570174",
+      "marketCapRank": 464,
+      "priceUsd": 0.11525406592558217,
+      "volume24hUsd": 21792206.458753616,
+      "changePct": 73.80366954143017
+    },
+    {
+      "id": "apro",
+      "name": "Apro",
+      "symbol": "AT",
+      "image": "https://coin-images.coingecko.com/coins/images/70222/original/apro.png?1761119633",
+      "marketCapRank": 380,
+      "priceUsd": 0.15445016728846023,
+      "volume24hUsd": 107443336.78921123,
+      "changePct": 67.76322590599707
+    },
+    {
+      "id": "river",
+      "name": "River",
+      "symbol": "RIVER",
+      "image": "https://coin-images.coingecko.com/coins/images/69318/original/river-token.png?1758523089",
+      "marketCapRank": 361,
+      "priceUsd": 1.2576445977553805,
+      "volume24hUsd": 29799436.10108752,
+      "changePct": 67.57413620753528
+    }
+  ],
+  "losers": [
+    {
+      "id": "world-liberty-financial",
+      "name": "World Liberty Financial",
+      "symbol": "WLFI",
+      "image": "https://coin-images.coingecko.com/coins/images/50767/original/wlfi.png?1756438915",
+      "marketCapRank": 154,
+      "priceUsd": 0.00657930164723918,
+      "volume24hUsd": 22357805.333754282,
+      "changePct": -86.29765175160702
+    },
+    {
+      "id": "akedo",
+      "name": "Akedo",
+      "symbol": "AKE",
+      "image": "https://coin-images.coingecko.com/coins/images/68410/original/akedo.png?1755678461",
+      "marketCapRank": 917,
+      "priceUsd": 0.0005510781344179192,
+      "volume24hUsd": 15474187.132128071,
+      "changePct": -78.62627476494781
+    },
+    {
+      "id": "anvil",
+      "name": "Anvil",
+      "symbol": "ANVL",
+      "image": "https://coin-images.coingecko.com/coins/images/50825/original/anvil.png?1744709012",
+      "marketCapRank": 317,
+      "priceUsd": 0.0006954179933269173,
+      "volume24hUsd": 131972.11209670547,
+      "changePct": -69.27594002037594
+    },
+    {
+      "id": "dappos",
+      "name": "DAPPOS",
+      "symbol": "DOS",
+      "image": "https://coin-images.coingecko.com/coins/images/102175433/original/DOS.png?1786300290",
+      "marketCapRank": 982,
+      "priceUsd": 0.05499673338986663,
+      "volume24hUsd": 3286435.2162272725,
+      "changePct": -67.0972644394791
+    },
+    {
+      "id": "kava",
+      "name": "Kava",
+      "symbol": "KAVA",
+      "image": "https://coin-images.coingecko.com/coins/images/9761/original/kava.png?1696509822",
+      "marketCapRank": 607,
+      "priceUsd": 0.0228940178911526,
+      "volume24hUsd": 2573213.00575235,
+      "changePct": -66.5968890071562
+    },
+    {
+      "id": "monad",
+      "name": "Monad",
+      "symbol": "MON",
+      "image": "https://coin-images.coingecko.com/coins/images/38927/original/mon.png?1766029057",
+      "marketCapRank": 162,
+      "priceUsd": 0.006241698957170657,
+      "volume24hUsd": 20088275.37003064,
+      "changePct": -62.84991696622112
+    },
+    {
+      "id": "layerzero",
+      "name": "LayerZero",
+      "symbol": "ZRO",
+      "image": "https://coin-images.coingecko.com/coins/images/28206/original/ftxG9_TJ_400x400.jpeg?1696527208",
+      "marketCapRank": 100,
+      "priceUsd": 0.6395199380705285,
+      "volume24hUsd": 24436607.68889075,
+      "changePct": -58.77882657049334
+    },
+    {
+      "id": "eigenlayer",
+      "name": "EigenCloud (prev. EigenLayer)",
+      "symbol": "EIGEN",
+      "image": "https://coin-images.coingecko.com/coins/images/37441/original/eigencloud.jpg?1751003565",
+      "marketCapRank": 290,
+      "priceUsd": 0.06513637473326939,
+      "volume24hUsd": 5837701.216615571,
+      "changePct": -58.1743903113447
+    },
+    {
+      "id": "orbio-so",
+      "name": "Orbio.so",
+      "symbol": "ORBIO",
+      "image": "https://coin-images.coingecko.com/coins/images/102176665/original/orbio.jpg?1788424660",
+      "marketCapRank": 888,
+      "priceUsd": 0.013954779388958985,
+      "volume24hUsd": 728227.2007021154,
+      "changePct": -57.52217708502232
+    },
+    {
+      "id": "basic-attention-token",
+      "name": "Basic Attention",
+      "symbol": "BAT",
+      "image": "https://coin-images.coingecko.com/coins/images/677/original/basic-attention-token.png?1696501867",
+      "marketCapRank": 255,
+      "priceUsd": 0.05609725111261905,
+      "volume24hUsd": 6805970.3554674545,
+      "changePct": -54.44615043864112
+    },
+    {
+      "id": "zilliqa",
+      "name": "Zilliqa",
+      "symbol": "ZIL",
+      "image": "https://coin-images.coingecko.com/coins/images/2687/original/Zilliqa-logo.png?1696503475",
+      "marketCapRank": 871,
+      "priceUsd": 0.0007089129537772063,
+      "volume24hUsd": 1767404.297596447,
+      "changePct": -53.37357510886955
+    },
+    {
+      "id": "rain",
+      "name": "Rain",
+      "symbol": "RAIN",
+      "image": "https://coin-images.coingecko.com/coins/images/69134/original/Rain_logo_1_.png?1762952191",
+      "marketCapRank": 55,
+      "priceUsd": 0.0017981560406864175,
+      "volume24hUsd": 8007018.218176729,
+      "changePct": -52.89726171627629
+    },
+    {
+      "id": "meta-2-2",
+      "name": "MetaDAO",
+      "symbol": "META",
+      "image": "https://coin-images.coingecko.com/coins/images/68320/original/META.png?1755335883",
+      "marketCapRank": 424,
+      "priceUsd": 1.794075922887723,
+      "volume24hUsd": 374811.6903313803,
+      "changePct": -52.70017104550027
+    },
+    {
+      "id": "jito-governance-token",
+      "name": "Jito",
+      "symbol": "JTO",
+      "image": "https://coin-images.coingecko.com/coins/images/33228/original/jto.png?1701137022",
+      "marketCapRank": 257,
+      "priceUsd": 0.15124395661757536,
+      "volume24hUsd": 9116294.244274387,
+      "changePct": -52.22898801613186
+    },
+    {
+      "id": "edgex",
+      "name": "edgeX",
+      "symbol": "EDGE",
+      "image": "https://coin-images.coingecko.com/coins/images/102172616/original/edgex.png?1774332310",
+      "marketCapRank": 325,
+      "priceUsd": 0.1705723296788262,
+      "volume24hUsd": 1176783.4101081784,
+      "changePct": -51.51391565849161
+    },
+    {
+      "id": "fartcoin",
+      "name": "Fartcoin",
+      "symbol": "FARTCOIN",
+      "image": "https://coin-images.coingecko.com/coins/images/50891/original/fart.jpg?1729503972",
+      "marketCapRank": 347,
+      "priceUsd": 0.054629086718475585,
+      "volume24hUsd": 6692091.823158686,
+      "changePct": -50.92252252166636
+    },
+    {
+      "id": "plasma",
+      "name": "Plasma",
+      "symbol": "XPL",
+      "image": "https://coin-images.coingecko.com/coins/images/66489/original/Plasma-symbol-green-1.png?1755142558",
+      "marketCapRank": 195,
+      "priceUsd": 0.024786229433607174,
+      "volume24hUsd": 42495263.23028676,
+      "changePct": -50.551150055955695
+    },
+    {
+      "id": "okzoo",
+      "name": "OKZOO",
+      "symbol": "AIOT",
+      "image": "https://coin-images.coingecko.com/coins/images/55349/original/okzoo.jpg?1745566014",
+      "marketCapRank": 402,
+      "priceUsd": 0.08087312901687208,
+      "volume24hUsd": 596864.3675002474,
+      "changePct": -50.484686015204005
+    },
+    {
+      "id": "virtual-protocol",
+      "name": "Virtuals Protocol",
+      "symbol": "VIRTUAL",
+      "image": "https://coin-images.coingecko.com/coins/images/34057/original/LOGOMARK.png?1708356054",
+      "marketCapRank": 155,
+      "priceUsd": 0.2604128850094728,
+      "volume24hUsd": 8443576.384519435,
+      "changePct": -50.2686892797408
+    },
+    {
+      "id": "stable-2",
+      "name": "​​Stable",
+      "symbol": "STABLE",
+      "image": "https://coin-images.coingecko.com/coins/images/69242/original/stable-logotype-framed-square-light.png?1762753913",
+      "marketCapRank": 124,
+      "priceUsd": 0.013658117692360488,
+      "volume24hUsd": 2648731.856128881,
+      "changePct": -49.68369130546356
+    }
+  ]
+}

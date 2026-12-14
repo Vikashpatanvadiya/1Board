@@ -1,0 +1,285 @@
+{
+  "capturedAt": "2026-12-12T12:41:37.611Z",
+  "coins": [
+    {
+      "id": "bitcoin",
+      "name": "Bitcoin",
+      "symbol": "BTC",
+      "marketCapRank": 1,
+      "thumb": "https://coin-images.coingecko.com/coins/images/1/standard/bitcoin.png?1696501400",
+      "priceBtc": 0.9976274179024172,
+      "priceUsd": 47585.23562352908,
+      "change24hPct": 1.6550659029343988,
+      "score": 0
+    },
+    {
+      "id": "solana",
+      "name": "Solana",
+      "symbol": "SOL",
+      "marketCapRank": 7,
+      "thumb": "https://coin-images.coingecko.com/coins/images/4128/standard/solana.png?1718769756",
+      "priceBtc": 0.0012124265271855508,
+      "priceUsd": 57.82786236536415,
+      "change24hPct": 0.9802574422792463,
+      "score": 1
+    },
+    {
+      "id": "pearl-2",
+      "name": "Pearl",
+      "symbol": "PEARL",
+      "marketCapRank": 79,
+      "thumb": "https://coin-images.coingecko.com/coins/images/102173580/standard/pearl.png?1780324634",
+      "priceBtc": 0.000034237860634081055,
+      "priceUsd": 1.6325695800216267,
+      "change24hPct": 10.368154946114316,
+      "score": 2
+    },
+    {
+      "id": "evaa-protocol",
+      "name": "EVAA Protocol",
+      "symbol": "EVAA",
+      "marketCapRank": 887,
+      "thumb": "https://coin-images.coingecko.com/coins/images/69601/standard/evaa.png?1759214696",
+      "priceBtc": 0.00001563833886864499,
+      "priceUsd": 0.7464126851829028,
+      "change24hPct": 11.568996962121805,
+      "score": 3
+    },
+    {
+      "id": "bitway",
+      "name": "Bitway",
+      "symbol": "BTW",
+      "marketCapRank": 24,
+      "thumb": "https://coin-images.coingecko.com/coins/images/71205/standard/BTW_Token_200x200.png?1786291907",
+      "priceBtc": 0.00009107360894953503,
+      "priceUsd": 4.345193911499018,
+      "change24hPct": 7.953950618460402,
+      "score": 4
+    },
+    {
+      "id": "pons",
+      "name": "Pons",
+      "symbol": "PONS",
+      "marketCapRank": 238,
+      "thumb": "https://coin-images.coingecko.com/coins/images/102174571/standard/jhitvkisdq8fhxvimdkpcw7y3dx5.?1784093932",
+      "priceBtc": 0.000002892864365848031,
+      "priceUsd": 0.13770119699313368,
+      "change24hPct": 14.4003342000168,
+      "score": 5
+    },
+    {
+      "id": "ripple",
+      "name": "XRP",
+      "symbol": "XRP",
+      "marketCapRank": 6,
+      "thumb": "https://coin-images.coingecko.com/coins/images/44/standard/xrp-symbol-white-128.png?1696501442",
+      "priceBtc": 0.000016371158597331065,
+      "priceUsd": 0.780891637157033,
+      "change24hPct": 0.5110003252687723,
+      "score": 6
+    },
+    {
+      "id": "silencio",
+      "name": "Silencio",
+      "symbol": "SLC",
+      "marketCapRank": 740,
+      "thumb": "https://coin-images.coingecko.com/coins/images/53710/standard/Logo_Silencio_black_128x128_%281%29.png?1758264368",
+      "priceBtc": 1.0231040318424391e-8,
+      "priceUsd": 0.0004882583489129057,
+      "change24hPct": 10.03215919591895,
+      "score": 7
+    },
+    {
+      "id": "pi-network",
+      "name": "Pi Network",
+      "symbol": "PI",
+      "marketCapRank": 85,
+      "thumb": "https://coin-images.coingecko.com/coins/images/54342/standard/pi_network.jpg?1739347576",
+      "priceBtc": 0.0000011214345255381198,
+      "priceUsd": 0.05355379608294393,
+      "change24hPct": 4.420140737703208,
+      "score": 8
+    },
+    {
+      "id": "saturn",
+      "name": "Saturn",
+      "symbol": "STRN",
+      "marketCapRank": 904,
+      "thumb": "https://coin-images.coingecko.com/coins/images/102180591/standard/Frame_2147225000.png?1796787091",
+      "priceBtc": 0.0000017328334827775458,
+      "priceUsd": 0.08249081436435218,
+      "change24hPct": -2.94975333137921,
+      "score": 9
+    },
+    {
+      "id": "starknet",
+      "name": "Starknet",
+      "symbol": "STRK",
+      "marketCapRank": 115,
+      "thumb": "https://coin-images.coingecko.com/coins/images/26433/standard/starknet.png?1696525507",
+      "priceBtc": 7.981709371477068e-7,
+      "priceUsd": 0.038042214532186425,
+      "change24hPct": -5.203160637267985,
+      "score": 10
+    },
+    {
+      "id": "zcash",
+      "name": "Zcash",
+      "symbol": "ZEC",
+      "marketCapRank": 11,
+      "thumb": "https://coin-images.coingecko.com/coins/images/486/standard/Brandmark-Yellow_%281%29.png?1785810558",
+      "priceBtc": 0.015511548806835283,
+      "priceUsd": 739.5583788478135,
+      "change24hPct": 2.3319933514022813,
+      "score": 11
+    },
+    {
+      "id": "hyperliquid",
+      "name": "Hyperliquid",
+      "symbol": "HYPE",
+      "marketCapRank": 10,
+      "thumb": "https://coin-images.coingecko.com/coins/images/50882/standard/hyperliquid.jpg?1729431300",
+      "priceBtc": 0.0012598976325520661,
+      "priceUsd": 60.103715645355216,
+      "change24hPct": 1.8715458541584074,
+      "score": 12
+    },
+    {
+      "id": "algorand",
+      "name": "Algorand",
+      "symbol": "ALGO",
+      "marketCapRank": 67,
+      "thumb": "https://coin-images.coingecko.com/coins/images/4380/standard/download.png?1696504978",
+      "priceBtc": 0.000002075997251108525,
+      "priceUsd": 0.09901237339732398,
+      "change24hPct": 1.4649655336452618,
+      "score": 13
+    },
+    {
+      "id": "near",
+      "name": "NEAR Protocol",
+      "symbol": "NEAR",
+      "marketCapRank": 23,
+      "thumb": "https://coin-images.coingecko.com/coins/images/10365/standard/near.jpg?1696510367",
+      "priceBtc": 0.000053406751796364274,
+      "priceUsd": 2.547287532218944,
+      "change24hPct": -3.6097249991800604,
+      "score": 14
+    }
+  ],
+  "nfts": [
+    {
+      "id": "quirkies-originals",
+      "name": "Quirkies Originals",
+      "symbol": "QRKS",
+      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/492/standard/quirkies-originals.gif?1707287340",
+      "floorPriceNative": 1.289,
+      "floorChange24hPct": 8.382219702080603,
+      "nativeCurrency": "ETH"
+    },
+    {
+      "id": "ordinal-maxi-biz-omb",
+      "name": "Ordinal Maxi Biz (OMB)",
+      "symbol": "OMB",
+      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/3256/standard/ordinal-maxi-biz-omb.jpg?1707289925",
+      "floorPriceNative": 0.0175,
+      "floorChange24hPct": 3.11180681057578,
+      "nativeCurrency": "BTC"
+    },
+    {
+      "id": "bitcoin-shrooms",
+      "name": "Bitcoin Shrooms",
+      "symbol": "BITCOINSHROOMS",
+      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/4161/standard/bitcoin-shrooms.jpg?1708917714",
+      "floorPriceNative": 0.335,
+      "floorChange24hPct": 1.596278246543891,
+      "nativeCurrency": "BTC"
+    },
+    {
+      "id": "mutant-ape-yacht-club",
+      "name": "Mutant Ape Yacht Club",
+      "symbol": "MAYC",
+      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/104/standard/mayc.png?1707287200",
+      "floorPriceNative": 0.8799,
+      "floorChange24hPct": 1.525842396406722,
+      "nativeCurrency": "ETH"
+    },
+    {
+      "id": "mad-lads",
+      "name": "Mad Lads",
+      "symbol": "MLADS",
+      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/3187/standard/mad-lads.png?1707289879",
+      "floorPriceNative": 9.498528,
+      "floorChange24hPct": 1.238626529447761,
+      "nativeCurrency": "SOL"
+    },
+    {
+      "id": "bored-ape-yacht-club",
+      "name": "Bored Ape Yacht Club",
+      "symbol": "BAYC",
+      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/20/standard/bored-ape-yacht-club.png?1707287177",
+      "floorPriceNative": 5.979,
+      "floorChange24hPct": 0.831667579014051,
+      "nativeCurrency": "ETH"
+    },
+    {
+      "id": "cryptopunks",
+      "name": "CryptoPunks",
+      "symbol": "PUNK",
+      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/270/standard/cryptopunks.png?1707287245",
+      "floorPriceNative": 27.99,
+      "floorChange24hPct": -0.8526032658008837,
+      "nativeCurrency": "ETH"
+    }
+  ],
+  "categories": [
+    {
+      "id": 102120921,
+      "name": "Pons Launchpad",
+      "slug": "pons-launchpad",
+      "marketCapChangePct24h": 9.17102529247743,
+      "marketCap": 102407053.384245,
+      "coinsCount": "98"
+    },
+    {
+      "id": 244,
+      "name": "Data Availability",
+      "slug": "data-availability",
+      "marketCapChangePct24h": -4.08277307254488,
+      "marketCap": 3856805526.230331,
+      "coinsCount": "13"
+    },
+    {
+      "id": 65,
+      "name": "Yield Farming",
+      "slug": "yield-farming",
+      "marketCapChangePct24h": 1.9605970951784555,
+      "marketCap": 8626872984.741234,
+      "coinsCount": "158"
+    },
+    {
+      "id": 10590,
+      "name": "Privacy Blockchain",
+      "slug": "privacy-blockchain",
+      "marketCapChangePct24h": -1.384258132205516,
+      "marketCap": 5398983614.6078615,
+      "coinsCount": "40"
+    },
+    {
+      "id": 10623,
+      "name": "Binance Alpha Spotlight",
+      "slug": "binance-alpha-spotlight",
+      "marketCapChangePct24h": -0.32736854675669985,
+      "marketCap": 16004708640.67622,
+      "coinsCount": "389"
+    },
+    {
+      "id": 10673,
+      "name": "Chain Abstraction",
+      "slug": "chain-abstraction",
+      "marketCapChangePct24h": -0.042833960800380745,
+      "marketCap": 9039372796.662752,
+      "coinsCount": "13"
+    }
+  ]
+}

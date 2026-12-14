@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-06",
+  "capturedAt": "2026-12-06T11:41:30.866Z",
+  "solPrice": 59.96,
+  "solChange24h": 5.09293,
+  "solMarketCap": 35561363787,
+  "globalMarketCap": 1661991948295.2808,
+  "globalMarketCapChange24h": -2.8825042060295294,
+  "solDominancePct": 2.135486104956637,
+  "trackedUniverseMarketCap": 8599105384.88,
+  "gainers": [
+    {
+      "id": "meteora",
+      "name": "Meteora",
+      "symbol": "MET",
+      "change24h": 24.74441,
+      "price": 0.167905,
+      "marketCap": 96062516
+    },
+    {
+      "id": "useless-3",
+      "name": "Useless Coin",
+      "symbol": "USELESS",
+      "change24h": 16.67928,
+      "price": 0.081952,
+      "marketCap": 81947582
+    },
+    {
+      "id": "raydium",
+      "name": "Raydium",
+      "symbol": "RAY",
+      "change24h": 14.72747,
+      "price": 1.22,
+      "marketCap": 329265304
+    },
+    {
+      "id": "swarms",
+      "name": "Swarms",
+      "symbol": "SWARMS",
+      "change24h": 13.79316,
+      "price": 0.00560678,
+      "marketCap": 5606690
+    },
+    {
+      "id": "jupiter-exchange-solana",
+      "name": "Jupiter",
+      "symbol": "JUP",
+      "change24h": 12.15303,
+      "price": 0.205704,
+      "marketCap": 682806739
+    }
+  ],
+  "losers": [
+    {
+      "id": "hivemapper",
+      "name": "Hivemapper",
+      "symbol": "HONEY",
+      "change24h": -37.46869,
+      "price": 0.00005644,
+      "marketCap": 1041140
+    },
+    {
+      "id": "kamino",
+      "name": "Kamino",
+      "symbol": "KMNO",
+      "change24h": -3.05008,
+      "price": 0.01893625,
+      "marketCap": 116457964
+    },
+    {
+      "id": "grass",
+      "name": "Grass",
+      "symbol": "GRASS",
+      "change24h": -2.96744,
+      "price": 0.248337,
+      "marketCap": 182259541
+    },
+    {
+      "id": "jito-governance-token",
+      "name": "Jito",
+      "symbol": "JTO",
+      "change24h": -1.33888,
+      "price": 0.158156,
+      "marketCap": 87292294
+    },
+    {
+      "id": "sanctum-2",
+      "name": "Sanctum",
+      "symbol": "SANC",
+      "change24h": -1.12548,
+      "price": 0.04673791,
+      "marketCap": 22815731
+    }
+  ],
+  "newPools": [
+    {
+      "name": "GILBOOT / SOL",
+      "address": "AZCpCus8dbBGLF6jWVNrEGcTD8Sv5ivMB4nkKseJfec3",
+      "launchpad": "pumpswap",
+      "liquidity": 78033,
+      "volume24hUsd": 4729,
+      "createdAt": "2026-12-06T11:22:06Z"
+    },
+    {
+      "name": "XGHOST / SOL",
+      "address": "Qbi8FDXnkAb1DDtPs4a7taFi5d68nxdPqnXzahMVjsf",
+      "launchpad": "pumpswap",
+      "liquidity": 73734,
+      "volume24hUsd": 8985,
+      "createdAt": "2026-12-06T11:15:55Z"
+    },
+    {
+      "name": "SAH / SOL",
+      "address": "LLBUp4TAEYNZumJgP5oUVQMYPsqt4snC6zruqJTSZQs",
+      "launchpad": "pump-fun",
+      "liquidity": 42756,
+      "volume24hUsd": 1772,
+      "createdAt": "2026-12-06T11:15:08Z"
+    },
+    {
+      "name": "miao / SOL",
+      "address": "GpksDd877qHTVgH6A14gXjd4ACqrw8nMQdbvjciA3eh",
+      "launchpad": "pumpswap",
+      "liquidity": 24968,
+      "volume24hUsd": 3732,
+      "createdAt": "2026-12-06T11:33:27Z"
+    },
+    {
+      "name": "Tweet / SOL",
+      "address": "DhtXURsUB1AvxJ6M8cmR8j59xLXZy9EPWDqkdBtEUeh6",
+      "launchpad": "meteora-dbc",
+      "liquidity": 23450,
+      "volume24hUsd": 776,
+      "createdAt": "2026-12-06T11:15:32Z"
+    },
+    {
+      "name": "김워잭 / SOL",
+      "address": "Ea9nuwPGxf5XbUUvvcLdiom8tPLimpVVTmdcyCFtj9bi",
+      "launchpad": "meteora-dbc",
+      "liquidity": 23176,
+      "volume24hUsd": 711,
+      "createdAt": "2026-12-06T11:21:02Z"
+    }
+  ],
+  "videoScript": [
+    {
+      "time": "00:00-00:08",
+      "label": "Hook",
+      "text": "SOL is at $59.96, +5.1% on the day. Here is the Solana market in sixty seconds."
+    },
+    {
+      "time": "00:08-00:20",
+      "label": "Market",
+      "text": "Total crypto market cap is $1.66T, -2.9% over 24 hours. Solana is 2.14 percent of it, with a market cap of $35.56B."
+    },
+    {
+      "time": "00:20-00:35",
+      "label": "Movers",
+      "text": "Biggest gainer in the tracked Solana universe: Meteora at +24.7%, now $0.1679. Biggest decliner: Hivemapper at -37.5%."
+    },
+    {
+      "time": "00:35-00:50",
+      "label": "New launches",
+      "text": "On the launchpads, 6 freshly created pools in the current sample. Deepest is GILBOOT / SOL on pumpswap with $78.0K of liquidity."
+    },
+    {
+      "time": "00:50-01:00",
+      "label": "Close",
+      "text": "That is the Solana daily for 2026-12-06. All figures from the CoinGecko API — survival curves, sector rotation and treasury cost basis are on the dashboard."
+    }
+  ],
+  "xThread": [
+    "Solana daily — 2026-12-06\n\nSOL $59.96 (+5.1%)\nTotal market cap $1.66T (-2.9%)\nSOL dominance 2.14%\n\nBreakdown below.",
+    "Gainers (24h, tracked Solana universe):\n\n$MET +24.7% — $0.1679\n$USELESS +16.7% — $0.0820\n$RAY +14.7% — $1.22\n$SWARMS +13.8% — $5.61e-3\n$JUP +12.2% — $0.2057",
+    "Decliners (24h):\n\n$HONEY -37.5% — $5.64e-5\n$KMNO -3.1% — $0.0189\n$GRASS -3.0% — $0.2483\n$JTO -1.3% — $0.1582\n$SANC -1.1% — $0.0467",
+    "New pools in the current sample:\n\nGILBOOT / SOL — $78.0K liq (pumpswap)\nXGHOST / SOL — $73.7K liq (pumpswap)\nSAH / SOL — $42.8K liq (pump-fun)\nmiao / SOL — $25.0K liq (pumpswap)\n\nMost new pools lose their liquidity within hours. The dashboard tracks which ones do not.",
+    "Tracked Solana universe: $8.60B.\n\nEvery number here comes from the CoinGecko API, generated from the day's data with no hand-written commentary.\n\nData: @coingecko_api"
+  ],
+  "generator": "Generated deterministically from the day's CoinGecko figures — same data in, same copy out. No model call, and no claims about causation."
+}

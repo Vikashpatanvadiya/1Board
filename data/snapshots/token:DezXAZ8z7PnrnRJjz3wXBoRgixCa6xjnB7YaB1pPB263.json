@@ -1,0 +1,64 @@
+{
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "coinId": "bonk",
+  "name": "Bonk",
+  "symbol": "BONK",
+  "logoUrl": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+  "priceUsd": 0.00000188,
+  "change24h": 0.67186,
+  "marketCap": 165840526,
+  "fdv": 165840526,
+  "volume24h": 13458754,
+  "liquidityUsd": 29369779.9193,
+  "primaryPoolCreatedAt": "2024-07-18T12:35:41Z",
+  "tokenFirstSeen": null,
+  "verdict": "unknown",
+  "rankScore": 27.88087,
+  "survival": {
+    "score": null,
+    "liquidityRetention": null,
+    "holderGrowthNorm": null,
+    "ageFactor": 1,
+    "volumeRetention": null,
+    "status": "insufficient_data",
+    "reasons": [
+      "Primary pool created Jul 18, 2024.",
+      "Not in cohort tracker — the survival study only tracks pools captured since tracking began.",
+      "Liquidity retention cannot be measured without an initial snapshot. Score: not applicable."
+    ]
+  },
+  "concentration": {
+    "top10Pct": 0.40397099999999997,
+    "top50Pct": 0.40397099999999997,
+    "lpWalletPct": null,
+    "holderCount": 1015312,
+    "risk": "medium"
+  },
+  "deployer": {
+    "address": null,
+    "priorLaunches": 0,
+    "survivors": 0,
+    "deadWithin7d": 0,
+    "unverified": 0,
+    "trustRatio": null,
+    "status": "known",
+    "reason": "Mint authority is revoked (immutable supply). Deployer wallet lookup was inconclusive, but revoked authority is a positive trust signal."
+  },
+  "washFlags": {
+    "volumeOverLiquidity": false,
+    "volumeSpike": false,
+    "volumeToMcap": false,
+    "details": []
+  },
+  "headline": "Insufficient data to issue a verdict. This is not a warning — it means we cannot yet assess this token.",
+  "sector": "Meme",
+  "sources": [
+    "/coins/solana/contract/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools (all pages)",
+    "helius-rpc-mint-info",
+    "holder-data",
+    "deployer-history"
+  ],
+  "generatedAt": "2026-12-11T18:29:10.290Z",
+  "stale": false
+}

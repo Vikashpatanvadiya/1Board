@@ -1,0 +1,62 @@
+{
+  "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+  "coinId": "tether",
+  "name": "Tether",
+  "symbol": "USDT",
+  "logoUrl": "https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661",
+  "priceUsd": 0.999588,
+  "change24h": -0.01559,
+  "marketCap": 171823045671,
+  "fdv": 177287759552,
+  "volume24h": 41903628989,
+  "liquidityUsd": 4357455843.638498,
+  "verdict": "unknown",
+  "rankScore": 21.60412,
+  "survival": {
+    "score": null,
+    "liquidityRetention": null,
+    "holderGrowthNorm": null,
+    "ageFactor": 0.00043485956790123456,
+    "volumeRetention": null,
+    "status": "insufficient_data",
+    "reasons": [
+      "Primary pool created Dec 11, 2026.",
+      "Not in cohort tracker — the survival study only tracks pools captured since tracking began.",
+      "Liquidity retention cannot be measured without an initial snapshot. Score: not applicable."
+    ]
+  },
+  "concentration": {
+    "top10Pct": 0.613196,
+    "top50Pct": 0.613196,
+    "lpWalletPct": null,
+    "holderCount": 2955899,
+    "risk": "high"
+  },
+  "deployer": {
+    "address": "2Qy2bpjK1kj8whw1CzBL62X2qAzubPaMotBrJiKAEWFv",
+    "priorLaunches": 0,
+    "survivors": 0,
+    "deadWithin7d": 0,
+    "unverified": 0,
+    "trustRatio": null,
+    "status": "first_launch",
+    "reason": "First launch by this deployer. No history to judge."
+  },
+  "washFlags": {
+    "volumeOverLiquidity": false,
+    "volumeSpike": false,
+    "volumeToMcap": false,
+    "details": []
+  },
+  "headline": "Insufficient data to issue a verdict. This is not a warning — it means we cannot yet assess this token.",
+  "sector": "Stablecoin",
+  "sources": [
+    "/coins/solana/contract/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+    "/onchain/networks/solana/tokens/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB/pools (all pages)",
+    "helius-rpc-mint-info",
+    "holder-data",
+    "deployer-history"
+  ],
+  "generatedAt": "2026-12-11T13:00:48.610Z",
+  "stale": false
+}

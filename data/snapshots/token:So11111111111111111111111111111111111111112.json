@@ -1,0 +1,64 @@
+{
+  "mint": "So11111111111111111111111111111111111111112",
+  "coinId": "wrapped-solana",
+  "name": "Wrapped SOL",
+  "symbol": "WSOL",
+  "logoUrl": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+  "priceUsd": 57.23,
+  "change24h": -0.11325,
+  "marketCap": 805092052,
+  "fdv": 805092052,
+  "volume24h": 162531493,
+  "liquidityUsd": 6911925473.733103,
+  "primaryPoolCreatedAt": "2026-12-05T21:51:01Z",
+  "tokenFirstSeen": null,
+  "verdict": "unknown",
+  "rankScore": 22.142380000000003,
+  "survival": {
+    "score": null,
+    "liquidityRetention": null,
+    "holderGrowthNorm": null,
+    "ageFactor": 0.2870600354938272,
+    "volumeRetention": null,
+    "status": "insufficient_data",
+    "reasons": [
+      "Primary pool created Dec 6, 2026.",
+      "Not in cohort tracker — the survival study only tracks pools captured since tracking began.",
+      "Liquidity retention cannot be measured without an initial snapshot. Score: not applicable."
+    ]
+  },
+  "concentration": {
+    "top10Pct": 0.5952539999999998,
+    "top50Pct": 0.5952539999999998,
+    "lpWalletPct": 0.30006499999999997,
+    "holderCount": 3931215,
+    "risk": "high"
+  },
+  "deployer": {
+    "address": "AqH29mZfQFgRpfwaPoTMWSKJ5kqauoc1FwVBRksZyQrt",
+    "priorLaunches": 0,
+    "survivors": 0,
+    "deadWithin7d": 0,
+    "unverified": 0,
+    "trustRatio": null,
+    "status": "known",
+    "reason": "Deployer authority: AqH29m…sZyQrt. No prior launches found in DAS index — history may be incomplete for this authority type."
+  },
+  "washFlags": {
+    "volumeOverLiquidity": false,
+    "volumeSpike": false,
+    "volumeToMcap": false,
+    "details": []
+  },
+  "headline": "Insufficient data to issue a verdict. This is not a warning — it means we cannot yet assess this token.",
+  "sector": "Wrapped",
+  "sources": [
+    "/coins/solana/contract/So11111111111111111111111111111111111111112",
+    "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools (all pages)",
+    "helius-rpc-mint-info",
+    "holder-data",
+    "deployer-history"
+  ],
+  "generatedAt": "2026-12-14T12:32:02.033Z",
+  "stale": false
+}

@@ -1,0 +1,305 @@
+{
+  "capturedAt": "2026-12-12T12:30:39.223Z",
+  "coins": [
+    {
+      "id": "hacked",
+      "symbol": "HACKED",
+      "name": "hacked",
+      "activatedAt": "2026-12-12T07:35:22.000Z"
+    },
+    {
+      "id": "unidroid",
+      "symbol": "SN131",
+      "name": "Unidroid",
+      "activatedAt": "2026-12-12T07:32:37.000Z"
+    },
+    {
+      "id": "merkle",
+      "symbol": "MERKLE",
+      "name": "Merkle",
+      "activatedAt": "2026-12-12T07:26:42.000Z"
+    },
+    {
+      "id": "kompyutah",
+      "symbol": "KOMP",
+      "name": "Kompyutah",
+      "activatedAt": "2026-12-12T07:24:24.000Z"
+    },
+    {
+      "id": "quantum-pepe",
+      "symbol": "QEPE",
+      "name": "Quantum Pepe",
+      "activatedAt": "2026-12-11T07:41:18.000Z"
+    },
+    {
+      "id": "hooja-2",
+      "symbol": "HOOJA",
+      "name": "Hooja",
+      "activatedAt": "2026-12-11T06:52:51.000Z"
+    },
+    {
+      "id": "costco-bstocks-tokenized-stock",
+      "symbol": "COSTB",
+      "name": "Costco (bStocks Tokenized Stock)",
+      "activatedAt": "2026-12-11T06:08:39.000Z"
+    },
+    {
+      "id": "xiaomi-bstocks-tokenized-stock",
+      "symbol": "XIAOMIB",
+      "name": "Xiaomi (bStocks Tokenized Stock)",
+      "activatedAt": "2026-12-11T06:03:02.000Z"
+    },
+    {
+      "id": "zhongji-innolight-bstocks-tokenized-stock",
+      "symbol": "ZHONGJIB",
+      "name": "Zhongji Innolight (bStocks Tokenized Stock)",
+      "activatedAt": "2026-12-11T05:54:48.000Z"
+    },
+    {
+      "id": "realfi-usdrf-ethereum",
+      "symbol": "USDRF",
+      "name": "RealFi USDrf (Ethereum)",
+      "activatedAt": "2026-12-11T05:03:14.000Z"
+    },
+    {
+      "id": "the-fold",
+      "symbol": "FOLD",
+      "name": "The Fold",
+      "activatedAt": "2026-12-11T04:52:00.000Z"
+    },
+    {
+      "id": "meme-man-3",
+      "symbol": "MEMEMAN",
+      "name": "Meme Man",
+      "activatedAt": "2026-12-11T04:41:51.000Z"
+    },
+    {
+      "id": "polybear",
+      "symbol": "POLYBEAR",
+      "name": "POLYBEAR",
+      "activatedAt": "2026-12-11T03:45:52.000Z"
+    },
+    {
+      "id": "quanthereum",
+      "symbol": "QTH",
+      "name": "Quanthereum",
+      "activatedAt": "2026-12-11T03:29:27.000Z"
+    },
+    {
+      "id": "lean-directory",
+      "symbol": "LDR",
+      "name": "Lean Directory",
+      "activatedAt": "2026-12-10T02:57:45.000Z"
+    },
+    {
+      "id": "clawde",
+      "symbol": "CLAWDE",
+      "name": "CLAWDE",
+      "activatedAt": "2026-12-10T02:54:18.000Z"
+    },
+    {
+      "id": "twostrangers",
+      "symbol": "TWO",
+      "name": "TwoStrangers",
+      "activatedAt": "2026-12-10T02:49:09.000Z"
+    },
+    {
+      "id": "doordash-robinhood-token",
+      "symbol": "DASH",
+      "name": "DoorDash • Robinhood Token",
+      "activatedAt": "2026-12-09T19:33:24.000Z"
+    },
+    {
+      "id": "domino-s-pizza-robinhood-token",
+      "symbol": "DPZ",
+      "name": "Domino's Pizza • Robinhood Token",
+      "activatedAt": "2026-12-09T19:33:00.000Z"
+    },
+    {
+      "id": "starbucks-robinhood-token",
+      "symbol": "SBUX",
+      "name": "Starbucks • Robinhood Token",
+      "activatedAt": "2026-12-09T19:32:50.000Z"
+    },
+    {
+      "id": "coca-cola-robinhood-token",
+      "symbol": "KO",
+      "name": "Coca-Cola • Robinhood Token",
+      "activatedAt": "2026-12-09T19:32:22.000Z"
+    },
+    {
+      "id": "pepsico-robinhood-token",
+      "symbol": "PEP",
+      "name": "PepsiCo • Robinhood Token",
+      "activatedAt": "2026-12-09T19:31:18.000Z"
+    },
+    {
+      "id": "bjustcoin-2",
+      "symbol": "BJC",
+      "name": "BJustCoin",
+      "activatedAt": "2026-12-09T19:05:25.000Z"
+    },
+    {
+      "id": "atlantis-usd",
+      "symbol": "USDA",
+      "name": "Atlantis USD",
+      "activatedAt": "2026-12-09T12:49:52.000Z"
+    },
+    {
+      "id": "hydro-staked-atom",
+      "symbol": "HATOM",
+      "name": "Hydro Staked ATOM",
+      "activatedAt": "2026-12-09T10:31:25.000Z"
+    },
+    {
+      "id": "saturn",
+      "symbol": "STRN",
+      "name": "Saturn",
+      "activatedAt": "2026-12-09T03:31:32.000Z"
+    },
+    {
+      "id": "inscriboor",
+      "symbol": "INSCRIBOOR",
+      "name": "INSCRIBOOR",
+      "activatedAt": "2026-12-09T01:49:44.000Z"
+    },
+    {
+      "id": "laura-sats",
+      "symbol": "LAURA",
+      "name": "Laura Sats",
+      "activatedAt": "2026-12-09T01:44:17.000Z"
+    },
+    {
+      "id": "op_cat",
+      "symbol": "OPCAT",
+      "name": "OP_CAT",
+      "activatedAt": "2026-12-09T01:42:01.000Z"
+    },
+    {
+      "id": "burncoin-4",
+      "symbol": "BURN",
+      "name": "burncoin",
+      "activatedAt": "2026-12-09T01:37:27.000Z"
+    },
+    {
+      "id": "papr",
+      "symbol": "PAPR",
+      "name": "PAPR",
+      "activatedAt": "2026-12-09T01:33:43.000Z"
+    },
+    {
+      "id": "hydra-5",
+      "symbol": "HYDRA",
+      "name": "Hydra",
+      "activatedAt": "2026-12-09T01:31:58.000Z"
+    },
+    {
+      "id": "hermes-4",
+      "symbol": "HERMES",
+      "name": "Hermes",
+      "activatedAt": "2026-12-09T01:27:14.000Z"
+    },
+    {
+      "id": "elytrenches",
+      "symbol": "ELYT",
+      "name": "ElyTrenches",
+      "activatedAt": "2026-12-09T01:24:18.000Z"
+    },
+    {
+      "id": "asian-lives-matter",
+      "symbol": "ALM",
+      "name": "Asian Lives Matter",
+      "activatedAt": "2026-12-09T01:22:00.000Z"
+    },
+    {
+      "id": "mortise",
+      "symbol": "MORTISE",
+      "name": "Mortise",
+      "activatedAt": "2026-12-08T13:28:43.000Z"
+    },
+    {
+      "id": "etchy",
+      "symbol": "ETCHY",
+      "name": "Etchy",
+      "activatedAt": "2026-12-08T13:27:45.000Z"
+    },
+    {
+      "id": "justice-for-liang-jie-cai",
+      "symbol": "LIANG",
+      "name": "Justice for Liang Jie Cai",
+      "activatedAt": "2026-12-08T13:23:15.000Z"
+    },
+    {
+      "id": "justice-for-poppy",
+      "symbol": "POPPY",
+      "name": "Justice For Poppy",
+      "activatedAt": "2026-12-08T13:17:46.000Z"
+    },
+    {
+      "id": "suzy",
+      "symbol": "SUZY",
+      "name": "หมูชาซู",
+      "activatedAt": "2026-12-07T14:15:10.000Z"
+    },
+    {
+      "id": "mint-desk",
+      "symbol": "MINT",
+      "name": "Mint Desk",
+      "activatedAt": "2026-12-07T10:16:12.000Z"
+    },
+    {
+      "id": "singularity-foundation",
+      "symbol": "SFSI",
+      "name": "Singularity Foundation",
+      "activatedAt": "2026-12-07T09:25:41.000Z"
+    },
+    {
+      "id": "qubyt",
+      "symbol": "QBYT",
+      "name": "Qubyt",
+      "activatedAt": "2026-12-07T07:46:27.000Z"
+    },
+    {
+      "id": "bopzop",
+      "symbol": "BOPZOP",
+      "name": "bopzop",
+      "activatedAt": "2026-12-07T07:44:02.000Z"
+    },
+    {
+      "id": "blip",
+      "symbol": "BLIP",
+      "name": "Blip",
+      "activatedAt": "2026-12-07T07:31:16.000Z"
+    },
+    {
+      "id": "lumen-2",
+      "symbol": "LMN",
+      "name": "Lumen",
+      "activatedAt": "2026-12-07T07:25:29.000Z"
+    },
+    {
+      "id": "wellbian",
+      "symbol": "WLBN",
+      "name": "Wellbian",
+      "activatedAt": "2026-12-06T17:21:44.000Z"
+    },
+    {
+      "id": "forevers",
+      "symbol": "FRVRS",
+      "name": "FOREVERS",
+      "activatedAt": "2026-12-06T17:14:41.000Z"
+    },
+    {
+      "id": "sigil",
+      "symbol": "SIGIL",
+      "name": "Sigil",
+      "activatedAt": "2026-12-06T17:05:15.000Z"
+    },
+    {
+      "id": "hokori",
+      "symbol": "HKR",
+      "name": "HOKORI",
+      "activatedAt": "2026-12-06T08:17:38.000Z"
+    }
+  ]
+}

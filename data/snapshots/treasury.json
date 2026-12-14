@@ -1,0 +1,5661 @@
+{
+  "meta": {
+    "capturedAt": "2026-12-14T11:45:20.974Z",
+    "coins": [
+      {
+        "coinId": "solana",
+        "coin": "SOL",
+        "price": 57.13,
+        "totalHoldings": 18822495.38,
+        "totalValueUsd": 1075769120.665588,
+        "marketCapDominance": 3.17,
+        "companyCount": 24
+      },
+      {
+        "coinId": "bitcoin",
+        "coin": "BTC",
+        "price": 46781,
+        "totalHoldings": 1281217.6702070658,
+        "totalValueUsd": 59950824986.19839,
+        "marketCapDominance": 6.1,
+        "companyCount": 181
+      },
+      {
+        "coinId": "ethereum",
+        "coin": "ETH",
+        "price": 1450.34,
+        "totalHoldings": 8149577.229976,
+        "totalValueUsd": 11825056302.278503,
+        "marketCapDominance": 6.66,
+        "companyCount": 35
+      }
+    ],
+    "entityCount": 194,
+    "withCostBasis": 102,
+    "methodology": "Holdings, cost basis and supply share come from CoinGecko's public treasury endpoints for SOL, BTC and ETH. Risk is expressed as a break-even price (cost basis / units) and the drawdown buffer to it, using only CoinGecko data — no equity market caps are mixed in. Companies reporting no entry value are marked unknown and left out of P&L totals."
+  },
+  "entities": [
+    {
+      "id": "galaxy-digital-holdings-ltd",
+      "name": "Galaxy Digital Holdings Ltd",
+      "ticker": "GLXY.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 21084,
+          "price": 46781,
+          "value": 986563972.2286403,
+          "costBasis": 1307858000,
+          "breakEvenPrice": 62030.82906469361,
+          "pnl": -321294027.7713597,
+          "pnlPct": -24.566430588898772,
+          "supplyPct": 0.1
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 97764,
+          "price": 1450.34,
+          "value": 141855800.82408276,
+          "costBasis": 158183000,
+          "breakEvenPrice": 1618.0086739495111,
+          "pnl": -16327199.175917238,
+          "pnlPct": -10.321715466211437,
+          "supplyPct": 0.08
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 760835,
+          "price": 57.13,
+          "value": 43484287.41235279,
+          "costBasis": 96870000,
+          "breakEvenPrice": 127.3206411376974,
+          "pnl": -53385712.58764721,
+          "pnlPct": -55.110676770565924,
+          "supplyPct": 0.128
+        }
+      ],
+      "totalValue": 1171904060.465076,
+      "totalCostBasis": 1562911000,
+      "unrealizedPnl": -391006939.53492403,
+      "pnlPct": -25.01786343143813,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "forward-industries",
+      "name": "Forward Industries",
+      "ticker": "FWDI.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 8727694,
+          "price": 57.13,
+          "value": 498817160.5447528,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 1.468
+        }
+      ],
+      "totalValue": 498817160.5447528,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "SOL",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "bitgo-holdings",
+      "name": "BitGo Holdings",
+      "ticker": "BTGO.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 3854,
+          "price": 46781,
+          "value": 180336631.99436444,
+          "costBasis": 257424000,
+          "breakEvenPrice": 66793.98028022834,
+          "pnl": -77087368.00563556,
+          "pnlPct": -29.94568028064033,
+          "supplyPct": 0.018
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 318375,
+          "price": 57.13,
+          "value": 18196205.491214022,
+          "costBasis": 34833000,
+          "breakEvenPrice": 109.40871613663133,
+          "pnl": -16636794.508785978,
+          "pnlPct": -47.761589609812475,
+          "supplyPct": 0.054
+        }
+      ],
+      "totalValue": 198532837.48557848,
+      "totalCostBasis": 292257000,
+      "unrealizedPnl": -93724162.51442152,
+      "pnlPct": -32.06909073672197,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "defi-development-corp",
+      "name": "DeFi Development Corp.",
+      "ticker": "DFDV.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 2600948,
+          "price": 57.13,
+          "value": 148652954.1577138,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.438
+        }
+      ],
+      "totalValue": 148652954.1577138,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "SOL",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "defi-technologies",
+      "name": "DeFi Technologies",
+      "ticker": "DEFI.NE",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 2596.9563,
+          "price": 46781,
+          "value": 121516957.07798295,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.012
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 61000,
+          "price": 57.13,
+          "value": 3486355.8224234167,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.01
+        }
+      ],
+      "totalValue": 125003312.90040636,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "upexi",
+      "name": "Upexi",
+      "ticker": "UPXI.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 2173204,
+          "price": 57.13,
+          "value": 124205941.29039113,
+          "costBasis": 325341218,
+          "breakEvenPrice": 149.7057883199184,
+          "pnl": -201135276.70960885,
+          "pnlPct": -61.8228695232858,
+          "supplyPct": 0.366
+        }
+      ],
+      "totalValue": 124205941.29039113,
+      "totalCostBasis": 325341218,
+      "unrealizedPnl": -201135276.70960885,
+      "pnlPct": -61.8228695232858,
+      "primaryCoin": "SOL",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "solana-company",
+      "name": "Solana Company",
+      "ticker": "HSDT.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 2064717,
+          "price": 57.13,
+          "value": 118005543.19027229,
+          "costBasis": 455149000,
+          "breakEvenPrice": 220.44134862065843,
+          "pnl": -337143456.8097277,
+          "pnlPct": -74.07320609508704,
+          "supplyPct": 0.347
+        }
+      ],
+      "totalValue": 118005543.19027229,
+      "totalCostBasis": 455149000,
+      "unrealizedPnl": -337143456.8097277,
+      "pnlPct": -74.07320609508704,
+      "primaryCoin": "SOL",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "yueda-digital-holding",
+      "name": "Yueda Digital Holding",
+      "ticker": "YDKG.US",
+      "country": "KY",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 749965,
+          "price": 57.13,
+          "value": 42863030.23547177,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.126
+        },
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 819.07,
+          "price": 46781,
+          "value": 38325979.54530983,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.004
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 19928.91,
+          "price": 1450.34,
+          "value": 28916896.685907606,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.016
+        }
+      ],
+      "totalValue": 110105906.4666892,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "SOL",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "phoenix-group-plc",
+      "name": "Phoenix Group PLC",
+      "ticker": "PHX.AD",
+      "country": "AE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 641,
+          "price": 46781,
+          "value": 29993715.907729007,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.003
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 508074,
+          "price": 57.13,
+          "value": 29038143.411835328,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.085
+        }
+      ],
+      "totalValue": 59031859.319564335,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "exodus-movement",
+      "name": "Exodus Movement",
+      "ticker": "EXOD.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 656,
+          "price": 46781,
+          "value": 30695596.935210966,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.003
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 1433,
+          "price": 1450.34,
+          "value": 2079286.4713075426,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 20673,
+          "price": 57.13,
+          "value": 1181531.7035567097,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 33956415.11007522,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "sol-strategies",
+      "name": "SOL Strategies",
+      "ticker": "HODL.CN",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 533040,
+          "price": 57.13,
+          "value": 30465034.550566852,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.09
+        }
+      ],
+      "totalValue": 30465034.550566852,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "SOL",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "neptune-digital-assets",
+      "name": "Neptune Digital Assets",
+      "ticker": "NDA.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 417,
+          "price": 46781,
+          "value": 19512292.563998435,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.002
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 33312,
+          "price": 57.13,
+          "value": 1903893.199288014,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.006
+        }
+      ],
+      "totalValue": 21416185.76328645,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "digitalx",
+      "name": "DigitalX",
+      "ticker": "DCC.AX",
+      "country": "AU",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 284,
+          "price": 46781,
+          "value": 13288947.453658406,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 20423,
+          "price": 57.13,
+          "value": 1167243.3600221875,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 14456190.813680593,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "the-brooker-group",
+      "name": "The Brooker Group",
+      "ticker": "BTC.BK",
+      "country": "TH",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 164.7,
+          "price": 46781,
+          "value": 7706653.681751899,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 1444.2,
+          "price": 1450.34,
+          "value": 2095537.698438488,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 14706,
+          "price": 57.13,
+          "value": 840497.5200747339,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 10642688.900265122,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "lion-group-holding",
+      "name": "Lion Group Holding",
+      "ticker": "LGHL.US",
+      "country": "SG",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 88.49,
+          "price": 46781,
+          "value": 4140630.1414585644,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 10820,
+          "price": 57.13,
+          "value": 618399.5081741208,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 4759029.649632685,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "kidz-ai-inc-formerly-classover-holdings",
+      "name": "KIDZ AI Inc (formerly Classover Holdings)",
+      "ticker": "KIDZ.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 57793,
+          "price": 57.13,
+          "value": 3303064.951562566,
+          "costBasis": 8550000,
+          "breakEvenPrice": 147.94179225857803,
+          "pnl": -5246935.048437433,
+          "pnlPct": -61.36766138523314,
+          "supplyPct": 0.01
+        }
+      ],
+      "totalValue": 3303064.951562566,
+      "totalCostBasis": 8550000,
+      "unrealizedPnl": -5246935.048437433,
+      "pnlPct": -61.36766138523314,
+      "primaryCoin": "SOL",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "linekong-interactive-group-co-ltd",
+      "name": "Linekong Interactive Group Co., Ltd",
+      "ticker": "8267.HK",
+      "country": "CN",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 44.2,
+          "price": 46781,
+          "value": 2068209.4276468365,
+          "costBasis": 1240000.06,
+          "breakEvenPrice": 28054.3,
+          "pnl": 828209.3676468364,
+          "pnlPct": 66.79107480420899,
+          "supplyPct": 0
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 18205,
+          "price": 57.13,
+          "value": 1040477.1761839066,
+          "costBasis": 3003825,
+          "breakEvenPrice": 165,
+          "pnl": -1963347.8238160934,
+          "pnlPct": -65.36159143146133,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 3108686.603830743,
+      "totalCostBasis": 4243825.0600000005,
+      "unrealizedPnl": -1135138.4561692574,
+      "pnlPct": -26.74800304254901,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "wize-inc-formerly-mobcast-holdings-inc",
+      "name": "WIZE Inc (formerly Mobcast Holdings Inc.)",
+      "ticker": "3664.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 50811.67,
+          "price": 57.13,
+          "value": 2904058.3860911024,
+          "costBasis": 5796190.66,
+          "breakEvenPrice": 114.0720362074303,
+          "pnl": -2892132.273908898,
+          "pnlPct": -49.89712111900918,
+          "supplyPct": 0.009
+        }
+      ],
+      "totalValue": 2904058.3860911024,
+      "totalCostBasis": 5796190.66,
+      "unrealizedPnl": -2892132.273908898,
+      "pnlPct": -49.89712111900918,
+      "primaryCoin": "SOL",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "solai-limited-formerly-bit-mining",
+      "name": "SOLAI Limited (formerly BIT Mining)",
+      "ticker": "SLAI.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 44412,
+          "price": 57.13,
+          "value": 2538295.6522207996,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.007
+        }
+      ],
+      "totalValue": 2538295.6522207996,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "SOL",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "torrent-capital",
+      "name": "Torrent Capital",
+      "ticker": "TORR.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 40039,
+          "price": 57.13,
+          "value": 2288363.9471149375,
+          "costBasis": 6483925.95,
+          "breakEvenPrice": 161.94025699942557,
+          "pnl": -4195562.002885062,
+          "pnlPct": -64.70712397455839,
+          "supplyPct": 0.007
+        }
+      ],
+      "totalValue": 2288363.9471149375,
+      "totalCostBasis": 6483925.95,
+      "unrealizedPnl": -4195562.002885062,
+      "pnlPct": -64.70712397455839,
+      "primaryCoin": "SOL",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "devvstream",
+      "name": "DevvStream",
+      "ticker": "DEVS",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 22.229,
+          "price": 46781,
+          "value": 1040140.890659763,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 12127.64,
+          "price": 57.13,
+          "value": 693135.5463320513,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 1733276.4369918143,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "pioneer-ai-foundry-inc",
+      "name": "Pioneer AI Foundry Inc",
+      "ticker": "JPEG.NE",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 5.03,
+          "price": 46781,
+          "value": 235364.10454894995,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        },
+        {
+          "coin": "SOL",
+          "coinId": "solana",
+          "amount": 1321.0700000000002,
+          "price": 57.13,
+          "value": 75503.60797260498,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 310867.7125215549,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "strategy",
+      "name": "Strategy",
+      "ticker": "MSTR.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 853000,
+          "price": 46781,
+          "value": 39913634429.474014,
+          "costBasis": 64323142680,
+          "breakEvenPrice": 75408.13913247362,
+          "pnl": -24409508250.525986,
+          "pnlPct": -37.94825195646984,
+          "supplyPct": 4.062
+        }
+      ],
+      "totalValue": 39913634429.474014,
+      "totalCostBasis": 64323142680,
+      "unrealizedPnl": -24409508250.525986,
+      "pnlPct": -37.94825195646984,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "bitmine-immersion",
+      "name": "BitMine Immersion",
+      "ticker": "BMNR.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 6101827,
+          "price": 1450.34,
+          "value": 8853765758.101248,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 4.989
+        },
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 198,
+          "price": 46781,
+          "value": 9264829.562761847,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 8863030587.66401,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "strive",
+      "name": "Strive",
+      "ticker": "ASST.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 44210,
+          "price": 46781,
+          "value": 2068677348.3318245,
+          "costBasis": 3844856204,
+          "breakEvenPrice": 86968.02090024881,
+          "pnl": -1776178855.6681755,
+          "pnlPct": -46.196236255086106,
+          "supplyPct": 0.211
+        }
+      ],
+      "totalValue": 2068677348.3318245,
+      "totalCostBasis": 3844856204,
+      "unrealizedPnl": -1776178855.6681755,
+      "pnlPct": -46.196236255086106,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "twenty-one-capital",
+      "name": "Twenty One Capital",
+      "ticker": "XXI.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 44035.14,
+          "price": 46781,
+          "value": 2060495287.2341247,
+          "costBasis": 3722815219.3832,
+          "breakEvenPrice": 84541.91855375502,
+          "pnl": -1662319932.1490755,
+          "pnlPct": -44.65222779508488,
+          "supplyPct": 0.21
+        }
+      ],
+      "totalValue": 2060495287.2341247,
+      "totalCostBasis": 3722815219.3832,
+      "unrealizedPnl": -1662319932.1490755,
+      "pnlPct": -44.65222779508488,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "metaplanet",
+      "name": "Metaplanet",
+      "ticker": "3350.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 44000,
+          "price": 46781,
+          "value": 2058851013.947077,
+          "costBasis": 3896249023.48,
+          "breakEvenPrice": 88551.11417,
+          "pnl": -1837398009.532923,
+          "pnlPct": -47.15812563468595,
+          "supplyPct": 0.21
+        }
+      ],
+      "totalValue": 2058851013.947077,
+      "totalCostBasis": 3896249023.48,
+      "unrealizedPnl": -1837398009.532923,
+      "pnlPct": -47.15812563468595,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "bitcoin-standard-treasury-company",
+      "name": "Bitcoin Standard Treasury Company",
+      "ticker": "CEPO.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 30021,
+          "price": 46781,
+          "value": 1404744688.402391,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.143
+        }
+      ],
+      "totalValue": 1404744688.402391,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "sharplink",
+      "name": "SharpLink",
+      "ticker": "SBET.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 888938,
+          "price": 1450.34,
+          "value": 1289851191.3685863,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.727
+        }
+      ],
+      "totalValue": 1289851191.3685863,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "bullish",
+      "name": "Bullish",
+      "ticker": "BLSH.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 23800,
+          "price": 46781,
+          "value": 1113651230.2713735,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.113
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 11600,
+          "price": 1450.34,
+          "value": 16831628.099907532,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.009
+        }
+      ],
+      "totalValue": 1130482858.3712811,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "coinbase-global",
+      "name": "Coinbase Global",
+      "ticker": "COIN.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 17954,
+          "price": 46781,
+          "value": 840104797.827405,
+          "costBasis": 1258890000,
+          "breakEvenPrice": 70117.52255764732,
+          "pnl": -418785202.172595,
+          "pnlPct": -33.26622676902629,
+          "supplyPct": 0.085
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 152649,
+          "price": 1450.34,
+          "value": 221494068.77782628,
+          "costBasis": 346292000,
+          "breakEvenPrice": 2268.550727485932,
+          "pnl": -124797931.22217372,
+          "pnlPct": -36.03835237954493,
+          "supplyPct": 0.125
+        }
+      ],
+      "totalValue": 1061598866.6052313,
+      "totalCostBasis": 1605182000,
+      "unrealizedPnl": -543583133.3947687,
+      "pnlPct": -33.86426793938436,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "mara-holdings",
+      "name": "MARA Holdings",
+      "ticker": "MARA.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 20415,
+          "price": 46781,
+          "value": 955260078.4029449,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.097
+        }
+      ],
+      "totalValue": 955260078.4029449,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "space-exploration-technologies-corp",
+      "name": "Space Exploration Technologies Corp.",
+      "ticker": "SPCX",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 18712,
+          "price": 46781,
+          "value": 875573185.7494932,
+          "costBasis": 661000000,
+          "breakEvenPrice": 35324.92518170158,
+          "pnl": 214573185.74949324,
+          "pnlPct": 32.46190404682197,
+          "supplyPct": 0.089
+        }
+      ],
+      "totalValue": 875573185.7494932,
+      "totalCostBasis": 661000000,
+      "unrealizedPnl": 214573185.74949324,
+      "pnlPct": 32.46190404682197,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "the-ether-machine",
+      "name": "The Ether Machine",
+      "ticker": "ETHM.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 496712,
+          "price": 1450.34,
+          "value": 720730315.2380406,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.406
+        }
+      ],
+      "totalValue": 720730315.2380406,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "hut-8-mining-corp",
+      "name": "Hut 8 Mining Corp",
+      "ticker": "HUT.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 13696,
+          "price": 46781,
+          "value": 640864170.1595265,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.065
+        }
+      ],
+      "totalValue": 640864170.1595265,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "cleanspark",
+      "name": "CleanSpark",
+      "ticker": "CLSK.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 13470,
+          "price": 46781,
+          "value": 630289162.6787983,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.064
+        }
+      ],
+      "totalValue": 630289162.6787983,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "ticker": "TSLA.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 11509,
+          "price": 46781,
+          "value": 538529916.3526571,
+          "costBasis": 386000000,
+          "breakEvenPrice": 33538.96950212877,
+          "pnl": 152529916.35265708,
+          "pnlPct": 39.51552237115468,
+          "supplyPct": 0.055
+        }
+      ],
+      "totalValue": 538529916.3526571,
+      "totalCostBasis": 386000000,
+      "unrealizedPnl": 152529916.35265708,
+      "pnlPct": 39.51552237115468,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "trump-media-technology-group-corp",
+      "name": "Trump Media & Technology Group Corp.",
+      "ticker": "DJT.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 9542.16,
+          "price": 46781,
+          "value": 446497404.34648275,
+          "costBasis": 1131024300,
+          "breakEvenPrice": 118529.1694962147,
+          "pnl": -684526895.6535172,
+          "pnlPct": -60.522739931716515,
+          "supplyPct": 0.045
+        }
+      ],
+      "totalValue": 446497404.34648275,
+      "totalCostBasis": 1131024300,
+      "unrealizedPnl": -684526895.6535172,
+      "pnlPct": -60.522739931716515,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "block",
+      "name": "Block",
+      "ticker": "XYZ.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 9237,
+          "price": 46781,
+          "value": 432218336.7233898,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.044
+        }
+      ],
+      "totalValue": 432218336.7233898,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "american-bitcoin",
+      "name": "American Bitcoin",
+      "ticker": "ABTC.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 8427,
+          "price": 46781,
+          "value": 394316761.239364,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.04
+        }
+      ],
+      "totalValue": 394316761.239364,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "gd-culture-group",
+      "name": "GD Culture Group",
+      "ticker": "GDC.US",
+      "country": "CN",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 7500,
+          "price": 46781,
+          "value": 350940513.740979,
+          "costBasis": 841504760,
+          "breakEvenPrice": 112200.63466666666,
+          "pnl": -490564246.259021,
+          "pnlPct": -58.296075028621466,
+          "supplyPct": 0.036
+        }
+      ],
+      "totalValue": 350940513.740979,
+      "totalCostBasis": 841504760,
+      "unrealizedPnl": -490564246.259021,
+      "pnlPct": -58.296075028621466,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "gemini-space-station",
+      "name": "Gemini Space Station",
+      "ticker": "GEMI.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 4827,
+          "price": 46781,
+          "value": 225865314.6436941,
+          "costBasis": 235186000,
+          "breakEvenPrice": 48723.01636627305,
+          "pnl": -9320685.356305897,
+          "pnlPct": -3.9631123265440533,
+          "supplyPct": 0.023
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 2741,
+          "price": 1450.34,
+          "value": 3977197.6398143577,
+          "costBasis": 9590000,
+          "breakEvenPrice": 3498.723093761401,
+          "pnl": -5612802.360185642,
+          "pnlPct": -58.527657561894074,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 229842512.28350845,
+      "totalCostBasis": 244776000,
+      "unrealizedPnl": -14933487.71649155,
+      "pnlPct": -6.10087905533694,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "silvia-formerly-procap-financial",
+      "name": "Silvia (formerly ProCap Financial)",
+      "ticker": "BRR.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 4590,
+          "price": 46781,
+          "value": 214775594.40947917,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.022
+        }
+      ],
+      "totalValue": 214775594.40947917,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "nakamoto-inc-formerly-kindlymd",
+      "name": "Nakamoto Inc (formerly KindlyMD)",
+      "ticker": "NAKA.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 4467,
+          "price": 46781,
+          "value": 209020169.9841271,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.021
+        }
+      ],
+      "totalValue": 209020169.9841271,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "boyaa-interactive-international-limited",
+      "name": "Boyaa Interactive International Limited",
+      "ticker": "434.HK",
+      "country": "HK",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 4091,
+          "price": 46781,
+          "value": 191426352.22857937,
+          "costBasis": 278654374,
+          "breakEvenPrice": 68114,
+          "pnl": -87228021.77142063,
+          "pnlPct": -31.303302553370514,
+          "supplyPct": 0.019
+        }
+      ],
+      "totalValue": 191426352.22857937,
+      "totalCostBasis": 278654374,
+      "unrealizedPnl": -87228021.77142063,
+      "pnlPct": -31.303302553370514,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "bit-digital",
+      "name": "Bit Digital",
+      "ticker": "BTBT.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 128636.75,
+          "price": 1450.34,
+          "value": 186652235.8604121,
+          "costBasis": 450300476,
+          "breakEvenPrice": 3500.558557332955,
+          "pnl": -263648240.1395879,
+          "pnlPct": -58.54940294124582,
+          "supplyPct": 0.105
+        },
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 3.9999999999999996,
+          "price": 46781,
+          "value": 187168.2739951888,
+          "costBasis": 348410,
+          "breakEvenPrice": 87102.50000000001,
+          "pnl": -161241.7260048112,
+          "pnlPct": -46.2793048433774,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 186839404.13440728,
+      "totalCostBasis": 450648886,
+      "unrealizedPnl": -263809481.86559272,
+      "pnlPct": -58.539916565020135,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "oranjebtc",
+      "name": "OranjeBTC",
+      "ticker": "OBTC3.SA",
+      "country": "BR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 3950,
+          "price": 46781,
+          "value": 184828670.57024896,
+          "costBasis": 407708669.3949999,
+          "breakEvenPrice": 103217.38465696201,
+          "pnl": -222879998.82475096,
+          "pnlPct": -54.66648505548907,
+          "supplyPct": 0.019
+        }
+      ],
+      "totalValue": 184828670.57024896,
+      "totalCostBasis": 407708669.3949999,
+      "unrealizedPnl": -222879998.82475096,
+      "pnlPct": -54.66648505548907,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "bitcoin-group-se",
+      "name": "Bitcoin Group SE",
+      "ticker": "ADE.DE",
+      "country": "DE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 3605,
+          "price": 46781,
+          "value": 168685406.93816394,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.017
+        }
+      ],
+      "totalValue": 168685406.93816394,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "capital-b",
+      "name": "Capital B",
+      "ticker": "ALCPB.PA",
+      "country": "FR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 3550,
+          "price": 46781,
+          "value": 166111843.17073008,
+          "costBasis": 361185280.31,
+          "breakEvenPrice": 101742.33248169014,
+          "pnl": -195073437.13926992,
+          "pnlPct": -54.009243392156314,
+          "supplyPct": 0.017
+        }
+      ],
+      "totalValue": 166111843.17073008,
+      "totalCostBasis": 361185280.31,
+      "unrealizedPnl": -195073437.13926992,
+      "pnlPct": -54.009243392156314,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "empery-digital",
+      "name": "Empery Digital",
+      "ticker": "EMPD.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 2914,
+          "price": 46781,
+          "value": 136352087.60549507,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.014
+        }
+      ],
+      "totalValue": 136352087.60549507,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "ddc-enterprise-limited",
+      "name": "DDC Enterprise Limited",
+      "ticker": "DDC.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 2899,
+          "price": 46781,
+          "value": 135650206.5780131,
+          "costBasis": 226713396,
+          "breakEvenPrice": 78204,
+          "pnl": -91063189.42198691,
+          "pnlPct": -40.16665579919543,
+          "supplyPct": 0.014
+        }
+      ],
+      "totalValue": 135650206.5780131,
+      "totalCostBasis": 226713396,
+      "unrealizedPnl": -91063189.42198691,
+      "pnlPct": -40.16665579919543,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "riot-platforms",
+      "name": "Riot Platforms",
+      "ticker": "RIOT.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 2418,
+          "price": 46781,
+          "value": 113143221.63009164,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.012
+        }
+      ],
+      "totalValue": 113143221.63009164,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "microcloud-hologram",
+      "name": "Microcloud Hologram",
+      "ticker": "HOLO.US",
+      "country": "KY",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 2353,
+          "price": 46781,
+          "value": 110101737.17766982,
+          "costBasis": 197652000,
+          "breakEvenPrice": 84000,
+          "pnl": -87550262.82233018,
+          "pnlPct": -44.295156549050944,
+          "supplyPct": 0.011
+        }
+      ],
+      "totalValue": 110101737.17766982,
+      "totalCostBasis": 197652000,
+      "unrealizedPnl": -87550262.82233018,
+      "pnlPct": -44.295156549050944,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "btcs",
+      "name": "BTCS",
+      "ticker": "BTCS.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 70787,
+          "price": 1450.34,
+          "value": 102712108.47484091,
+          "costBasis": 215218888,
+          "breakEvenPrice": 3040.373062850523,
+          "pnl": -112506779.52515909,
+          "pnlPct": -52.27551381324817,
+          "supplyPct": 0.058
+        }
+      ],
+      "totalValue": 102712108.47484091,
+      "totalCostBasis": 215218888,
+      "unrealizedPnl": -112506779.52515909,
+      "pnlPct": -52.27551381324817,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "forum-markets-formerly-ethzilla",
+      "name": "Forum Markets (formerly ETHZilla)",
+      "ticker": "FRMM.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 69802,
+          "price": 1450.34,
+          "value": 101282871.08877118,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.057
+        }
+      ],
+      "totalValue": 101282871.08877118,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "the-smarter-web-company-plc",
+      "name": "The Smarter Web Company PLC",
+      "ticker": "SWC.L",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 2109.31,
+          "price": 46781,
+          "value": 98698978.00519793,
+          "costBasis": 316099912.37,
+          "breakEvenPrice": 149859.3911610906,
+          "pnl": -217400934.36480206,
+          "pnlPct": -68.7760185489488,
+          "supplyPct": 0.01
+        }
+      ],
+      "totalValue": 98698978.00519793,
+      "totalCostBasis": 316099912.37,
+      "unrealizedPnl": -217400934.36480206,
+      "pnlPct": -68.7760185489488,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "canaan",
+      "name": "Canaan",
+      "ticker": "CAN.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1826,
+          "price": 46781,
+          "value": 85442317.0788037,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.009
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 3952,
+          "price": 1450.34,
+          "value": 5734361.573347808,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 91176678.65215151,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "bitfufu",
+      "name": "BITFUFU",
+      "ticker": "FUFU.US",
+      "country": "SG",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1830,
+          "price": 46781,
+          "value": 85629485.35279888,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.009
+        }
+      ],
+      "totalValue": 85629485.35279888,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "nexon-co-ltd",
+      "name": "NEXON Co., Ltd.",
+      "ticker": "3659.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1717,
+          "price": 46781,
+          "value": 80341981.6124348,
+          "costBasis": 99974042,
+          "breakEvenPrice": 58226,
+          "pnl": -19632060.387565196,
+          "pnlPct": -19.637157800987175,
+          "supplyPct": 0.008
+        }
+      ],
+      "totalValue": 80341981.6124348,
+      "totalCostBasis": 99974042,
+      "unrealizedPnl": -19632060.387565196,
+      "pnlPct": -19.637157800987175,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "remixpoint",
+      "name": "Remixpoint",
+      "ticker": "3825.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1501.2708680499998,
+          "price": 46781,
+          "value": 70247569.29304433,
+          "costBasis": 147280200.19,
+          "breakEvenPrice": 98103.68223643892,
+          "pnl": -77032630.89695567,
+          "pnlPct": -52.3034534157199,
+          "supplyPct": 0.007
+        }
+      ],
+      "totalValue": 70247569.29304433,
+      "totalCostBasis": 147280200.19,
+      "unrealizedPnl": -77032630.89695567,
+      "pnlPct": -52.3034534157199,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "cipher-digital-inc-formerly-cipher-mining",
+      "name": "Cipher Digital Inc (formerly Cipher Mining)",
+      "ticker": "CIFR.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1500,
+          "price": 46781,
+          "value": 70188102.74819581,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.007
+        }
+      ],
+      "totalValue": 70188102.74819581,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "anap-holdings",
+      "name": "Anap Holdings",
+      "ticker": "3189.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1431.9716,
+          "price": 46781,
+          "value": 67004913.19553223,
+          "costBasis": 134742980.29,
+          "breakEvenPrice": 94096.12613127242,
+          "pnl": -67738067.09446776,
+          "pnlPct": -50.272056435651635,
+          "supplyPct": 0.007
+        }
+      ],
+      "totalValue": 67004913.19553223,
+      "totalCostBasis": 134742980.29,
+      "unrealizedPnl": -67738067.09446776,
+      "pnlPct": -50.272056435651635,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "fg-nexus",
+      "name": "FG Nexus",
+      "ticker": "FGNX.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 40093,
+          "price": 1450.34,
+          "value": 58175040.121516615,
+          "costBasis": 157711000,
+          "breakEvenPrice": 3933.629311849949,
+          "pnl": -99535959.87848338,
+          "pnlPct": -63.11288361527312,
+          "supplyPct": 0.033
+        }
+      ],
+      "totalValue": 58175040.121516615,
+      "totalCostBasis": 157711000,
+      "unrealizedPnl": -99535959.87848338,
+      "pnlPct": -63.11288361527312,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "treasury",
+      "name": "Treasury",
+      "ticker": "NEDSE.AS",
+      "country": "NL",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1111,
+          "price": 46781,
+          "value": 51985988.102163695,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.005
+        }
+      ],
+      "totalValue": 51985988.102163695,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "hyperscale-data",
+      "name": "Hyperscale Data",
+      "ticker": "GPUS.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1106.0467,
+          "price": 46781,
+          "value": 51754212.9492686,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.005
+        }
+      ],
+      "totalValue": 51754212.9492686,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "h100-group",
+      "name": "H100 Group",
+      "ticker": "H100",
+      "country": "SE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1051.0500000000002,
+          "price": 46781,
+          "value": 49180803.59566081,
+          "costBasis": 81081366.86,
+          "breakEvenPrice": 77143.20618429188,
+          "pnl": -31900563.264339186,
+          "pnlPct": -39.34388935428362,
+          "supplyPct": 0.005
+        }
+      ],
+      "totalValue": 49180803.59566081,
+      "totalCostBasis": 81081366.86,
+      "unrealizedPnl": -31900563.264339186,
+      "pnlPct": -39.34388935428362,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "zooz",
+      "name": "ZOOZ",
+      "ticker": "ZOOZ.TA",
+      "country": "IL",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1036,
+          "price": 46781,
+          "value": 48476582.9647539,
+          "costBasis": 120377900,
+          "breakEvenPrice": 116194.88416988417,
+          "pnl": -71901317.0352461,
+          "pnlPct": -59.72966552435797,
+          "supplyPct": 0.005
+        }
+      ],
+      "totalValue": 48476582.9647539,
+      "totalCostBasis": 120377900,
+      "unrealizedPnl": -71901317.0352461,
+      "pnlPct": -59.72966552435797,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "cango",
+      "name": "Cango",
+      "ticker": "CANG.US",
+      "country": "CN",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1025.69,
+          "price": 46781,
+          "value": 47994156.73853131,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.005
+        }
+      ],
+      "totalValue": 47994156.73853131,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "apimeds-pharmaceuticals-us-inc",
+      "name": "Apimeds Pharmaceuticals US Inc",
+      "ticker": "APUS.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1000,
+          "price": 46781,
+          "value": 46792068.49879721,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.005
+        }
+      ],
+      "totalValue": 46792068.49879721,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "usbc",
+      "name": "USBC",
+      "ticker": "USBC.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1000,
+          "price": 46781,
+          "value": 46792068.49879721,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.005
+        }
+      ],
+      "totalValue": 46792068.49879721,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "nano-labs",
+      "name": "Nano Labs",
+      "ticker": "NA.US",
+      "country": "CN",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1000,
+          "price": 46781,
+          "value": 46792068.49879721,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.005
+        }
+      ],
+      "totalValue": 46792068.49879721,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "sos-limited",
+      "name": "SOS Limited",
+      "ticker": "SOS.US",
+      "country": "CN",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 802.8,
+          "price": 46781,
+          "value": 37564672.590834394,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.004
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 2949.79,
+          "price": 1450.34,
+          "value": 4280152.435588469,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 41844825.026422866,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "core-scientific",
+      "name": "Core Scientific",
+      "ticker": "CORZ.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 848,
+          "price": 46781,
+          "value": 39679674.08698003,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.004
+        }
+      ],
+      "totalValue": 39679674.08698003,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "ticker": "FIG.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 842.6,
+          "price": 46781,
+          "value": 39426996.91708653,
+          "costBasis": 55000000,
+          "breakEvenPrice": 65274.15143603133,
+          "pnl": -15573003.082913473,
+          "pnlPct": -28.314551059842678,
+          "supplyPct": 0.004
+        }
+      ],
+      "totalValue": 39426996.91708653,
+      "totalCostBasis": 55000000,
+      "unrealizedPnl": -15573003.082913473,
+      "pnlPct": -28.314551059842678,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "ming-shing-group",
+      "name": "Ming Shing Group",
+      "ticker": "MSW.US",
+      "country": "HK",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 833,
+          "price": 46781,
+          "value": 38977793.05949807,
+          "costBasis": 74345315,
+          "breakEvenPrice": 89250.07803121248,
+          "pnl": -35367521.94050193,
+          "pnlPct": -47.5719578839661,
+          "supplyPct": 0.004
+        }
+      ],
+      "totalValue": 38977793.05949807,
+      "totalCostBasis": 74345315,
+      "unrealizedPnl": -35367521.94050193,
+      "pnlPct": -47.5719578839661,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "fold-holdings",
+      "name": "Fold Holdings",
+      "ticker": "FLD.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 827,
+          "price": 46781,
+          "value": 38697040.648505285,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.004
+        }
+      ],
+      "totalValue": 38697040.648505285,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "convano",
+      "name": "Convano",
+      "ticker": "6574.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 762.68,
+          "price": 46781,
+          "value": 35687374.802662656,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.004
+        }
+      ],
+      "totalValue": 35687374.802662656,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "bitcoin-treasury-corp",
+      "name": "Bitcoin Treasury Corp",
+      "ticker": "BTCT.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 759.31,
+          "price": 46781,
+          "value": 35529685.531821705,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.004
+        }
+      ],
+      "totalValue": 35529685.531821705,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "aker-asa",
+      "name": "Aker ASA",
+      "ticker": "AKER.OL",
+      "country": "NO",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 754,
+          "price": 46781,
+          "value": 35281219.64809309,
+          "costBasis": 40661712,
+          "breakEvenPrice": 53928,
+          "pnl": -5380492.351906911,
+          "pnlPct": -13.232331073288087,
+          "supplyPct": 0.004
+        }
+      ],
+      "totalValue": 35281219.64809309,
+      "totalCostBasis": 40661712,
+      "unrealizedPnl": -5380492.351906911,
+      "pnlPct": -13.232331073288087,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "cimg",
+      "name": "CIMG",
+      "ticker": "CIMG",
+      "country": "CN",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 730,
+          "price": 46781,
+          "value": 34158210.00412196,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 34158210.00412196,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "m-liuz",
+      "name": "Méliuz",
+      "ticker": "CASH3.SA",
+      "country": "BR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 604.69,
+          "price": 46781,
+          "value": 28294695.90053768,
+          "costBasis": 62478384.87,
+          "breakEvenPrice": 103322.99999999999,
+          "pnl": -34183688.96946232,
+          "pnlPct": -54.71282434811494,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 28294695.90053768,
+      "totalCostBasis": 62478384.87,
+      "unrealizedPnl": -34183688.96946232,
+      "pnlPct": -54.71282434811494,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "mercadolibre",
+      "name": "MercadoLibre",
+      "ticker": "MELI.BA",
+      "country": "AR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 570.4,
+          "price": 46781,
+          "value": 26690195.871713925,
+          "costBasis": 22000000,
+          "breakEvenPrice": 38569.42496493689,
+          "pnl": 4690195.871713925,
+          "pnlPct": 21.319072144154205,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 26690195.871713925,
+      "totalCostBasis": 22000000,
+      "unrealizedPnl": 4690195.871713925,
+      "pnlPct": 21.319072144154205,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "bitmax-co",
+      "name": "Bitmax Co",
+      "ticker": "377030.KQ",
+      "country": "KR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 551.2082,
+          "price": 46781,
+          "value": 25792171.851498708,
+          "costBasis": 56784205.3375,
+          "breakEvenPrice": 103017.70789603637,
+          "pnl": -30992033.48600129,
+          "pnlPct": -54.578616187016195,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 25792171.851498708,
+      "totalCostBasis": 56784205.3375,
+      "unrealizedPnl": -30992033.48600129,
+      "pnlPct": -54.578616187016195,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "alliance-resource-partners-l-p",
+      "name": "Alliance Resource Partners, L.P.",
+      "ticker": "ARLP.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 541.39,
+          "price": 46781,
+          "value": 25332757.96456382,
+          "costBasis": 24496000,
+          "breakEvenPrice": 45246.49513289865,
+          "pnl": 836757.9645638205,
+          "pnlPct": 3.4158963282324484,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 25332757.96456382,
+      "totalCostBasis": 24496000,
+      "unrealizedPnl": 836757.9645638205,
+      "pnlPct": 3.4158963282324484,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "samara-asset-group",
+      "name": "Samara Asset Group",
+      "ticker": "SRAG.DU",
+      "country": "MT",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 540,
+          "price": 46781,
+          "value": 25267716.98935049,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 25267716.98935049,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "figure-technology-solutions",
+      "name": "Figure Technology Solutions",
+      "ticker": "FIGR.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 527,
+          "price": 46781,
+          "value": 24659420.098866127,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.003
+        }
+      ],
+      "totalValue": 24659420.098866127,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "prenetics",
+      "name": "Prenetics",
+      "ticker": "PRE.US",
+      "country": "KY",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 510.0341,
+          "price": 46781,
+          "value": 23865550.543922383,
+          "costBasis": 54369635.06,
+          "breakEvenPrice": 106600,
+          "pnl": -30504084.51607762,
+          "pnlPct": -56.105001408257785,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 23865550.543922383,
+      "totalCostBasis": 54369635.06,
+      "unrealizedPnl": -30504084.51607762,
+      "pnlPct": -56.105001408257785,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "next-technology-holding",
+      "name": "Next Technology Holding",
+      "ticker": "NXTT.US",
+      "country": "CN",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 500,
+          "price": 46781,
+          "value": 23396034.249398604,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 23396034.249398604,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "3u-holding-ag",
+      "name": "3U Holding AG",
+      "ticker": "UUU.DE",
+      "country": "DE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 427.1,
+          "price": 46781,
+          "value": 19984892.455836285,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 19984892.455836285,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "virtu-financial",
+      "name": "Virtu Financial",
+      "ticker": "VIRT.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 410,
+          "price": 46781,
+          "value": 19184748.084506854,
+          "costBasis": 38199275,
+          "breakEvenPrice": 93168.96341463414,
+          "pnl": -19014526.915493146,
+          "pnlPct": -49.77719319409372,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 19184748.084506854,
+      "totalCostBasis": 38199275,
+      "unrealizedPnl": -19014526.915493146,
+      "pnlPct": -49.77719319409372,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "dmg-blockchain-solutions",
+      "name": "DMG Blockchain Solutions",
+      "ticker": "DMGI.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 398,
+          "price": 46781,
+          "value": 18623243.26252129,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 18623243.26252129,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "parataxis-ethereum-inc",
+      "name": "Parataxis Ethereum, Inc.",
+      "ticker": "290560.KQ",
+      "country": "KR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 11729,
+          "price": 1450.34,
+          "value": 17018807.412397884,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.01
+        }
+      ],
+      "totalValue": 17018807.412397884,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "power-compute-previously-lm-funding-america",
+      "name": "Power Compute (previously LM Funding America)",
+      "ticker": "PWCM.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 356.3,
+          "price": 46781,
+          "value": 16672014.006121444,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 16672014.006121444,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "net-holding-a-s",
+      "name": "Net Holding A.S.",
+      "ticker": "NTHOL.E.IS",
+      "country": "TR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 352,
+          "price": 46781,
+          "value": 16470808.111576617,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 16470808.111576617,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "consensus-mining-seigniorage",
+      "name": "Consensus Mining & Seigniorage",
+      "ticker": "CMSG",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 346,
+          "price": 46781,
+          "value": 16190055.700583832,
+          "costBasis": 16838809,
+          "breakEvenPrice": 48667.07803468208,
+          "pnl": -648753.2994161677,
+          "pnlPct": -3.8527267541081303,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 16190055.700583832,
+      "totalCostBasis": 16838809,
+      "unrealizedPnl": -648753.2994161677,
+      "pnlPct": -3.8527267541081303,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "eightco-holdings",
+      "name": "Eightco Holdings",
+      "ticker": "ORBS.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 11068,
+          "price": 1450.34,
+          "value": 16059694.811187636,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.009
+        }
+      ],
+      "totalValue": 16059694.811187636,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "angel-studios-inc",
+      "name": "Angel Studios Inc",
+      "ticker": "ANGX.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 303.1,
+          "price": 46781,
+          "value": 14182675.961985433,
+          "costBasis": 18819028,
+          "breakEvenPrice": 62088.51204223028,
+          "pnl": -4636352.0380145665,
+          "pnlPct": -24.636511715772816,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 14182675.961985433,
+      "totalCostBasis": 18819028,
+      "unrealizedPnl": -4636352.0380145665,
+      "pnlPct": -24.636511715772816,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "pop-culture-group-co-ltd",
+      "name": "POP Culture Group Co. Ltd. ",
+      "ticker": "CPOP.US",
+      "country": "CN",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 300,
+          "price": 46781,
+          "value": 14037620.549639162,
+          "costBasis": 33000000,
+          "breakEvenPrice": 110000,
+          "pnl": -18962379.45036084,
+          "pnlPct": -57.46175591018435,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 14037620.549639162,
+      "totalCostBasis": 33000000,
+      "unrealizedPnl": -18962379.45036084,
+      "pnlPct": -57.46175591018435,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "bitplanet-co",
+      "name": "Bitplanet Co",
+      "ticker": "049470.KQ",
+      "country": "KR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 300,
+          "price": 46781,
+          "value": 14037620.549639162,
+          "costBasis": 31618417.5,
+          "breakEvenPrice": 105394.725,
+          "pnl": -17580796.95036084,
+          "pnlPct": -55.6030261487971,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 14037620.549639162,
+      "totalCostBasis": 31618417.5,
+      "unrealizedPnl": -17580796.95036084,
+      "pnlPct": -55.6030261487971,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "s-science-company",
+      "name": "S-Science Company",
+      "ticker": "5721.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 296.2406218,
+          "price": 46781,
+          "value": 13861711.467391877,
+          "costBasis": 34000000,
+          "breakEvenPrice": 114771.56574075218,
+          "pnl": -20138288.53260812,
+          "pnlPct": -59.23026039002389,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 13861711.467391877,
+      "totalCostBasis": 34000000,
+      "unrealizedPnl": -20138288.53260812,
+      "pnlPct": -59.23026039002389,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "the9-limited",
+      "name": "The9 Limited",
+      "ticker": "NCTY.US",
+      "country": "CN",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 285,
+          "price": 46781,
+          "value": 13335739.522157203,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 13335739.522157203,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "intchains",
+      "name": "Intchains",
+      "ticker": "ICG.US",
+      "country": "CN",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 8816,
+          "price": 1450.34,
+          "value": 12792037.355929725,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.007
+        }
+      ],
+      "totalValue": 12792037.355929725,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "lqwd-technologies-corp",
+      "name": "LQWD Technologies Corp.",
+      "ticker": "LQWD.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 267,
+          "price": 46781,
+          "value": 12493482.289178854,
+          "costBasis": 20660513,
+          "breakEvenPrice": 77380.19850187266,
+          "pnl": -8167030.710821146,
+          "pnlPct": -39.52966081152557,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 12493482.289178854,
+      "totalCostBasis": 20660513,
+      "unrealizedPnl": -8167030.710821146,
+      "pnlPct": -39.52966081152557,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "phoenix-digital-assets",
+      "name": "Phoenix Digital Assets",
+      "ticker": "PNIX.AQ",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 247,
+          "price": 46781,
+          "value": 11557640.919202909,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 11557640.919202909,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "coinshares-international-limited",
+      "name": "Coinshares International Limited",
+      "ticker": "CS.ST",
+      "country": "JE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 236,
+          "price": 46781,
+          "value": 11042928.16571614,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 11042928.16571614,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "wemade",
+      "name": "WEMADE",
+      "ticker": "112040.KQ",
+      "country": "KR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 223,
+          "price": 46781,
+          "value": 10434631.275231777,
+          "costBasis": 20952857,
+          "breakEvenPrice": 93959,
+          "pnl": -10518225.724768223,
+          "pnlPct": -50.19948222224885,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 10434631.275231777,
+      "totalCostBasis": 20952857,
+      "unrealizedPnl": -10518225.724768223,
+      "pnlPct": -50.19948222224885,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "kr1-plc",
+      "name": "KR1 plc",
+      "ticker": "KR1.L",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 6219,
+          "price": 1450.34,
+          "value": 9023784.064941805,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.005
+        },
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 21,
+          "price": 46781,
+          "value": 982633.4384747413,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 10006417.503416546,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "vanadi-coffee-sa",
+      "name": "Vanadi Coffee, SA",
+      "ticker": "VANA.MC",
+      "country": "ES",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 213,
+          "price": 46781,
+          "value": 9966710.590243805,
+          "costBasis": 21203626.64,
+          "breakEvenPrice": 99547.54291079812,
+          "pnl": -11236916.049756195,
+          "pnlPct": -52.995255201098914,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 9966710.590243805,
+      "totalCostBasis": 21203626.64,
+      "unrealizedPnl": -11236916.049756195,
+      "pnlPct": -52.995255201098914,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "rum-group-inc-formerly-rumble",
+      "name": "RUM Group Inc (formerly Rumble)",
+      "ticker": "RUM.US",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 210.8,
+          "price": 46781,
+          "value": 9863768.03954645,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 9863768.03954645,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "parataxis-korea",
+      "name": "Parataxis Korea",
+      "ticker": "288330.KQ",
+      "country": "KR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 200,
+          "price": 46781,
+          "value": 9358413.69975944,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 9358413.69975944,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "quantum-solutions",
+      "name": "Quantum Solutions",
+      "ticker": "2338.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 5764.8,
+          "price": 1450.34,
+          "value": 8364738.764685081,
+          "costBasis": 21300382.660000004,
+          "breakEvenPrice": 3694.9040140160982,
+          "pnl": -12935643.895314923,
+          "pnlPct": -60.729631489704516,
+          "supplyPct": 0.005
+        },
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 5.07,
+          "price": 46781,
+          "value": 237235.78728890183,
+          "costBasis": 458358.42,
+          "breakEvenPrice": 90405.99999999999,
+          "pnl": -221122.63271109815,
+          "pnlPct": -48.24229752583102,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 8601974.551973984,
+      "totalCostBasis": 21758741.080000006,
+      "unrealizedPnl": -13156766.528026022,
+      "pnlPct": -60.4665797513411,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "coinsilium",
+      "name": "Coinsilium",
+      "ticker": "COIN.AQ",
+      "country": "GI",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 182,
+          "price": 46781,
+          "value": 8516156.466781091,
+          "costBasis": 19143128,
+          "breakEvenPrice": 105182.02197802198,
+          "pnl": -10626971.533218909,
+          "pnlPct": -55.5132449264243,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 8516156.466781091,
+      "totalCostBasis": 19143128,
+      "unrealizedPnl": -10626971.533218909,
+      "pnlPct": -55.5132449264243,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "matador-technologies",
+      "name": "Matador Technologies",
+      "ticker": "MATA.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 175,
+          "price": 46781,
+          "value": 8188611.987289511,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 8188611.987289511,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "bitcoin-treasury-capital",
+      "name": "Bitcoin Treasury Capital",
+      "ticker": "BTC-B.SE",
+      "country": "SE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 167.33,
+          "price": 46781,
+          "value": 7829716.821903736,
+          "costBasis": 20469804,
+          "breakEvenPrice": 122331.94286738778,
+          "pnl": -12640087.178096265,
+          "pnlPct": -61.7499179674425,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 7829716.821903736,
+      "totalCostBasis": 20469804,
+      "unrealizedPnl": -12640087.178096265,
+      "pnlPct": -61.7499179674425,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "hive-digital-technologies",
+      "name": "HIVE Digital Technologies",
+      "ticker": "HIVE.US",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 166,
+          "price": 46781,
+          "value": 7767483.370800336,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 7767483.370800336,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "frmo-corp",
+      "name": "FRMO Corp.",
+      "ticker": "FRMO.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 159.1,
+          "price": 46781,
+          "value": 7444618.098158635,
+          "costBasis": 3997299,
+          "breakEvenPrice": 25124.443746071654,
+          "pnl": 3447319.098158635,
+          "pnlPct": 86.24121183225562,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 7444618.098158635,
+      "totalCostBasis": 3997299,
+      "unrealizedPnl": 3447319.098158635,
+      "pnlPct": 86.24121183225562,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "b-hodl",
+      "name": "B HODL",
+      "ticker": "HODL.AQ",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 158.211,
+          "price": 46781,
+          "value": 7403019.949263205,
+          "costBasis": 17700339.29,
+          "breakEvenPrice": 111878.05708831875,
+          "pnl": -10297319.340736795,
+          "pnlPct": -58.17583025967406,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 7403019.949263205,
+      "totalCostBasis": 17700339.29,
+      "unrealizedPnl": -10297319.340736795,
+      "pnlPct": -58.17583025967406,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "genius-group",
+      "name": "Genius Group",
+      "ticker": "GNS.US",
+      "country": "SG",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 154,
+          "price": 46781,
+          "value": 7205978.54881477,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 7205978.54881477,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "sixty-six-capital",
+      "name": "Sixty-Six Capital",
+      "ticker": "SIX.CN",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 148.8,
+          "price": 46781,
+          "value": 6962659.792621024,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 6962659.792621024,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "digipowerx",
+      "name": "DigiPowerX",
+      "ticker": "DGX.V",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 112,
+          "price": 46781,
+          "value": 5240711.671865287,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 1000,
+          "price": 1450.34,
+          "value": 1451002.4224058217,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 6691714.0942711085,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "def-consulting",
+      "name": "Def Consulting",
+      "ticker": "4833.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 4571.142496,
+          "price": 1450.34,
+          "value": 6632738.834858195,
+          "costBasis": 20591620.61,
+          "breakEvenPrice": 4504.698907990462,
+          "pnl": -13958881.775141805,
+          "pnlPct": -67.7891363653179,
+          "supplyPct": 0.004
+        }
+      ],
+      "totalValue": 6632738.834858195,
+      "totalCostBasis": 20591620.61,
+      "unrealizedPnl": -13958881.775141805,
+      "pnlPct": -67.7891363653179,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "k33-ab",
+      "name": "K33 AB",
+      "ticker": "K33.ST",
+      "country": "NO",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 141,
+          "price": 46781,
+          "value": 6597681.658330406,
+          "costBasis": 16528579.77,
+          "breakEvenPrice": 117223.97,
+          "pnl": -9930898.111669593,
+          "pnlPct": -60.08319075117724,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 6597681.658330406,
+      "totalCostBasis": 16528579.77,
+      "unrealizedPnl": -9930898.111669593,
+      "pnlPct": -60.08319075117724,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "btcs-s-a",
+      "name": "BTCS S.A.",
+      "ticker": "BTF.WA",
+      "country": "PL",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 137.6719,
+          "price": 46781,
+          "value": 6441952.9751595585,
+          "costBasis": 15432238,
+          "breakEvenPrice": 112094.31990115631,
+          "pnl": -8990285.02484044,
+          "pnlPct": -58.25652134732785,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 6441952.9751595585,
+      "totalCostBasis": 15432238,
+      "unrealizedPnl": -8990285.02484044,
+      "pnlPct": -58.25652134732785,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "vaultz-capital",
+      "name": "Vaultz Capital",
+      "ticker": "V3TC.AQ",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 135,
+          "price": 46781,
+          "value": 6316929.247337623,
+          "costBasis": 10133892,
+          "breakEvenPrice": 75065.86666666667,
+          "pnl": -3816962.7526623774,
+          "pnlPct": -37.66531903697392,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 6316929.247337623,
+      "totalCostBasis": 10133892,
+      "unrealizedPnl": -3816962.7526623774,
+      "pnlPct": -37.66531903697392,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "horizon-kinetics-holding-corp",
+      "name": "Horizon Kinetics Holding Corp",
+      "ticker": "HKHC.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 131,
+          "price": 46781,
+          "value": 6129760.973342434,
+          "costBasis": 1702000,
+          "breakEvenPrice": 12992.36641221374,
+          "pnl": 4427760.973342434,
+          "pnlPct": 260.15046846900316,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 6129760.973342434,
+      "totalCostBasis": 1702000,
+      "unrealizedPnl": 4427760.973342434,
+      "pnlPct": 260.15046846900316,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "circle-internet-group",
+      "name": "Circle Internet Group",
+      "ticker": "CRCL.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 74,
+          "price": 46781,
+          "value": 3462613.068910993,
+          "costBasis": 2228000,
+          "breakEvenPrice": 30108.108108108107,
+          "pnl": 1234613.0689109932,
+          "pnlPct": 55.413512967279765,
+          "supplyPct": 0
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 1744,
+          "price": 1450.34,
+          "value": 2530548.224675753,
+          "costBasis": 4520000,
+          "breakEvenPrice": 2591.743119266055,
+          "pnl": -1989451.7753242468,
+          "pnlPct": -44.014419808058555,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 5993161.293586746,
+      "totalCostBasis": 6748000,
+      "unrealizedPnl": -754838.7064132541,
+      "pnlPct": -11.186110053545557,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "neowiz-holdings",
+      "name": "Neowiz holdings",
+      "ticker": "042420.KQ",
+      "country": "KR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 123,
+          "price": 46781,
+          "value": 5755424.4253520565,
+          "costBasis": 7088982,
+          "breakEvenPrice": 57634,
+          "pnl": -1333557.5746479435,
+          "pnlPct": -18.81169362043723,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 5755424.4253520565,
+      "totalCostBasis": 7088982,
+      "unrealizedPnl": -1333557.5746479435,
+      "pnlPct": -18.81169362043723,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "bitcoin-depot-filed-for-chapter-11-bankruptcy",
+      "name": "Bitcoin Depot (filed for Chapter 11 Bankruptcy)",
+      "ticker": "BTM.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 100,
+          "price": 46781,
+          "value": 4679206.84987972,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 4679206.84987972,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "bigg-digital-assets",
+      "name": "BIGG Digital Assets",
+      "ticker": "BIGG.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 100,
+          "price": 46781,
+          "value": 4679206.84987972,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 4679206.84987972,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "torico-co-ltd",
+      "name": "TORICO Co.,Ltd.",
+      "ticker": "7138.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 2773.3241,
+          "price": 1450.34,
+          "value": 4024099.9872164456,
+          "costBasis": 7268000,
+          "breakEvenPrice": 2620.6818020295573,
+          "pnl": -3243900.0127835544,
+          "pnlPct": -44.632636389427,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 4024099.9872164456,
+      "totalCostBasis": 7268000,
+      "unrealizedPnl": -3243900.0127835544,
+      "pnlPct": -44.632636389427,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "london-bitcoin-company-formerly-vinanz",
+      "name": "London Bitcoin Company (formerly Vinanz)",
+      "ticker": "BTC.L",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 85.97,
+          "price": 46781,
+          "value": 4022714.1288415957,
+          "costBasis": 8866709,
+          "breakEvenPrice": 103137.24555077353,
+          "pnl": -4843994.871158404,
+          "pnlPct": -54.63126026982958,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 4022714.1288415957,
+      "totalCostBasis": 8866709,
+      "unrealizedPnl": -4843994.871158404,
+      "pnlPct": -54.63126026982958,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "belgravia-hartford-capital",
+      "name": "Belgravia Hartford Capital",
+      "ticker": "BLGV.CN",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 83.13,
+          "price": 46781,
+          "value": 3889824.6543050115,
+          "costBasis": 8723373,
+          "breakEvenPrice": 104936.52111151209,
+          "pnl": -4833548.345694989,
+          "pnlPct": -55.40916736788613,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 3889824.6543050115,
+      "totalCostBasis": 8723373,
+      "unrealizedPnl": -4833548.345694989,
+      "pnlPct": -55.40916736788613,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "gumi-inc",
+      "name": "Gumi Inc",
+      "ticker": "3903.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 80.352,
+          "price": 46781,
+          "value": 3759836.288015353,
+          "costBasis": 6891692.4722,
+          "breakEvenPrice": 85768.77329998008,
+          "pnl": -3131856.1841846467,
+          "pnlPct": -45.44393408176671,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 3759836.288015353,
+      "totalCostBasis": 6891692.4722,
+      "unrealizedPnl": -3131856.1841846467,
+      "pnlPct": -45.44393408176671,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "yuxing",
+      "name": "YUXING",
+      "ticker": "8005.HK",
+      "country": "HK",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 78.2,
+          "price": 46781,
+          "value": 3659139.7566059413,
+          "costBasis": 6331072,
+          "breakEvenPrice": 80960,
+          "pnl": -2671932.2433940587,
+          "pnlPct": -42.20347270405484,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 3659139.7566059413,
+      "totalCostBasis": 6331072,
+      "unrealizedPnl": -2671932.2433940587,
+      "pnlPct": -42.20347270405484,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "rsxyz-pcl",
+      "name": "RSXYZ PCL",
+      "ticker": "XYZ.BK",
+      "country": "TH",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 74.97,
+          "price": 46781,
+          "value": 3508001.3753548265,
+          "costBasis": 8443768.08,
+          "breakEvenPrice": 112628.62585034013,
+          "pnl": -4935766.704645174,
+          "pnlPct": -58.45455083419551,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 3508001.3753548265,
+      "totalCostBasis": 8443768.08,
+      "unrealizedPnl": -4935766.704645174,
+      "pnlPct": -58.45455083419551,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "bitcoin-well",
+      "name": "Bitcoin Well",
+      "ticker": "BTCW.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 68.986,
+          "price": 46781,
+          "value": 3227997.637458024,
+          "costBasis": 7799640,
+          "breakEvenPrice": 113061.20082335545,
+          "pnl": -4571642.362541975,
+          "pnlPct": -58.61350475845008,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 3227997.637458024,
+      "totalCostBasis": 7799640,
+      "unrealizedPnl": -4571642.362541975,
+      "pnlPct": -58.61350475845008,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "stack-btc",
+      "name": "Stack BTC",
+      "ticker": "KASH.AQ",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 68.1898,
+          "price": 46781,
+          "value": 3190741.7925192816,
+          "costBasis": 4635489.92,
+          "breakEvenPrice": 67979.22739177999,
+          "pnl": -1444748.1274807183,
+          "pnlPct": -31.167107520767047,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 3190741.7925192816,
+      "totalCostBasis": 4635489.92,
+      "unrealizedPnl": -1444748.1274807183,
+      "pnlPct": -31.167107520767047,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "btc-digital",
+      "name": "BTC Digital",
+      "ticker": "BTCT.US",
+      "country": "SG",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 2135,
+          "price": 1450.34,
+          "value": 3097890.1718364297,
+          "costBasis": 6000000,
+          "breakEvenPrice": 2810.304449648712,
+          "pnl": -2902109.8281635703,
+          "pnlPct": -48.3684971360595,
+          "supplyPct": 0.002
+        }
+      ],
+      "totalValue": 3097890.1718364297,
+      "totalCostBasis": 6000000,
+      "unrealizedPnl": -2902109.8281635703,
+      "pnlPct": -48.3684971360595,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "sbc-medical-group-holdings",
+      "name": "SBC Medical Group Holdings",
+      "ticker": "SBC.US",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 66,
+          "price": 46781,
+          "value": 3088276.5209206156,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 3088276.5209206156,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "xce-connecting-excellence-group",
+      "name": "XCE Connecting Excellence Group",
+      "ticker": "XCE.AQ",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 62.92474228,
+          "price": 46781,
+          "value": 2944378.8510349207,
+          "costBasis": 4276219.68,
+          "breakEvenPrice": 67957.68286140687,
+          "pnl": -1331840.828965079,
+          "pnlPct": -31.145285523897105,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 2944378.8510349207,
+      "totalCostBasis": 4276219.68,
+      "unrealizedPnl": -1331840.828965079,
+      "pnlPct": -31.145285523897105,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "ataibeckley-inc-formerly-atai-life-sciences-n-v",
+      "name": "AtaiBeckley Inc (formerly ATAI Life Sciences N.V.)",
+      "ticker": "ATAI.US",
+      "country": "DE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 58,
+          "price": 46781,
+          "value": 2713939.972930238,
+          "costBasis": 5000000,
+          "breakEvenPrice": 86206.89655172414,
+          "pnl": -2286060.027069762,
+          "pnlPct": -45.721200541395234,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 2713939.972930238,
+      "totalCostBasis": 5000000,
+      "unrealizedPnl": -2286060.027069762,
+      "pnlPct": -45.721200541395234,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "orion-digital-corp-formerly-mogo",
+      "name": "Orion Digital Corp (formerly Mogo)",
+      "ticker": "ORIO.TO",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 50,
+          "price": 46781,
+          "value": 2339603.42493986,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 2339603.42493986,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "datacentrex-formerly-thumzup-media",
+      "name": "Datacentrex (formerly Thumzup Media)",
+      "ticker": "DTCX.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 46,
+          "price": 46781,
+          "value": 2152435.1509446716,
+          "costBasis": 3861519,
+          "breakEvenPrice": 83946.06521739131,
+          "pnl": -1709083.8490553284,
+          "pnlPct": -44.259366561586994,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 2152435.1509446716,
+      "totalCostBasis": 3861519,
+      "unrealizedPnl": -1709083.8490553284,
+      "pnlPct": -44.259366561586994,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "robin-energy",
+      "name": "Robin Energy",
+      "ticker": "RBNE.US",
+      "country": "CY",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 43.95,
+          "price": 46781,
+          "value": 2056511.410522137,
+          "costBasis": 5000000,
+          "breakEvenPrice": 113765.64277588167,
+          "pnl": -2943488.589477863,
+          "pnlPct": -58.86977178955727,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 2056511.410522137,
+      "totalCostBasis": 5000000,
+      "unrealizedPnl": -2943488.589477863,
+      "pnlPct": -58.86977178955727,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "bitstrat-holdings",
+      "name": "BitStrat Holdings",
+      "ticker": "6113.HK",
+      "country": "HK",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 43.41,
+          "price": 46781,
+          "value": 2031243.6935327866,
+          "costBasis": 4990000,
+          "breakEvenPrice": 114950.47224141903,
+          "pnl": -2958756.3064672137,
+          "pnlPct": -59.293713556457185,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 2031243.6935327866,
+      "totalCostBasis": 4990000,
+      "unrealizedPnl": -2958756.3064672137,
+      "pnlPct": -59.293713556457185,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "liveone",
+      "name": "LiveOne",
+      "ticker": "LVO.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 43.15,
+          "price": 46781,
+          "value": 2019077.7557230995,
+          "costBasis": 5000000,
+          "breakEvenPrice": 115874.85515643106,
+          "pnl": -2980922.244276901,
+          "pnlPct": -59.61844488553801,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 2019077.7557230995,
+      "totalCostBasis": 5000000,
+      "unrealizedPnl": -2980922.244276901,
+      "pnlPct": -59.61844488553801,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "gamesquare-holdings",
+      "name": "GameSquare Holdings",
+      "ticker": "GAME.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 1343.3100000000002,
+          "price": 1450.34,
+          "value": 1949146.0640419647,
+          "costBasis": 3985640,
+          "breakEvenPrice": 2967.0292039812102,
+          "pnl": -2036493.9359580353,
+          "pnlPct": -51.09578225725443,
+          "supplyPct": 0.001
+        }
+      ],
+      "totalValue": 1949146.0640419647,
+      "totalCostBasis": 3985640,
+      "unrealizedPnl": -2036493.9359580353,
+      "pnlPct": -51.09578225725443,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "wonderfi-acquired-by-robinhood",
+      "name": "WonderFi (acquired by Robinhood)",
+      "ticker": "WNDR.TO",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 39.8,
+          "price": 46781,
+          "value": 1862324.3262521287,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1862324.3262521287,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "ai-fusion-capital-group",
+      "name": "AI Fusion Capital Group",
+      "ticker": "254A.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 37.77449278,
+          "price": 46781,
+          "value": 1767546.6536690805,
+          "costBasis": 2572959.89,
+          "breakEvenPrice": 68113.68467566224,
+          "pnl": -805413.2363309197,
+          "pnlPct": -31.30298453004332,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1767546.6536690805,
+      "totalCostBasis": 2572959.89,
+      "unrealizedPnl": -805413.2363309197,
+      "pnlPct": -31.30298453004332,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "ace-digital",
+      "name": "ACE Digital",
+      "ticker": "ACED.OL",
+      "country": "NO",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 32.52,
+          "price": 46781,
+          "value": 1521678.067580885,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1521678.067580885,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "aifinyo",
+      "name": "aifinyo",
+      "ticker": "EBEN.HM",
+      "country": "DE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 30.9,
+          "price": 46781,
+          "value": 1445874.9166128337,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1445874.9166128337,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "asiastrategy",
+      "name": "AsiaStrategy",
+      "ticker": "SORA.US",
+      "country": "HK",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 30,
+          "price": 46781,
+          "value": 1403762.054963916,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1403762.054963916,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "moon-inc",
+      "name": "Moon Inc",
+      "ticker": "1723.HK",
+      "country": "HK",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 29.48,
+          "price": 46781,
+          "value": 1379430.1793445416,
+          "costBasis": 2588000,
+          "breakEvenPrice": 87788.33107191316,
+          "pnl": -1208569.8206554584,
+          "pnlPct": -46.69898843336392,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1379430.1793445416,
+      "totalCostBasis": 2588000,
+      "unrealizedPnl": -1208569.8206554584,
+      "pnlPct": -46.69898843336392,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "planet-ventures",
+      "name": "Planet Ventures",
+      "ticker": "PXI.CA",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 28.88613453,
+          "price": 46781,
+          "value": 1351641.9855932312,
+          "costBasis": 3298657.5,
+          "breakEvenPrice": 114195.18581048441,
+          "pnl": -1947015.5144067688,
+          "pnlPct": -59.0244823661374,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1351641.9855932312,
+      "totalCostBasis": 3298657.5,
+      "unrealizedPnl": -1947015.5144067688,
+      "pnlPct": -59.0244823661374,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "fragbite-group",
+      "name": "Fragbite Group",
+      "ticker": "FRAG.ST",
+      "country": "SE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 28.88,
+          "price": 46781,
+          "value": 1351354.9382452632,
+          "costBasis": 3355462.9432,
+          "breakEvenPrice": 116186.39000000001,
+          "pnl": -2004108.004954737,
+          "pnlPct": -59.72672143544765,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1351354.9382452632,
+      "totalCostBasis": 3355462.9432,
+      "unrealizedPnl": -2004108.004954737,
+      "pnlPct": -59.72672143544765,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "crypto-blockchain-industries",
+      "name": "Crypto Blockchain Industries",
+      "ticker": "ALCBI.PA",
+      "country": "FR",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 28.76,
+          "price": 46781,
+          "value": 1345739.8900254075,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1345739.8900254075,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "ipower",
+      "name": "iPower",
+      "ticker": "IPW.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 15.1,
+          "price": 46781,
+          "value": 706560.2343318377,
+          "costBasis": 1325400,
+          "breakEvenPrice": 87774.8344370861,
+          "pnl": -618839.7656681623,
+          "pnlPct": -46.69079264132807,
+          "supplyPct": 0
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 301.1,
+          "price": 1450.34,
+          "value": 436896.82938639296,
+          "costBasis": 883600,
+          "breakEvenPrice": 2934.5732314845563,
+          "pnl": -446703.17061360704,
+          "pnlPct": -50.55490839900487,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1143457.0637182307,
+      "totalCostBasis": 2209000,
+      "unrealizedPnl": -1065542.9362817693,
+      "pnlPct": -48.23643894439879,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "darkhorse-technologies-previously-sphere-3d",
+      "name": "DarkHorse Technologies (previously Sphere 3D)",
+      "ticker": "DRK.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 22.7,
+          "price": 46781,
+          "value": 1062179.9549226966,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 1062179.9549226966,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "murano",
+      "name": "Murano",
+      "ticker": "MRNO.US",
+      "country": "MX",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 21,
+          "price": 46781,
+          "value": 982633.4384747413,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 982633.4384747413,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "falconedge",
+      "name": "Falconedge",
+      "ticker": "EDGE.AQ",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 20.27868929,
+          "price": 46781,
+          "value": 948881.8183235052,
+          "costBasis": 1990297.26,
+          "breakEvenPrice": 98147.23385408703,
+          "pnl": -1041415.4416764948,
+          "pnlPct": -52.32461816665993,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 948881.8183235052,
+      "totalCostBasis": 1990297.26,
+      "unrealizedPnl": -1041415.4416764948,
+      "pnlPct": -52.32461816665993,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "hamak-strategy",
+      "name": "Hamak Strategy",
+      "ticker": "HAMA.L",
+      "country": "VG",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 20,
+          "price": 46781,
+          "value": 935841.369975944,
+          "costBasis": 2355935.4,
+          "breakEvenPrice": 117796.76999999999,
+          "pnl": -1420094.0300240559,
+          "pnlPct": -60.277290711114404,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 935841.369975944,
+      "totalCostBasis": 2355935.4,
+      "unrealizedPnl": -1420094.0300240559,
+      "pnlPct": -60.277290711114404,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "nomad-power-solutions-formerly-lixte-biotechnology",
+      "name": "NOMAD Power Solutions (formerly LIXTE Biotechnology)",
+      "ticker": "NMAD.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 10.5,
+          "price": 46781,
+          "value": 491316.71923737065,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 300,
+          "price": 1450.34,
+          "value": 435300.72672174656,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 926617.4459591173,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "norwegian-block-exchange",
+      "name": "Norwegian Block Exchange",
+      "ticker": "NBX.OL",
+      "country": "NO",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 19.1,
+          "price": 46781,
+          "value": 893728.5083270266,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 893728.5083270266,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "cdt-equity",
+      "name": "CDT Equity ",
+      "ticker": "CDT.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 17.9090111,
+          "price": 46781,
+          "value": 837999.6741369194,
+          "costBasis": 2002506.19,
+          "breakEvenPrice": 111815.5647354532,
+          "pnl": -1164506.5158630805,
+          "pnlPct": -58.15245524225223,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 837999.6741369194,
+      "totalCostBasis": 2002506.19,
+      "unrealizedPnl": -1164506.5158630805,
+      "pnlPct": -58.15245524225223,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "merchant-bankers-co-mbk",
+      "name": "Merchant Bankers Co (MBK)",
+      "ticker": "3121.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 17.6,
+          "price": 46781,
+          "value": 823540.4055788309,
+          "costBasis": 1932261,
+          "breakEvenPrice": 109787.55681818181,
+          "pnl": -1108720.5944211693,
+          "pnlPct": -57.37944275753478,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 823540.4055788309,
+      "totalCostBasis": 1932261,
+      "unrealizedPnl": -1108720.5944211693,
+      "pnlPct": -57.37944275753478,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "abits-group",
+      "name": "Abits Group",
+      "ticker": "ABTS.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 15.7,
+          "price": 46781,
+          "value": 734635.4754311161,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 734635.4754311161,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "value-creation",
+      "name": "Value Creation",
+      "ticker": "9238.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 15.15639919,
+          "price": 46781,
+          "value": 709199.2690935945,
+          "costBasis": 1553602.55,
+          "breakEvenPrice": 102504.72625615768,
+          "pnl": -844403.2809064055,
+          "pnlPct": -54.35130631746231,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 709199.2690935945,
+      "totalCostBasis": 1553602.55,
+      "unrealizedPnl": -844403.2809064055,
+      "pnlPct": -54.35130631746231,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "globant",
+      "name": "Globant",
+      "ticker": "GLOB.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 15,
+          "price": 46781,
+          "value": 701881.027481958,
+          "costBasis": 500000,
+          "breakEvenPrice": 33333.333333333336,
+          "pnl": 201881.02748195804,
+          "pnlPct": 40.37620549639161,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 701881.027481958,
+      "totalCostBasis": 500000,
+      "unrealizedPnl": 201881.02748195804,
+      "pnlPct": 40.37620549639161,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "cosmos-health",
+      "name": "Cosmos Health",
+      "ticker": "COSM.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 474.85,
+          "price": 1450.34,
+          "value": 689008.5002794045,
+          "costBasis": 2000000,
+          "breakEvenPrice": 4211.856375697588,
+          "pnl": -1310991.4997205955,
+          "pnlPct": -65.54957498602978,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 689008.5002794045,
+      "totalCostBasis": 2000000,
+      "unrealizedPnl": -1310991.4997205955,
+      "pnlPct": -65.54957498602978,
+      "primaryCoin": "ETH",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "kontrol-technologies",
+      "name": "Kontrol Technologies",
+      "ticker": "KNR.NE",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 14.16406341,
+          "price": 46781,
+          "value": 662765.8253020272,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 662765.8253020272,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "digital-commodities-inc",
+      "name": "Digital Commodities Inc",
+      "ticker": "DIGI.CA",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 13.08,
+          "price": 46781,
+          "value": 612040.2559642674,
+          "costBasis": 1690598,
+          "breakEvenPrice": 129250.61162079511,
+          "pnl": -1078557.7440357325,
+          "pnlPct": -63.797410385894956,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 612040.2559642674,
+      "totalCostBasis": 1690598,
+      "unrealizedPnl": -1078557.7440357325,
+      "pnlPct": -63.797410385894956,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "locate-technologies",
+      "name": "Locate Technologies",
+      "ticker": "LOC.NZ",
+      "country": "AU",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 12.3,
+          "price": 46781,
+          "value": 575542.4425352056,
+          "costBasis": 1446773.36,
+          "breakEvenPrice": 117623.85040650406,
+          "pnl": -871230.9174647945,
+          "pnlPct": -60.21889409581017,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 575542.4425352056,
+      "totalCostBasis": 1446773.36,
+      "unrealizedPnl": -871230.9174647945,
+      "pnlPct": -60.21889409581017,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "goobit-group",
+      "name": "Goobit Group",
+      "ticker": "BTCX.ST",
+      "country": "SE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 11.6491,
+          "price": 46781,
+          "value": 545085.4851493385,
+          "costBasis": 1250000,
+          "breakEvenPrice": 107304.4269514383,
+          "pnl": -704914.5148506615,
+          "pnlPct": -56.39316118805292,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 545085.4851493385,
+      "totalCostBasis": 1250000,
+      "unrealizedPnl": -704914.5148506615,
+      "pnlPct": -56.39316118805292,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "kitabo",
+      "name": "Kitabo",
+      "ticker": "3409.T",
+      "country": "JP",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 11.54,
+          "price": 46781,
+          "value": 539980.4704761198,
+          "costBasis": 1239837.22,
+          "breakEvenPrice": 107438.23396880417,
+          "pnl": -699856.7495238802,
+          "pnlPct": -56.44747054164741,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 539980.4704761198,
+      "totalCostBasis": 1239837.22,
+      "unrealizedPnl": -699856.7495238802,
+      "pnlPct": -56.44747054164741,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "blue-star-capital",
+      "name": "Blue Star Capital",
+      "ticker": "BLU.L",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 9.26732,
+          "price": 46781,
+          "value": 433637.0722402733,
+          "costBasis": 1075076.49,
+          "breakEvenPrice": 116007.26963134973,
+          "pnl": -641439.4177597268,
+          "pnlPct": -59.66453770742645,
+          "supplyPct": 0
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 72.03338,
+          "price": 1450.34,
+          "value": 104520.60887407907,
+          "costBasis": 268824.25,
+          "breakEvenPrice": 3731.939970052773,
+          "pnl": -164303.64112592093,
+          "pnlPct": -61.11935256061197,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 538157.6811143523,
+      "totalCostBasis": 1343900.74,
+      "unrealizedPnl": -805743.0588856477,
+      "pnlPct": -59.95554841986676,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "walnut-capital-limited",
+      "name": "Walnut Capital Limited",
+      "ticker": "0905.HK",
+      "country": "HK",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 10,
+          "price": 46781,
+          "value": 467920.684987972,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 467920.684987972,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "sato-technologies-corp",
+      "name": "SATO Technologies Corp",
+      "ticker": "SATO.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 9,
+          "price": 46781,
+          "value": 421128.61648917483,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 421128.61648917483,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "athena-bitcoin-global",
+      "name": "Athena Bitcoin Global",
+      "ticker": "ABIT",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 9,
+          "price": 46781,
+          "value": 421128.61648917483,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 421128.61648917483,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "gstechnologies",
+      "name": "GSTechnologies",
+      "ticker": "GST.L",
+      "country": "AU",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 8.8,
+          "price": 46781,
+          "value": 411770.20278941543,
+          "costBasis": 999617.9,
+          "breakEvenPrice": 113592.94318181818,
+          "pnl": -587847.6972105845,
+          "pnlPct": -58.80723996745002,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 411770.20278941543,
+      "totalCostBasis": 999617.9,
+      "unrealizedPnl": -587847.6972105845,
+      "pnlPct": -58.80723996745002,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "jasmine-international-pcl",
+      "name": "Jasmine International PCL",
+      "ticker": "JAS.BK",
+      "country": "TH",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 8.66,
+          "price": 46781,
+          "value": 405219.3131995838,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 405219.3131995838,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "cathedra-bitcoin-acquired-by-sphere-3d-corp",
+      "name": "Cathedra Bitcoin (acquired by Sphere 3D Corp)",
+      "ticker": "CBIT.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 7.57,
+          "price": 46781,
+          "value": 354215.95853589487,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 354215.95853589487,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "refine-group",
+      "name": "Refine Group",
+      "ticker": "REFINE.ST",
+      "country": "SE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 7.18,
+          "price": 46781,
+          "value": 335967.0518213639,
+          "costBasis": 829902.15,
+          "breakEvenPrice": 115585.25766016713,
+          "pnl": -493935.0981786361,
+          "pnlPct": -59.5172693767134,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 335967.0518213639,
+      "totalCostBasis": 829902.15,
+      "unrealizedPnl": -493935.0981786361,
+      "pnlPct": -59.5172693767134,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "where-food-comes-from",
+      "name": "Where Food Comes From",
+      "ticker": "WFCF.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 7.007874015748,
+          "price": 46781,
+          "value": 327912.92097582144,
+          "costBasis": 178000,
+          "breakEvenPrice": 25400.000000000113,
+          "pnl": 149912.92097582144,
+          "pnlPct": 84.22074212124801,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 327912.92097582144,
+      "totalCostBasis": 178000,
+      "unrealizedPnl": 149912.92097582144,
+      "pnlPct": 84.22074212124801,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "al-abraaj-restaurants-group",
+      "name": "Al Abraaj Restaurants Group",
+      "ticker": "ABRAAJ.BH",
+      "country": "BH",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 7,
+          "price": 46781,
+          "value": 327544.47949158045,
+          "costBasis": 684200,
+          "breakEvenPrice": 97742.85714285714,
+          "pnl": -356655.52050841955,
+          "pnlPct": -52.12737803396953,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 327544.47949158045,
+      "totalCostBasis": 684200,
+      "unrealizedPnl": -356655.52050841955,
+      "pnlPct": -52.12737803396953,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "autris",
+      "name": "Autris",
+      "ticker": "AUTR.US",
+      "country": "PA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 6.98598661,
+          "price": 46781,
+          "value": 326888.7639868001,
+          "costBasis": 357321,
+          "breakEvenPrice": 51148.25148512559,
+          "pnl": -30432.2360131999,
+          "pnlPct": -8.516777914872034,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 326888.7639868001,
+      "totalCostBasis": 357321,
+      "unrealizedPnl": -30432.2360131999,
+      "pnlPct": -8.516777914872034,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "greenmerc",
+      "name": "GreenMerc",
+      "ticker": "GMERCB.SE",
+      "country": "SE",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 6.2,
+          "price": 46781,
+          "value": 290110.82469254266,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 290110.82469254266,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "onemednet-corporation",
+      "name": "OneMedNet Corporation",
+      "ticker": "ONMD.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 6,
+          "price": 46781,
+          "value": 280752.4109927832,
+          "costBasis": 653000,
+          "breakEvenPrice": 108833.33333333333,
+          "pnl": -372247.5890072168,
+          "pnlPct": -57.00575635638848,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 280752.4109927832,
+      "totalCostBasis": 653000,
+      "unrealizedPnl": -372247.5890072168,
+      "pnlPct": -57.00575635638848,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "tap-global",
+      "name": "Tap Global",
+      "ticker": "TAP.L",
+      "country": "GB",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 5,
+          "price": 46781,
+          "value": 233960.342493986,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 233960.342493986,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "banxa-holdings-acquired-by-osl-group",
+      "name": "Banxa Holdings (acquired by OSL Group)",
+      "ticker": "BNXA.V",
+      "country": "CA",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 4,
+          "price": 46781,
+          "value": 187168.27399518882,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 187168.27399518882,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "terawulf",
+      "name": "TeraWulf",
+      "ticker": "WULF.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 4,
+          "price": 46781,
+          "value": 187168.27399518882,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 187168.27399518882,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "green-minerals-as",
+      "name": "Green Minerals AS",
+      "ticker": "GEM.OL",
+      "country": "NO",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 4,
+          "price": 46781,
+          "value": 187168.27399518882,
+          "costBasis": 416784.75,
+          "breakEvenPrice": 104196.1875,
+          "pnl": -229616.47600481118,
+          "pnlPct": -55.09234107169496,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 187168.27399518882,
+      "totalCostBasis": 416784.75,
+      "unrealizedPnl": -229616.47600481118,
+      "pnlPct": -55.09234107169496,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "333d",
+      "name": "333D",
+      "ticker": "T3D.AX",
+      "country": "AU",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 2.01830401,
+          "price": 46781,
+          "value": 94440.61948731708,
+          "costBasis": 241113.99,
+          "breakEvenPrice": 119463.66295927836,
+          "pnl": -146673.37051268292,
+          "pnlPct": -60.8315471502433,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 94440.61948731708,
+      "totalCostBasis": 241113.99,
+      "unrealizedPnl": -146673.37051268292,
+      "pnlPct": -60.8315471502433,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": false
+    },
+    {
+      "id": "phunware",
+      "name": "Phunware",
+      "ticker": "PHUN.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 0.82,
+          "price": 46781,
+          "value": 38369.496169013706,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        },
+        {
+          "coin": "ETH",
+          "coinId": "ethereum",
+          "amount": 8.02,
+          "price": 1450.34,
+          "value": 11637.03942769469,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 50006.535596708396,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    },
+    {
+      "id": "gamestop-corp",
+      "name": "GameStop Corp.",
+      "ticker": "GME.US",
+      "country": "US",
+      "type": "public_company",
+      "holdings": [
+        {
+          "coin": "BTC",
+          "coinId": "bitcoin",
+          "amount": 1,
+          "price": 46781,
+          "value": 46792.068498797205,
+          "costBasis": null,
+          "breakEvenPrice": null,
+          "pnl": null,
+          "pnlPct": null,
+          "supplyPct": 0
+        }
+      ],
+      "totalValue": 46792.068498797205,
+      "totalCostBasis": null,
+      "unrealizedPnl": null,
+      "pnlPct": null,
+      "primaryCoin": "BTC",
+      "costBasisUnknown": true
+    }
+  ]
+}
