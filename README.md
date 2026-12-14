@@ -4,6 +4,8 @@ The [hackathon first-place plan](HACKATHON_PLAN.md) tracks the judging criteria,
 
 The field note links to `/api/survival/evidence?checkpoint=7d`, which returns the individual observed pools behind the seven-day rates, both thresholds, exact counts, and a SHA-256 digest of the sorted observations. It does not claim an onchain anchor until one is actually verified.
 
+**New trader research workflow — Exit Reality Lab.** Paste any Solana mint in the search bar, open its token page, and enter a position size in the first tab. The lab scans up to 200 CoinGecko-indexed pools and selects the venue with the highest screened capacity, using the smaller of 2% of reserves and 25% of trailing 24-hour volume. It reveals the top five pools by reserves so aggregate liquidity cannot hide fragmentation, and places the reading beside the sampled seven-day cohort. It produces a copyable dated evidence brief. The boundaries are screening assumptions, not slippage quotes or a prediction that an exit will fill. This is the separate feature developed during the December 2026 hackathon window.
+
 Five views on Solana built on live [CoinGecko API](https://www.coingecko.com/en/api) data: launch survival, sector rotation, treasury cost basis, embeddable charts, and a daily recap generator.
 
 The thing that makes it different is what it refuses to do. Every number shows the sample it came from, and anything the data cannot yet support is rendered as `accruing` rather than estimated, interpolated, or filled with a plausible-looking guess.
@@ -14,6 +16,7 @@ The thing that makes it different is what it refuses to do. Every number shows t
 
 | Module | Question it answers | Key CoinGecko data |
 |---|---|---|
+| **Exit Reality Lab** | For a position size, how much of the deepest pool's reserves and 24h trading would it represent? Where is liquidity split across venues? | `onchain/networks/solana/tokens/{mint}/pools` |
 | **Launchpad Survival Study** | How many new Solana pools still hold real liquidity after 1h / 6h / 24h / 7d / 30d, by launchpad? | `onchain/networks/solana/new_pools`, `pools/multi`, `pools/{addr}/ohlcv` |
 | **Narrative Rotation Tracker** | Which Solana sectors are gaining and losing share of market cap? | `coins/markets` with multi-window price change |
 | **Live Chart Embeds** | Drop-in charts for a newsletter that stay current after publishing | `coins/{id}/ohlc`, `coins/{id}/market_chart`, pool OHLCV |

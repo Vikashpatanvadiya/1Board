@@ -58,6 +58,15 @@ export interface TokenVerdict {
   fdv: number | null;
   volume24h: number | null;
   liquidityUsd: number | null;
+  /** Deepest observed pool, as distinct from liquidity summed across pools. */
+  primaryPoolAddress?: string | null;
+  primaryPoolDex?: string | null;
+  primaryPoolReserveUsd?: number | null;
+  primaryPoolVolume24hUsd?: number | null;
+  /** Largest indexed pools by reserves; limited to the first 200 indexed pools. */
+  poolCapacity?: Array<{ address: string; dex: string | null; reserveUsd: number; volume24hUsd: number | null }>;
+  indexedPoolCount?: number;
+  bestScreenedPool?: { address: string; dex: string | null; reserveUsd: number; volume24hUsd: number; screenedCapacityUsd: number } | null;
   /** ISO string of when the primary (max-reserve) pool was created. */
   primaryPoolCreatedAt: string | null;
   /** ISO string of when the token was first seen on-chain (from DAS / signatures). null if unresolvable. */

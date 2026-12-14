@@ -7,8 +7,8 @@
 | Field | Value |
 |-------|-------|
 | Slug | solana-pool-survival-field-notes |
-| Name | Solana Long-Tail Field Notes |
-| One-liner | Show whether sampled Solana pools retain real trading activity after launch, with dated evidence that readers can inspect and stamp onchain. |
+| Name | 1Board — Exit Reality Lab |
+| One-liner | Test a Solana position against observed pool reserves and trading, inspect venue fragmentation, and compare the reading with dated survival cohorts. |
 | Why crypto | Solana pool creation, liquidity, activity, and the proof timestamp are onchain facts. |
 | Track | Analytics, Data & Media with CoinGecko Data |
 | Completed at | 2026-12-14T12:00:00Z |
@@ -19,7 +19,8 @@
 - [x] Separate reserve retention from recent trading activity
 - [x] Solana Action for stamping a captured reading into a Memo
 - [x] Shareable field note with denominator, thresholds, timestamp, and limitations
-- [ ] Survival × activity comparison map by launchpad
+- [x] Survival × activity comparison map by launchpad
+- [x] Exit Reality Lab: size-specific reserve and trading pressure with venue breakdown
 - [ ] Public verification route showing the captured claim and memo proof together
 - [ ] Public deployment, screenshots, and three-minute judge demo
 

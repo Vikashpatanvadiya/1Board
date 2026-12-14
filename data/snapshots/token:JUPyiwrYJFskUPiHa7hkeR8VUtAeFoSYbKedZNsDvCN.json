@@ -4,16 +4,60 @@
   "name": "Jupiter",
   "symbol": "JUP",
   "logoUrl": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
-  "priceUsd": 0.196754,
-  "change24h": 3.32818,
-  "marketCap": 652859678,
-  "fdv": 1349529648,
-  "volume24h": 37282590,
-  "liquidityUsd": 3501202.107999998,
+  "priceUsd": 0.199127,
+  "change24h": -1.24347,
+  "marketCap": 661107249,
+  "fdv": 1366578246,
+  "volume24h": 29666729,
+  "liquidityUsd": 3418117.8325999985,
+  "primaryPoolAddress": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+  "primaryPoolDex": "meteora",
+  "primaryPoolReserveUsd": 1359365.2324,
+  "primaryPoolVolume24hUsd": 329178.396385582,
+  "poolCapacity": [
+    {
+      "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+      "dex": "meteora",
+      "reserveUsd": 1359365.2324,
+      "volume24hUsd": 329178.396385582
+    },
+    {
+      "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+      "dex": "orca",
+      "reserveUsd": 412421.2388,
+      "volume24hUsd": 515917.618675591
+    },
+    {
+      "address": "2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL",
+      "dex": "meteora",
+      "reserveUsd": 293108.4954,
+      "volume24hUsd": 0.00004030721985
+    },
+    {
+      "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+      "dex": "meteora",
+      "reserveUsd": 172224.6931,
+      "volume24hUsd": 72200.5514820299
+    },
+    {
+      "address": "HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU",
+      "dex": "meteora",
+      "reserveUsd": 158570.8457,
+      "volume24hUsd": 39936.4774263334
+    }
+  ],
+  "indexedPoolCount": 200,
+  "bestScreenedPool": {
+    "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+    "dex": "meteora",
+    "reserveUsd": 1359365.2324,
+    "volume24hUsd": 329178.396385582,
+    "screenedCapacityUsd": 27187.304648
+  },
   "primaryPoolCreatedAt": "2024-03-19T03:11:43Z",
   "tokenFirstSeen": null,
   "verdict": "unknown",
-  "rankScore": 20.587089999999996,
+  "rankScore": 20.585079999999998,
   "survival": {
     "score": null,
     "liquidityRetention": null,
@@ -28,21 +72,21 @@
     ]
   },
   "concentration": {
-    "top10Pct": 0.6470970000000001,
-    "top50Pct": 0.6470970000000001,
+    "top10Pct": 0.6471640000000001,
+    "top50Pct": 0.6471640000000001,
     "lpWalletPct": null,
-    "holderCount": 824493,
+    "holderCount": 824408,
     "risk": "high"
   },
   "deployer": {
-    "address": null,
+    "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
     "priorLaunches": 0,
     "survivors": 0,
     "deadWithin7d": 0,
     "unverified": 0,
     "trustRatio": null,
     "status": "known",
-    "reason": "Mint authority is revoked (immutable supply). Deployer wallet lookup was inconclusive, but revoked authority is a positive trust signal."
+    "reason": "Deployer authority: 61aq58…s5xHXV. No prior launches found in DAS index — history may be incomplete for this authority type."
   },
   "washFlags": {
     "volumeOverLiquidity": false,
@@ -59,6 +103,6 @@
     "holder-data",
     "deployer-history"
   ],
-  "generatedAt": "2026-12-12T07:03:32.806Z",
+  "generatedAt": "2026-12-14T12:49:39.822Z",
   "stale": false
 }

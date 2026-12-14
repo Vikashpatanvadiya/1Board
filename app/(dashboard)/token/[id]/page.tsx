@@ -9,6 +9,7 @@ import { VerdictChip } from "@/components/modules/VerdictChip";
 import { SurvivalScorecard } from "@/components/modules/SurvivalScorecard";
 import { HolderChart } from "@/components/modules/HolderChart";
 import { DeployerHistoryPanel } from "@/components/modules/DeployerHistory";
+import { ExitRealityLab } from "@/components/modules/ExitRealityLab";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { LoadingPanel, ErrorPanel, EmptyPanel } from "@/components/ui/DataState";
@@ -20,7 +21,7 @@ const PriceLineChart = dynamic(
   { ssr: false, loading: () => <div className="h-48 animate-pulse rounded-lg bg-raised" /> }
 );
 
-type Tab = "overview" | "survival" | "risk" | "narrative";
+type Tab = "exit" | "overview" | "survival" | "risk" | "narrative";
 
 function copyToClipboard(s: string) {
   navigator.clipboard.writeText(s).catch(() => {});
@@ -29,7 +30,7 @@ function copyToClipboard(s: string) {
 export default function TokenPage() {
   const params = useParams();
   const mint = Array.isArray(params.id) ? params.id[0] : params.id;
-  const [tab, setTab] = useState<Tab>("overview");
+  const [tab, setTab] = useState<Tab>("exit");
   const [copied, setCopied] = useState(false);
 
   const { data: verdict, error, isLoading } = useTokenVerdict(mint);
@@ -53,6 +54,7 @@ export default function TokenPage() {
   }
 
   const TABS: { key: Tab; label: string }[] = [
+    { key: "exit", label: "Exit Lab" },
     { key: "overview", label: "Overview" },
     { key: "survival", label: "Survival" },
     { key: "risk", label: "Risk" },
@@ -114,7 +116,7 @@ export default function TokenPage() {
 
           {/* Headline */}
           {verdict?.headline && (
-            <div className="flex-1 min-w-0 rounded-lg bg-raised px-3 py-2 text-sm text-fg-soft">
+            <div className="w-full rounded-lg bg-raised px-3 py-2 text-sm text-fg-soft lg:min-w-0 lg:flex-1">
               {verdict.headline}
             </div>
           )}
@@ -236,6 +238,8 @@ export default function TokenPage() {
               </button>
             ))}
           </div>
+
+          {tab === "exit" && <ExitRealityLab token={verdict} />}
 
           {/* ── OVERVIEW TAB ── */}
           {tab === "overview" && (

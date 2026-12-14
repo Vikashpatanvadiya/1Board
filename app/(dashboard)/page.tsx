@@ -33,9 +33,14 @@ export default function OverviewPage() {
           Solana Long-Tail Terminal
         </h1>
         <p className="mt-1 max-w-2xl text-sm text-fg-soft">
-          Follow sampled Solana pools from launch through age checkpoints, then inspect
-          liquidity and trading separately. Paste a mint above to investigate a token.
+          Paste any Solana mint above and enter a position size in Exit Reality Lab.
+          See which indexed pool has the best reserve and trading capacity for the number,
+          then inspect how liquidity is split across venues.
         </p>
+        <div className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
+          <a href="/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" className="rounded-lg bg-gold px-4 py-2 text-[#0d0e11] hover:opacity-90">Try Exit Lab with JUP →</a>
+          <a href="/token/8z4FKadschYCw1WbKmQ9tJS7BbzJtagCqtipDQBmpump" className="rounded-lg border border-line px-4 py-2 text-fg-soft hover:border-gold hover:text-gold">Compare a pool with no recent trading</a>
+        </div>
         {sevenDay?.sampleSize && sevenDay.pct !== null && sevenDay.activePct !== null ? (
           <a href="/field-note" className="mt-5 block max-w-2xl rounded-xl border border-gold/40 bg-gold-muted p-5 hover:border-gold">
             <span className="text-xs font-semibold uppercase tracking-widest text-gold">Latest captured finding · {capturedLabel ?? "cohort snapshot"}</span>

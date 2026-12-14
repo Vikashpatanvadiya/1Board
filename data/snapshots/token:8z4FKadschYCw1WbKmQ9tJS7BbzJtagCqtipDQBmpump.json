@@ -4,28 +4,42 @@
   "name": "The Greater Fool",
   "symbol": "FOOL",
   "logoUrl": "https://assets.geckoterminal.com/89x93cpx7mk3t0qe5tbnbbzpcqoz",
-  "priceUsd": 0.000001682063982,
+  "priceUsd": null,
   "change24h": null,
   "marketCap": null,
-  "fdv": 1682.063982,
+  "fdv": null,
   "volume24h": null,
   "liquidityUsd": 1338.0936,
+  "primaryPoolAddress": "DDsc1hXmrfK1wUT1wxiFhLnGi1WLkYU2PA88uicP4Zj6",
+  "primaryPoolDex": "pump-fun",
+  "primaryPoolReserveUsd": 1338.0936,
+  "primaryPoolVolume24hUsd": 0,
+  "poolCapacity": [
+    {
+      "address": "DDsc1hXmrfK1wUT1wxiFhLnGi1WLkYU2PA88uicP4Zj6",
+      "dex": "pump-fun",
+      "reserveUsd": 1338.0936,
+      "volume24hUsd": 0
+    }
+  ],
+  "indexedPoolCount": 1,
+  "bestScreenedPool": null,
   "primaryPoolCreatedAt": "2026-12-06T11:48:47Z",
   "tokenFirstSeen": null,
   "verdict": "avoid",
-  "rankScore": 42,
+  "rankScore": 37.5,
   "survival": {
-    "score": 64,
+    "score": 55,
     "liquidityRetention": 0.9942054852309156,
-    "holderGrowthNorm": null,
-    "ageFactor": 0.19662037037037036,
+    "holderGrowthNorm": 0.1,
+    "ageFactor": 0.26743055555555556,
     "volumeRetention": null,
     "status": "scored",
     "reasons": [
-      "Holder growth not available; neutral value used.",
       "Volume retention not available (less than 8 days of data); neutral value used.",
       "Retained 99% of initial liquidity.",
-      "Pool age factor: 5.9 days (max 30d)."
+      "Pool age factor: 8 days (max 30d).",
+      "Holder growth ratio: 10%."
     ]
   },
   "concentration": {
@@ -61,6 +75,6 @@
     "holder-data",
     "deployer-history"
   ],
-  "generatedAt": "2026-12-12T12:16:17.600Z",
+  "generatedAt": "2026-12-14T12:49:49.190Z",
   "stale": false
 }

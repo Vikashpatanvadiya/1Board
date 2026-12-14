@@ -30,6 +30,7 @@ import {
   HEADLINES,
 } from "@/lib/analytics/verdict";
 import { inferSector } from "@/lib/analytics/sector-infer";
+import { selectBestScreenedPool } from "@/lib/analytics/exit-reality";
 import { loadRegistry } from "@/lib/analytics/survival";
 import { COIN_SECTOR } from "@/lib/sector-mapping";
 import type { TokenVerdict, SurvivalScore, ConcentrationScore, DeployerHistory } from "@/lib/types/terminal";
@@ -136,6 +137,12 @@ export async function GET(
     let liquidityUsd: number | null = null;
     let topPoolAddress: string | null = null;
     let topPoolCreatedAt: string | null = null;
+    let topPoolDex: string | null = null;
+    let topPoolReserveUsd: number | null = null;
+    let topPoolVolume24hUsd: number | null = null;
+    let poolCapacity: NonNullable<TokenVerdict["poolCapacity"]> = [];
+    let indexedPoolCount = 0;
+    let bestScreenedPool: NonNullable<TokenVerdict["bestScreenedPool"]> | null = null;
 
     try {
       const allPools = await getAllTokenPools(mint, 10); // up to 10 pages = 200 pools
@@ -143,14 +150,29 @@ export async function GET(
 
       let totalLiq = 0;
       let maxReserve = -1;
+      indexedPoolCount = allPools.data.length;
 
       for (const p of allPools.data) {
         const reserve = parseFloat(p.attributes.reserve_in_usd ?? "0");
         if (Number.isFinite(reserve) && reserve >= 0) totalLiq += reserve;
+        const observedVolume = Number(p.attributes.volume_usd?.h24);
+        if (Number.isFinite(reserve) && reserve >= 0 && p.attributes.address) {
+          const candidate = {
+            address: p.attributes.address,
+            dex: p.relationships?.dex?.data?.id ?? null,
+            reserveUsd: reserve,
+            volume24hUsd: p.attributes.volume_usd?.h24 != null && Number.isFinite(observedVolume) && observedVolume >= 0 ? observedVolume : null,
+          };
+          poolCapacity.push(candidate);
+        }
 
         if (reserve > maxReserve) {
           maxReserve = reserve;
           topPoolAddress = p.attributes.address;
+          topPoolDex = p.relationships?.dex?.data?.id ?? null;
+          topPoolReserveUsd = Number.isFinite(reserve) && reserve >= 0 ? reserve : null;
+          const poolVolume = Number(p.attributes.volume_usd?.h24);
+          topPoolVolume24hUsd = p.attributes.volume_usd?.h24 != null && Number.isFinite(poolVolume) && poolVolume >= 0 ? poolVolume : null;
           // pool_created_at is ISO-8601 from CoinGecko. Guard null explicitly.
           // null → "unknown age", NOT "younger than 24h"
           topPoolCreatedAt = p.attributes.pool_created_at ?? null;
@@ -158,6 +180,8 @@ export async function GET(
       }
 
       if (totalLiq > 0) liquidityUsd = totalLiq;
+      bestScreenedPool = selectBestScreenedPool(poolCapacity);
+      poolCapacity = poolCapacity.sort((a, b) => b.reserveUsd - a.reserveUsd).slice(0, 5);
     } catch (poolErr) {
       console.warn("[/api/token] pool fetch failed:", poolErr);
     }
@@ -406,6 +430,13 @@ export async function GET(
       fdv,
       volume24h,
       liquidityUsd,
+      primaryPoolAddress: topPoolAddress,
+      primaryPoolDex: topPoolDex,
+      primaryPoolReserveUsd: topPoolReserveUsd,
+      primaryPoolVolume24hUsd: topPoolVolume24hUsd,
+      poolCapacity,
+      indexedPoolCount,
+      bestScreenedPool,
       primaryPoolCreatedAt: topPoolCreatedAt,
       tokenFirstSeen,
       verdict,

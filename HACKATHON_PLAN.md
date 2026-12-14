@@ -12,6 +12,12 @@ Current as of 14 December 2026. Track: Analytics, Data & Media. Submission windo
 6. **Meaningful Solana use.** The analysis uses Solana pool data; the token terminal resolves Solana mints and the Action can publish a dated claim to a Solana memo.
 7. **Submission polish.** Public repo, live app, clear README, two to four current screenshots, accessible video, and explicit post-1-December work if the project predates the build window.
 
+## Differentiating product workflow
+
+The original field note proves that retained pool reserves can coexist with no meaningful trading. The new **Exit Reality Lab** turns that insight into a reusable research workflow for a trader: paste any Solana mint, enter a position size, inspect the indexed venue with the highest screened capacity under explicit reserve and volume thresholds, see liquidity fragmented across the five deepest pools, and copy a dated evidence brief. It uses CoinGecko's pool data as the product's input. It does not treat pooled reserves as a single executable quote or present a sample's seven-day rate as a token-specific forecast.
+
+This adapts [YieldCompass's](https://colosseum.com/projects/explore/yieldcompass) demonstrated pattern of moving from a broad risk map to a granular comparison and explicit methodology. The distinction here is a size-specific liquidity and activity question for Solana long-tail tokens. Winner status is evidence of a compelling product pattern, not evidence that this feature will win.
+
 These are priorities inferred from the [track criteria](https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data). The Colosseum Hall of Fame page did not expose a reliable winner list at review time; no feature is copied from an unverified winner.
 
 ## Required submission checklist
@@ -58,7 +64,7 @@ The strongest gap is not another token dashboard. It is a dated, inspectable ans
 
 ## Current blockers
 
-This workspace has no configured Git remote or verified live deployment. The field note is implemented locally; it is not yet a public demo. A first-place claim would require judging and cannot be promised.
+The public GitHub repository is [1Board](https://github.com/Vikashpatanvadiya/1Board). There is no verified live deployment, and the user has asked to defer publishing while product features are built. A first-place claim would require judging and cannot be promised.
 
 ## Latest local verification
 
