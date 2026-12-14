@@ -15,7 +15,7 @@ export function Button({
     "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none ";
   const variants = {
     primary:
-      "bg-gold text-[#0B0E11] hover:bg-[#c49a3a] active:bg-[#b8903a]",
+      "bg-gold text-base hover:opacity-90 active:opacity-80",
     ghost:
       "border border-line text-fg-soft hover:border-line-strong hover:bg-raised hover:text-fg",
   };

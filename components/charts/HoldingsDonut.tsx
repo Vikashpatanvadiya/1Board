@@ -2,7 +2,7 @@
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
-const COLORS = ["#D4A843", "#3B82F6", "#8B5CF6", "#22C55E", "#EC4899"];
+const COLORS = ["var(--chart-line-1)", "var(--chart-line-4)", "var(--chart-line-3)", "var(--chart-line-2)", "var(--chart-line-5)"];
 
 interface HoldingsDonutProps {
   data: { coin: string; value: number }[];

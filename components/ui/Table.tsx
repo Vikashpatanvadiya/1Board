@@ -1,3 +1,5 @@
+import { Term } from "@/components/onboarding/Term";
+import { glossaryForLabel } from "@/lib/glossary";
 import { ReactNode, TdHTMLAttributes } from "react";
 
 interface TableProps {
@@ -20,7 +22,11 @@ export function Table({ head, children, minWidth }: TableProps) {
                 key={h}
                 className="whitespace-nowrap px-3 py-2.5 text-xs font-medium uppercase tracking-wide text-fg-faint"
               >
-                {h}
+                {glossaryForLabel(h) ? (
+                  <Term term={glossaryForLabel(h)!}>{h}</Term>
+                ) : (
+                  h
+                )}
               </th>
             ))}
           </tr>
@@ -58,7 +64,10 @@ interface TdProps extends TdHTMLAttributes<HTMLTableCellElement> {
 
 export function Td({ children, className = "", ...props }: TdProps) {
   return (
-    <td className={"tnum whitespace-nowrap px-3 py-2.5 " + className} {...props}>
+    <td
+      className={"tnum whitespace-nowrap px-3 py-2.5 " + className}
+      {...props}
+    >
       {children}
     </td>
   );

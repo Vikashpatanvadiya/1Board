@@ -39,7 +39,7 @@ export default function MarketPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Market Intelligence</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Market pulse</h1>
         <p className="mt-1 max-w-2xl text-sm text-fg-soft">
           Global crypto market cap, Fear &amp; Greed index, and DeFi market data —
           all from CoinGecko Pro endpoints.

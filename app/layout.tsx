@@ -3,9 +3,9 @@ import "./globals.css";
 import { AgentationToolbar } from "./AgentationToolbar";
 
 export const metadata: Metadata = {
-  title: "Solana Dashboard",
+  title: { default: "Control | Understand the market", template: "%s | Control" },
   description:
-    "Solana analytics: launchpad survival, narrative rotation, live chart embeds, treasury risk, and daily AI recaps.",
+    "Discover Solana markets, understand liquidity, and test a position before you decide. Live analytics powered by CoinGecko.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

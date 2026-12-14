@@ -281,7 +281,7 @@ function Header() {
   return (
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">
-        Treasury Risk Tracker
+        Company holdings Tracker
       </h1>
       <p className="mt-1 text-sm text-fg-soft">
         Public companies holding SOL, BTC and ETH — what they paid, what it is

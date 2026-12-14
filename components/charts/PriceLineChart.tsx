@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { ChartTheme } from "./CandlestickChart";
+import { chartPalette } from "@/lib/chart-palette";
 import { chartPriceFormat } from "@/lib/chart-precision";
 
 interface PriceLineChartProps {
@@ -22,8 +23,7 @@ export function PriceLineChart({
     if (!containerRef.current) return;
 
     let cancelled = false;
-    const grid = theme === "dark" ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.06)";
-    const border = theme === "dark" ? "#1F2937" : "#E5E7EB";
+    const palette = chartPalette(containerRef.current, theme);
 
     import("lightweight-charts").then((mod) => {
       if (cancelled || !containerRef.current) return;
@@ -34,23 +34,30 @@ export function PriceLineChart({
         autoSize: true,
         layout: {
           background: { color: "transparent" } as never,
-          textColor: "#6B7280",
-          fontFamily: "var(--font-jetbrains), ui-monospace, monospace",
-          fontSize: 11,
+          textColor: palette.text,
+          fontFamily: "Geist Mono, ui-monospace, monospace",
+          fontSize: 12,
         },
         grid: {
-          vertLines: { color: grid },
-          horzLines: { color: grid },
+          vertLines: { visible: false },
+          horzLines: { color: palette.grid },
         },
-        rightPriceScale: { borderColor: border },
-        timeScale: { borderColor: border, timeVisible: true },
+        crosshair: {
+          vertLine: { color: palette.crosshair, style: 2 },
+          horzLine: { color: palette.crosshair, style: 2 },
+        },
+        rightPriceScale: {
+          borderVisible: false,
+          scaleMargins: { top: 0.12, bottom: 0.1 },
+        },
+        timeScale: { borderColor: palette.border, timeVisible: true },
       });
 
       const area = chart.addAreaSeries({
-        priceFormat: chartPriceFormat(data.map(row => row.value)),
-        lineColor: "#D4A843",
-        topColor: "rgba(212, 168, 67, 0.2)",
-        bottomColor: "rgba(212, 168, 67, 0.02)",
+        priceFormat: chartPriceFormat(data.map((row) => row.value)),
+        lineColor: palette.line,
+        topColor: palette.areaTop,
+        bottomColor: palette.areaBottom,
         lineWidth: 2,
       });
       area.setData(data as never);

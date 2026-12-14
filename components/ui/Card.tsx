@@ -9,7 +9,7 @@ export function Card({ children, className = "" }: CardProps) {
   return (
     <div
       className={
-        "rounded-xl border border-line bg-panel p-5 " + className
+        "control-card p-5 md:p-6 " + className
       }
     >
       {children}

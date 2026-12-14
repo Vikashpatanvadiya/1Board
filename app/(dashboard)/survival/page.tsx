@@ -282,7 +282,7 @@ function Header() {
   return (
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">
-        Launchpad Survival Study
+        Pool survival Study
       </h1>
       <p className="mt-1 text-sm text-fg-soft">
         A sampled cohort of new Solana pools, followed forward to see how many

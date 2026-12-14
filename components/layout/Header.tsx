@@ -1,44 +1,49 @@
 "use client";
-
-import { useUsage } from "@/lib/api";
-import { Badge } from "@/components/ui/Badge";
+import { Menu, CircleHelp, Play } from "lucide-react";
 import { ConnectButton } from "@/components/solana/ConnectButton";
 import { GlobalSearch } from "@/components/layout/GlobalSearch";
-
-export function Header({ onMenu }: { onMenu: () => void }) {
-  const { data } = useUsage();
-
-  const used = data?.used ?? 0;
-  const limit = data?.limit ?? 0;
-  const pct = limit > 0 ? Math.round((used / limit) * 100) : 0;
-  const tone = pct >= 90 ? "negative" : pct >= 70 ? "gold" : "positive";
-
+import { Button } from "@/components/primitives/button";
+import { useGuide } from "@/components/onboarding/ProductGuide";
+export function Header({
+  onMenu,
+  open = false,
+}: {
+  onMenu: () => void;
+  open?: boolean;
+}) {
+  const { startTour, openGlossary } = useGuide();
   return (
-    <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-panel/80 px-4 py-3 backdrop-blur md:px-6">
-      <button
+    <header className="sticky top-0 z-30 flex min-h-20 items-center gap-3 border-b border-line bg-base px-4 md:px-8">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="lg:hidden"
         onClick={onMenu}
-        className="rounded-lg border border-line p-2 text-fg-soft transition-colors hover:border-line-strong lg:hidden"
-        aria-label="Open menu"
+        id="control-open-navigation"
+        aria-controls="control-mobile-navigation"
+        aria-expanded={open}
+        aria-label="Open navigation"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-
-      {/* Global search — takes up the middle of the header */}
+        <Menu />
+      </Button>
       <GlobalSearch />
-
-      <div className="ml-auto flex items-center gap-3 shrink-0">
-        {!data ? null : !data.configured ? (
-          <Badge tone="negative">no API key</Badge>
-        ) : (
-          <>
-            <span className="tnum hidden font-mono text-xs text-fg-soft sm:block">
-              {used.toLocaleString()} / {limit.toLocaleString()}
-            </span>
-            <Badge tone={tone}>{pct}%</Badge>
-          </>
-        )}
+      <div className="ml-auto flex shrink-0 items-center gap-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={openGlossary}
+          aria-label="Explain market terms"
+        >
+          <CircleHelp />
+        </Button>
+        <Button
+          variant="ghost"
+          className="hidden sm:inline-flex"
+          onClick={startTour}
+        >
+          <Play data-icon="inline-start" />
+          Take a tour
+        </Button>
         <ConnectButton />
       </div>
     </header>

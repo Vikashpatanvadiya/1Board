@@ -28,7 +28,7 @@ export function TrendingWidget() {
           </span>
         }
       >
-        🔥 Trending (24h)
+        Trending in the last 24h
       </CardTitle>
 
       {/* Tab bar */}

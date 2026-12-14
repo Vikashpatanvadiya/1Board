@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Live Chart Embed — Solana Dashboard",
+  title: "Live Chart Embed | Control",
   description: "Embeddable live chart. Data by CoinGecko.",
   robots: { index: false },
 };

@@ -1,4 +1,6 @@
-# 1Board — Solana Long-Tail Analytics
+# Control — Solana Market Intelligence
+
+**Interface:** Control uses an original caret identity, self-hosted Geist fonts, shadcn/ui primitives, grouped navigation, a four-step research tour, and a searchable glossary with hover and tap explanations. Start at `/`, explore markets in `/discover`, inspect them in `/token`, and track changes in `/watchlist`. Design tokens and reference attribution are in [brand.md](brand.md).
 
 See the [review remediation checklist](docs/FIX_CHECKLIST.md) and [analytical scope and scoring version 2](docs/ANALYTICAL_SCOPE.md) for data-quality guarantees, coverage limits, and the screening methodology.
 

@@ -20,7 +20,7 @@ export function NewlyListedCoins({ limit = 20 }: { limit?: number }) {
           )
         }
       >
-        🆕 Recently Listed
+        Recently listed
       </CardTitle>
 
       {error && <ErrorPanel error={error} />}

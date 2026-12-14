@@ -347,7 +347,7 @@ function Header() {
   return (
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">
-        Narrative Rotation Tracker
+        Sector rotation Tracker
       </h1>
       <p className="mt-1 text-sm text-fg-soft">
         Which Solana sectors are gaining and losing share of the market — and

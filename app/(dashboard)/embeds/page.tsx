@@ -110,7 +110,7 @@ export default function EmbedsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Live Chart Embeds</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Live Chart studio</h1>
         <p className="mt-1 text-sm text-fg-soft">
           Drop-in charts for newsletters and blog posts. Each embed fetches live data on load
           and refreshes every 60–300 s — no republishing needed.

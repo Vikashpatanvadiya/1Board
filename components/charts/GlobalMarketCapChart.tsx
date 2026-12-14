@@ -58,8 +58,8 @@ export default function GlobalMarketCapChart({ data, height = 160 }: Props) {
       <AreaChart data={thinned} margin={{ top: 4, right: 8, bottom: 0, left: 8 }}>
         <defs>
           <linearGradient id="gmcGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
+            <stop offset="5%" stopColor="var(--chart-line-4)" stopOpacity={0.3} />
+            <stop offset="95%" stopColor="var(--chart-line-4)" stopOpacity={0} />
           </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" stroke="var(--color-line-soft)" vertical={false} />
@@ -83,11 +83,11 @@ export default function GlobalMarketCapChart({ data, height = 160 }: Props) {
         <Area
           type="monotone"
           dataKey="marketCap"
-          stroke="#6366f1"
+          stroke="var(--chart-line-4)"
           strokeWidth={1.5}
           fill="url(#gmcGrad)"
           dot={false}
-          activeDot={{ r: 4, fill: "#6366f1" }}
+          activeDot={{ r: 4, fill: "var(--chart-line-4)" }}
           isAnimationActive={false}
         />
       </AreaChart>

@@ -66,7 +66,7 @@ export function GlobalSearch() {
   }, [router]);
 
   return (
-    <div className="relative flex-1 max-w-xl">
+    <div className="relative min-w-0 flex-1 max-w-xl">
       <div className="relative">
         {/* Search icon */}
         <svg
@@ -93,9 +93,9 @@ export function GlobalSearch() {
           onKeyDown={(e) => {
             if (e.key === "Enter") handleSubmit(value);
           }}
-          placeholder="Paste a Solana mint address…"
+          placeholder="Find a token by its mint address…"
           className={
-            "w-full rounded-lg border bg-base py-2 pl-9 pr-16 text-sm text-fg placeholder-fg-faint outline-none transition-colors " +
+            "w-full rounded-lg border bg-panel py-3 pl-9 pr-16 text-sm text-fg placeholder-fg-faint outline-none transition-colors " +
             (error
               ? "border-negative focus:border-negative"
               : "border-line focus:border-line-strong")
