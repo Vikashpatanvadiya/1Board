@@ -25,3 +25,7 @@ A replayable optional tour explains the product; terms have short definitions ac
 ## Editorial exception
 
 Crypto News uses paper-colored surfaces and Georgia serif typography for its masthead and editorial content, as requested in the newspaper reference. Navigation and data tools retain Geist.
+
+## Public landing page
+
+The public root uses a minimal statement-led layout inspired by https://www.solixdb.com/. It retains Control’s caret mark, orange action color, Geist typography, and warm dark surfaces. Real product previews replace invented market numbers. The working overview remains at `/dashboard`.

@@ -33,7 +33,7 @@ const GROUPS = [
   {
     label: "Workspace",
     items: [
-      { href: "/", label: "Overview", icon: LayoutDashboard },
+      { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
       { href: "/discover", label: "Discover", icon: Compass },
       { href: "/watchlist", label: "Watchlist", icon: Bookmark },
       { href: "/token", label: "Token terminal", icon: PanelTop },
@@ -89,9 +89,8 @@ export function Sidebar({
             <div className="flex flex-col gap-1">
               {group.items.map((item) => {
                 const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                  pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
                 return (
                   <Link
                     key={item.href}

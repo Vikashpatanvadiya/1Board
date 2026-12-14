@@ -243,3 +243,16 @@ h3 {
 .newspaper-masthead { font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px,5.5vw,64px); font-weight: 900; line-height: 1.1; letter-spacing: -.06em; }
 .newspaper-kicker { font-family: "Geist Mono", monospace; font-size: 11px; line-height: 1.8; text-transform: uppercase; letter-spacing: .04em; }
 .solana-newspaper :where(a,button):focus-visible { outline-color: #934013; }
+
+/* Marketing uses the same Control tokens; the orbit is decorative, not market data. */
+.control-landing { --landing-glow: rgba(255,121,61,.06); }
+.landing-headline { font-family: "Geist Pixel", "Geist", sans-serif; font-size: clamp(60px,8.3vw,112px); line-height: 1.02; font-weight: 400; letter-spacing: -.045em; }
+.landing-hero { isolation: isolate; }
+.landing-orbit { position: absolute; pointer-events: none; inset: 0; overflow: hidden; z-index: -1; background: radial-gradient(ellipse at 50% 65%, var(--landing-glow), transparent 65%); }
+.landing-orbit > span { position: absolute; left: 50%; top: 56%; width: 920px; height: 280px; border: 1px solid var(--border); border-radius: 50%; transform: translate(-50%,-50%) rotate(-24deg); opacity: .35; }
+.landing-orbit > span:nth-child(2) { width: 1100px; height: 340px; transform: translate(-50%,-50%) rotate(24deg); opacity: .2; }
+.landing-orbit > span:nth-child(3) { width: 720px; height: 230px; transform: translate(-50%,-50%) rotate(-24deg); opacity: .2; }
+.landing-workspace { box-shadow: 0 24px 100px -55px rgba(255,121,61,.2); }
+.landing-media-art { background-image: linear-gradient(var(--chart-grid) 1px,transparent 1px),linear-gradient(90deg,var(--chart-grid) 1px,transparent 1px); background-size: 32px 32px; }
+.control-landing :where(a,button,input) { scroll-margin-top: 100px; }
+@media (prefers-reduced-motion: no-preference) { .control-landing { scroll-behavior: smooth; } }

@@ -9,7 +9,7 @@ export function ModuleFreshness() {
   const segment = path.split("/")[1];
   const historical = segment === "recap";
   const moduleKey =
-    segment === "field-note" || segment === ""
+    segment === "field-note" || segment === "dashboard"
       ? "survival"
       : segment === "market"
         ? "market-intel"
