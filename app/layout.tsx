@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AgentationToolbar } from "./AgentationToolbar";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: { default: "Control | Understand the market", template: "%s | Control" },
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-base font-sans text-fg antialiased">
         {children}
         <AgentationToolbar />
+        <Analytics />
       </body>
     </html>
   );
