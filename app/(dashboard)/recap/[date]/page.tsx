@@ -1,5 +1,7 @@
 "use client";
 
+import { useParams } from "next/navigation";
+
 import { RecapStudio } from "@/components/modules/recap/RecapStudio";
 import { useState } from "react";
 import Link from "next/link";
@@ -16,12 +18,8 @@ import {
 } from "@/components/ui/DataState";
 import { fmtAgo, fmtCompact, fmtPct, fmtPrice } from "@/lib/format";
 
-export default function RecapDetailPage({
-  params,
-}: {
-  params: { date: string };
-}) {
-  const { date } = params;
+export default function RecapDetailPage() {
+  const { date } = useParams<{ date: string }>();
   const { data: recap, error, isLoading, mutate } = useRecap(date);
   const [copied, setCopied] = useState<string | null>(null);
 

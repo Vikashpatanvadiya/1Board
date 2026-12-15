@@ -1,17 +1,21 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   distDir: process.env.NEXT_BUILD_DIR || ".next",
+  poweredByHeader: false,
+  env: {
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ""),
+  },
+  outputFileTracingIncludes: { "/api/**/*": ["./data/snapshots/**/*.json"] },
   async headers() {
     return [
       /**
        * /embed/* routes must be frameable from any origin.
-       * Explicitly unset X-Frame-Options and set a permissive CSP
-       * frame-ancestors so both mechanisms are covered.
+       * Keep public chart embeds frameable; landing previews also use frames.
        */
       {
         source: "/embed/:path*",
         headers: [
-          { key: "X-Frame-Options", value: "ALLOWALL" },
           { key: "Content-Security-Policy", value: "frame-ancestors *" },
         ],
       },

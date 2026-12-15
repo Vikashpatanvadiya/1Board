@@ -13,9 +13,9 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(
   _request: Request,
-  { params }: { params: { week: string } }
+  { params }: { params: Promise<{ week: string }> }
 ) {
-  const { week } = params;
+  const { week } = await params;
   if (!/^\d{4}-W\d{2}$/.test(week)) return NextResponse.json({ error: "Invalid week" }, { status: 400 });
   const history = await readNarrativesHistory();
   const entry = history.weeks.find((w) => w.week === week);

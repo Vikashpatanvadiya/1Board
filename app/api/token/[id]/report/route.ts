@@ -17,9 +17,10 @@ function reportKey(mint: string, ts: string) {
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const mint = params.id;
+  const resolvedParams = await params;
+  const mint = resolvedParams.id;
   // Look for the most recent frozen report
   const indexKey = `report-index:${mint}`;
   const index = await readSnapshot<{ latest: string }>(indexKey);
@@ -35,9 +36,10 @@ export async function GET(
 
 export async function POST(
   _req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  return createReport(params.id);
+  const resolvedParams = await params;
+  return createReport(resolvedParams.id);
 }
 
 async function createReport(mint: string): Promise<NextResponse> {

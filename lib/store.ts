@@ -67,6 +67,8 @@ async function kvSet(name: string, value: unknown): Promise<void> {
     signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) throw new Error("Snapshot KV write failed");
+  const body = await response.json() as { result?: string; error?: string };
+  if (body.error || body.result !== "OK") throw new Error("Snapshot KV write rejected");
 }
 
 /** Reads a snapshot, or null when it has never been written. */

@@ -4,6 +4,9 @@ import { createHmac, timingSafeEqual } from "node:crypto";
  * Never forwards browser-supplied hosts, credentials, model paths, or status URLs.
  */
 export function mediaConfigured() {
+  // Public hosting has no authenticated generation budget yet. Local PNG/video
+  // exports remain available without exposing server-funded inference credits.
+  if (process.env.VERCEL) return false;
   return Boolean(
     process.env.HF_API_BASE_URL && process.env.OPEN_HIGGSFIELD_API_KEY,
   );

@@ -413,8 +413,9 @@ async function computeToken(
   }
 }
 
-export async function GET(req: NextRequest, context: { params: { id: string } }) {
-  const { value: response, reads } = await captureSources(() => computeToken(req, context));
+export async function GET(req: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const resolvedParams = await context.params;
+  const { value: response, reads } = await captureSources(() => computeToken(req, { params: resolvedParams }));
   if (!response.ok || !reads.length) return response;
   const token = await response.json() as TokenVerdict;
   if (!token.mint) return NextResponse.json(token, { status: response.status });

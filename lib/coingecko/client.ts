@@ -89,7 +89,9 @@ type Entry = { expires: number; fetchedAt?: string; body: unknown };
 const mem = new Map<string, Entry>();
 
 function cacheDir() {
-  return process.env.CG_CACHE_DIR || path.join(process.cwd(), ".cache", "coingecko");
+  return process.env.CG_CACHE_DIR || (process.env.VERCEL
+    ? "/tmp/control-coingecko"
+    : path.join(process.cwd(), ".cache", "coingecko"));
 }
 
 function keyFor(url: string) {

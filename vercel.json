@@ -1,11 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:vercel",
   "crons": [
-    { "path": "/api/cron/survival", "schedule": "7 * * * *" },
-    { "path": "/api/cron/narratives", "schedule": "15 */6 * * *" },
+    { "path": "/api/cron/survival", "schedule": "7 2 * * *" },
+    { "path": "/api/cron/narratives", "schedule": "15 4 * * *" },
     { "path": "/api/cron/treasury", "schedule": "30 3 * * *" },
     { "path": "/api/cron/recap", "schedule": "5 23 * * *" },
-    { "path": "/api/cron/market-intel", "schedule": "0 */6 * * *" },
-    { "path": "/api/cron/news", "schedule": "20 * * * *" }
+    { "path": "/api/cron/market-intel", "schedule": "0 5 * * *" },
+    { "path": "/api/cron/news", "schedule": "20 6 * * *" }
   ]
 }

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:vercel": "node scripts/check-deployment.mjs --verify-storage && next build",
     "start": "next start",
     "lint": "next lint",
     "collect": "tsx --env-file-if-exists=.env.local scripts/collect.ts",
@@ -12,7 +13,8 @@
     "test": "tsx --test tests/*.test.ts",
     "test:verdict": "tsx --test tests/verdict.test.ts",
     "test:survival": "tsx --test tests/survival.test.ts",
-    "test:api": "tsx --test tests/api.test.ts"
+    "test:api": "tsx --test tests/api.test.ts",
+    "check:deployment": "node --env-file-if-exists=.env.local scripts/check-deployment.mjs"
   },
   "dependencies": {
     "@coingecko/coingecko-typescript": "^9.1.1",
@@ -33,7 +35,7 @@
     "html-to-image": "^1.11.11",
     "lightweight-charts": "^4.2.2",
     "lucide-react": "^1.91.0",
-    "next": "14.2.21",
+    "next": "^15.5.29",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "recharts": "^2.15.0",
@@ -52,11 +54,17 @@
     "agentation": "^3.1.2",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
-    "eslint-config-next": "^14.2.21",
+    "eslint-config-next": "^15.5.29",
     "jsdom": "^29.1.1",
-    "postcss": "^8.4.49",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.23.15",
     "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "overrides": {
+    "postcss": "^8.5.35"
   }
 }

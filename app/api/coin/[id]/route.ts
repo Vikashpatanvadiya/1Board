@@ -13,9 +13,9 @@ export const dynamic = "force-dynamic";
 
 async function handleGET(
   _req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const { id } = params;
+  const { id } = await params;
 
   if (!id || !/^[a-z0-9-]+$/.test(id)) {
     return NextResponse.json({ error: "invalid_id" }, { status: 400 });

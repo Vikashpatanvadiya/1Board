@@ -24,8 +24,7 @@ function copyToClipboard(s: string) {
 }
 
 export default function TokenPage() {
-  const params = useParams();
-  const mint = Array.isArray(params.id) ? params.id[0] : params.id;
+  const { id: mint } = useParams<{ id: string }>();
   const [tab, setTab] = useState<Tab>("exit");
   const [copied, setCopied] = useState(false);
 

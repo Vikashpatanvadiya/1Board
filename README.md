@@ -191,10 +191,10 @@ npm run collect survival narratives   # run specific ones
 
 ## Deploying
 
-1. Push to GitHub and import into Vercel.
-2. Set `COINGECKO_API_KEY`, `COINGECKO_PLAN`, `NEXT_PUBLIC_SITE_URL`, `CRON_SECRET`, and an RPC URL.
-3. Vercel's filesystem is read-only at runtime, so set `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash) if you want cohorts to accumulate across deployments. Without KV the deployed app serves the snapshots committed in `data/snapshots/`.
-4. The crons in `vercel.json` run the collectors on the cadence in the budget table above.
+See [Vercel setup and release checks](docs/VERCEL.md). Production builds require
+CoinGecko credentials, durable Redis storage and a cron secret. The default
+schedule supports the Hobby plan with daily collectors; active dashboard
+modules also refresh through their API routes.
 
 ## Attribution
 

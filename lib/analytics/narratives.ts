@@ -1,4 +1,5 @@
 import { liveRefresh } from "@/lib/server/live-refresh";
+import { withHistoryLock } from "@/lib/server/history-lock";
 import { computeProofHash } from "@/lib/onchain/memo-proof";
 /**
  * Narrative rotation tracker.
@@ -411,4 +412,4 @@ export async function readNarratives(): Promise<NarrativesPayload | null> {
   return readSnapshot<NarrativesPayload>("narratives");
 }
 
-export async function computeNarratives() { return liveRefresh("compute:narratives", computeNarrativesInternal); }
+export async function computeNarratives() { return liveRefresh("compute:narratives", () => withHistoryLock("narratives", computeNarrativesInternal)); }

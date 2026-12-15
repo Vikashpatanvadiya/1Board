@@ -1,5 +1,7 @@
 "use client";
 
+import { useParams } from "next/navigation";
+
 import { useMemo } from "react";
 import Link from "next/link";
 import { useChart, useTreasury } from "@/lib/api";
@@ -23,12 +25,8 @@ import {
   fmtUnits,
 } from "@/lib/format";
 
-export default function EntityDetailPage({
-  params,
-}: {
-  params: { entityId: string };
-}) {
-  const { entityId } = params;
+export default function EntityDetailPage() {
+  const { entityId } = useParams<{ entityId: string }>();
   const { data, error, isLoading, mutate } = useTreasury();
 
   const entity = data?.entities.find((e) => e.id === entityId) ?? null;

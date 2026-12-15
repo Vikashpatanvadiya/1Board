@@ -1,0 +1,10 @@
+.env*
+!.env.example
+.cache/
+.next*/
+node_modules/
+tests/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store

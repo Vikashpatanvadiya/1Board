@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useChart } from "@/lib/api";
 import { CandlestickChart } from "@/components/charts/CandlestickChart";
 import { PriceLineChart } from "@/components/charts/PriceLineChart";
@@ -18,7 +18,8 @@ import { fmtPct, fmtPrice } from "@/lib/format";
  * CoinGecko attribution is baked into the frame rather than left to whoever
  * embeds it.
  */
-export default function EmbedPage({ params }: { params: { token: string } }) {
+export default function EmbedPage() {
+  const params = useParams<{ token: string }>();
   return (
     <Suspense fallback={<div className="h-full w-full bg-base" />}>
       <EmbedInner token={decodeURIComponent(params.token)} />

@@ -1,4 +1,5 @@
 import { liveRefresh } from "@/lib/server/live-refresh";
+import { withHistoryLock } from "@/lib/server/history-lock";
 /**
  * Launchpad survival study.
  *
@@ -531,5 +532,5 @@ export async function readSurvival(): Promise<SurvivalPayload | null> {
 }
 
 export async function runSurvivalCollector(options: { capturePages?: number; maxCheckpointCalls?: number } = {}) {
-  return liveRefresh("collector:survival", () => collectSurvival(options));
+  return liveRefresh("collector:survival", () => withHistoryLock("survival", () => collectSurvival(options)));
 }
